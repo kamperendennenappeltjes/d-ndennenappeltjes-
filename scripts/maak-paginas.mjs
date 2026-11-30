@@ -772,6 +772,35 @@ ${ytStd()}
 `
 }));
 
+// ---- homepage: tegels en teksten uit Beheer (Paginateksten en Tegels) ook als gewone HTML in index.html zetten,
+// zodat Google ze ziet zonder JavaScript. Het uiterlijk blijft precies hetzelfde.
+{
+  try {
+    let h = fs.readFileSync('index.html', 'utf8');
+    const oud = h;
+    const TG = { paklijst: ['🎒', 'Wat neem je mee', 'Onze complete paklijst om af te vinken.', 'paklijst/'], campings: ['⛺', 'Campings', 'Waar we waren en wat we ervan vonden.', 'campings/'], verhalen: ['📖', 'Verhalen', 'Verslagen van onze trips.', 'verhalen/'], tips: ['💡', 'Tips', 'Dit hebben we onderweg geleerd.', 'tips/'], uitrusting: ['🧰', 'Uitrusting', 'Wat er in onze caravan en voortent zit.', 'uitrusting/'], fotos: ['📷', "Foto's", 'Beelden van onze reizen.', 'fotos/'], videos: ['🎬', "Video's", 'Kijk mee op ons YouTube-kanaal.', 'videos/'], over: ['🌲', 'Over ons', 'Maak kennis met ons gezin.', 'over-ons/'], contact: ['✉️', 'Contact', 'Stuur ons een bericht.', 'contact/'] };
+    const TI = (INST && INST.tegelinfo) || {};
+    for (const [k, o] of Object.entries(TI)) if (TG[k] && o) { if (o.i) TG[k][0] = o.i; if (o.t) TG[k][1] = o.t; if (o.p) TG[k][2] = o.p; if (o.img) TG[k][4] = o.img; }
+    const TL = (Array.isArray(INST.tegels) && INST.tegels.length) ? INST.tegels : ['paklijst', 'campings', 'verhalen', 'tips'];
+    const ids = TL.filter((k, i, a) => TG[k] && a.indexOf(k) === i);
+    if (ids.length) {
+      const tegels = ids.map(k => { const g = TG[k]; return `<a class="tegel" href="${g[3]}"><span>${g[4] ? `<img src="${esc(g[4])}" alt="">` : esc(g[0])}</span><h3>${esc(g[1])}</h3><p>${esc(g[2])}</p></a>`; }).join('\n');
+      h = h.replace(/(<div class="tegels">)[\s\S]*?(<\/div><\/div><\/section><\/div>)/, (m, a, b) => `${a}\n${tegels}\n${b}`);
+    }
+    // Teksten bovenaan de homepage (Beheer > Paginateksten > Home en YouTube-oproep)
+    const zet = (re, k) => { const v = TX[k]; if (v != null && String(v).trim() !== '') h = h.replace(re, (m, a, _, b) => a + esc(String(v).trim()) + b); };
+    zet(/(<div class="page" id="p-home">[\s\S]*?<h1>)([\s\S]*?)(<\/h1>)/, 'home.h1');
+    zet(/(<div class="page" id="p-home">[\s\S]*?<\/h1>\s*<p>)([\s\S]*?)(<\/p>)/, 'home.intro');
+    zet(/(<div class="page" id="p-home">[\s\S]*?<a class="btn" href="verhalen\/">)([\s\S]*?)(<\/a>)/, 'home.knop1');
+    zet(/(<div class="page" id="p-home">[\s\S]*?<a class="btn rood" href="campings\/">)([\s\S]*?)(<\/a>)/, 'home.knop2');
+    zet(/(<section class="abo">[\s\S]*?<b>)([\s\S]*?)(<\/b>)/, 'abo.kop');
+    zet(/(<section class="abo">[\s\S]*?<small>)([\s\S]*?)(<\/small>)/, 'abo.tekst');
+    zet(/(<section class="abo">[\s\S]*?<a class="btn rood"[^>]*>)([\s\S]*?)(<\/a>)/, 'abo.knop');
+    zet(/(<div class="page" id="p-home">[\s\S]*?<section class="s-den"><div class="wrap"><h2>)([\s\S]*?)(<\/h2>)/, 'home.kop');
+    if (h !== oud) fs.writeFileSync('index.html', h);
+  } catch (e) { console.log('Homepage-tegels overgeslagen:', e.message); }
+}
+
 // ---- uitrusting (een pagina per categorie)
 const cap = s => { s = schoon(s); return s.charAt(0).toUpperCase() + s.slice(1); };
 const opschonen = u => {

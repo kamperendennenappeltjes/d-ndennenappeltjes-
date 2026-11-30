@@ -772,26 +772,6 @@ ${ytStd()}
 `
 }));
 
-// ---- homepage: nieuwste verhalen en campings als gewone HTML in index.html (tussen de HOME-AUTO-merktekens),
-// zodat Google en bezoekers zonder JavaScript ze ook zien. Teksten aan te passen in Beheer > Paginateksten.
-{
-  const thuis = p => String(p || '').replace(/^\.\.\//, '');
-  const vk = VERHALEN.slice(0, 3).map((v, i) => `<article class="kaart">${v.foto ? `<img src="${esc(thuis(klein(v.foto)))}" alt="${esc(v.titel)}" loading="lazy">` : ''}<div><h3><a href="verhalen/${gebruikt[i]}">${esc(v.titel)}</a></h3>${datumHTML(v.datum)}<p>${esc(kort(v.tekst, 150))}</p><a class="btn" href="verhalen/${gebruikt[i]}">${esc(tx('verhalen.meer', 'Lees meer'))}</a></div></article>`).join('');
-  const cs = CAMPINGS.filter(c => c.id).slice().sort((a, b) => (parseFloat(b.cijfer) || 0) - (parseFloat(a.cijfer) || 0)).slice(0, 4);
-  const ck = cs.map(c => `<a class="camp" href="campings/${esc(c.id)}">${c.foto ? `<img src="${esc(thuis(klein(c.foto)))}" alt="" loading="lazy">` : ''}<div class="cijfer">${esc(c.cijfer || '–')}</div><div><h3>${esc(c.naam)} <small>${esc([c.plaats, c.regio, c.land].filter(Boolean).join(' · '))}</small></h3><p>${esc(kort(c.tekst, 140))}</p></div></a>`).join('');
-  const aantal = CAMPINGS.filter(c => c.id).length;
-  const blok = `<!-- HOME-AUTO-START: dit stuk maakt scripts/maak-paginas.mjs automatisch, niet met de hand aanpassen -->
-${vk ? `<section class="s-mos thuis"><div class="wrap"><h2>${esc(tx('home.verhalen.kop', 'Onze nieuwste verhalen'))}</h2><div class="grid">${vk}</div><p style="margin-top:22px"><a class="btn" href="verhalen/">${esc(tx('home.verhalen.knop', 'Alle verhalen'))}</a></p></div></section>` : ''}
-${ck ? `<section class="s-den thuis"><div class="wrap"><h2>${esc(tx('home.campings.kop', 'Campings waar we het fijnst vonden'))}</h2><div style="margin-top:22px">${ck}</div><p style="margin-top:22px"><a class="btn" href="campings/">${esc(tx('home.campings.knop', 'Bekijk alle {aantal} campings').replace('{aantal}', aantal))}</a></p></div></section>` : ''}
-<!-- HOME-AUTO-EINDE -->`;
-  try {
-    const h = fs.readFileSync('index.html', 'utf8');
-    const re = /<!-- HOME-AUTO-START[\s\S]*?<!-- HOME-AUTO-EINDE -->/;
-    if (re.test(h)) { const n = h.replace(re, () => blok); if (n !== h) fs.writeFileSync('index.html', n); }
-    else console.log('Homepage overgeslagen: merktekens HOME-AUTO-START/EINDE niet gevonden in index.html');
-  } catch (e) { console.log('Homepage overgeslagen:', e.message); }
-}
-
 // ---- uitrusting (een pagina per categorie)
 const cap = s => { s = schoon(s); return s.charAt(0).toUpperCase() + s.slice(1); };
 const opschonen = u => {

@@ -56,7 +56,8 @@ const VERHALEN=[
   ],
   "vo": {
    "tg": 1.3
-  }
+  },
+  "datum": "2026-10-21"
  },
  {
   "titel": "Een avond vol kleur",

@@ -39,6 +39,11 @@ const VERHAALVARS = verhaalVars({});
 
 const esc = x => String(x ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const schoon = x => String(x ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+// Datum van een verhaal (Beheer > Verhalen > Datum, notatie 2026-10-18) als '18 oktober 2026'. Leeg of ongeldig = geen datum.
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const geldigeDatum = d => /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) && +String(d).slice(5, 7) >= 1 && +String(d).slice(5, 7) <= 12 ? String(d) : '';
+const datumNL = d => { d = geldigeDatum(d); return d ? `${+d.slice(8, 10)} ${MAANDEN[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : ''; };
+const datumHTML = d => { d = geldigeDatum(d); return d ? `<p class="datum"><time datetime="${d}">${datumNL(d)}</time></p>` : ''; };
 const kort = (x, n) => { x = schoon(x); return x.length > n ? x.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : x; };
 const slug = (t, terug = 'verhaal') => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || terug;
 const abs = p => p ? (/^https?:/.test(p) ? p : `${BASE}/${String(p).replace(/^\//, '')}`) : `${BASE}/${DELEN}`;
@@ -746,13 +751,14 @@ VERHALEN.forEach(v => {
   const b = slug(v.titel); let id = b, n = 2;
   while (gebruikt.includes(id)) id = b + '-' + n++;
   gebruikt.push(id);
-  const kop = `<article class="blok kop vol">${v.foto ? `<figure class="ft"><img src="${esc(rel(v.foto))}" alt="${esc(v.titel)}"></figure>` : ''}<div class="tk"><h1>${esc(v.titel)}</h1>${par(v.tekst)}</div></article>`;
+  const kop = `<article class="blok kop vol">${v.foto ? `<figure class="ft"><img src="${esc(rel(v.foto))}" alt="${esc(v.titel)}"></figure>` : ''}<div class="tk"><h1>${esc(v.titel)}</h1>${datumHTML(v.datum)}${par(v.tekst)}</div></article>`;
   const vv = (v.vo && Object.keys(v.vo).length) ? `<style>${verhaalVars(v.vo)}</style>` : '';
   const body = `${vv}${kop}
 ${heeftLang(v) ? verhaalBlokken(v) : ''}
 ${ytStd()}
 <p><a class="btn s" href="./">${esc(tx('verhalen.alle.knop', 'Alle verhalen'))}</a></p>`;
   const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: schoon(v.titel), description: kort(v.tekst, 200), image: abs(v.foto), author: { '@type': 'Organization', name: SITE }, mainEntityOfPage: `${BASE}/verhalen/${id}` };
+  if (geldigeDatum(v.datum)) jsonld.datePublished = geldigeDatum(v.datum);
   fs.writeFileSync(`verhalen/${id}.html`, pagina({ titel: schoon(v.titel), beschrijving: kort(v.tekst, 158) || `Een verhaal van ${SITE}.`, pad: `verhalen/${id}`, afbeelding: v.foto, body, jsonld, actief: 'verhalen', achter: 'mos', script: (heeftLang(v) ? VERHAALSCRIPT : '') + '\n' + LIGHTBOXSCRIPT, kruimels: [[tx('menu.verhalen', 'Verhalen'), 'verhalen/'], [schoon(v.titel)]] }));
   urls.push([`verhalen/${id}`, 0.6]);
 });
@@ -761,10 +767,30 @@ fs.writeFileSync('verhalen/index.html', pagina({ extra: 'verhalen', kruimels: [[
   beschrijving: 'Korte verslagen van onze kampeertrips en uitjes met de caravan.',
   pad: 'verhalen/', afbeelding: (VERHALEN[0] || {}).foto, actief: 'verhalen', achter: 'mos',
   body: `<h1>${esc(tx('verhalen.h2', 'Verhalen van onze avonturen'))}</h1><p class="lead">${esc(tx('verhalen.lead', 'Korte verslagen van onze trips en uitjes.'))}</p>
-<div class="grid">${VERHALEN.map((v, i) => `<article class="kaart">${v.foto ? `<img src="${esc(klein(v.foto))}" alt="${esc(v.titel)}" loading="lazy">` : ''}<div><h3><a href="${gebruikt[i]}">${esc(v.titel)}</a></h3>${par(v.tekst)}${heeftLang(v) ? `<a class="btn" href="${gebruikt[i]}">${esc(tx('verhalen.meer', 'Lees meer'))}</a>` : ''}</div></article>`).join('')}</div>
+<div class="grid">${VERHALEN.map((v, i) => `<article class="kaart">${v.foto ? `<img src="${esc(klein(v.foto))}" alt="${esc(v.titel)}" loading="lazy">` : ''}<div><h3><a href="${gebruikt[i]}">${esc(v.titel)}</a></h3>${datumHTML(v.datum)}${par(v.tekst)}${heeftLang(v) ? `<a class="btn" href="${gebruikt[i]}">${esc(tx('verhalen.meer', 'Lees meer'))}</a>` : ''}</div></article>`).join('')}</div>
 ${ytStd()}
 `
 }));
+
+// ---- homepage: nieuwste verhalen en campings als gewone HTML in index.html (tussen de HOME-AUTO-merktekens),
+// zodat Google en bezoekers zonder JavaScript ze ook zien. Teksten aan te passen in Beheer > Paginateksten.
+{
+  const thuis = p => String(p || '').replace(/^\.\.\//, '');
+  const vk = VERHALEN.slice(0, 3).map((v, i) => `<article class="kaart">${v.foto ? `<img src="${esc(thuis(klein(v.foto)))}" alt="${esc(v.titel)}" loading="lazy">` : ''}<div><h3><a href="verhalen/${gebruikt[i]}">${esc(v.titel)}</a></h3>${datumHTML(v.datum)}<p>${esc(kort(v.tekst, 150))}</p><a class="btn" href="verhalen/${gebruikt[i]}">${esc(tx('verhalen.meer', 'Lees meer'))}</a></div></article>`).join('');
+  const cs = CAMPINGS.filter(c => c.id).slice().sort((a, b) => (parseFloat(b.cijfer) || 0) - (parseFloat(a.cijfer) || 0)).slice(0, 4);
+  const ck = cs.map(c => `<a class="camp" href="campings/${esc(c.id)}">${c.foto ? `<img src="${esc(thuis(klein(c.foto)))}" alt="" loading="lazy">` : ''}<div class="cijfer">${esc(c.cijfer || '–')}</div><div><h3>${esc(c.naam)} <small>${esc([c.plaats, c.regio, c.land].filter(Boolean).join(' · '))}</small></h3><p>${esc(kort(c.tekst, 140))}</p></div></a>`).join('');
+  const aantal = CAMPINGS.filter(c => c.id).length;
+  const blok = `<!-- HOME-AUTO-START: dit stuk maakt scripts/maak-paginas.mjs automatisch, niet met de hand aanpassen -->
+${vk ? `<section class="s-mos thuis"><div class="wrap"><h2>${esc(tx('home.verhalen.kop', 'Onze nieuwste verhalen'))}</h2><div class="grid">${vk}</div><p style="margin-top:22px"><a class="btn" href="verhalen/">${esc(tx('home.verhalen.knop', 'Alle verhalen'))}</a></p></div></section>` : ''}
+${ck ? `<section class="s-den thuis"><div class="wrap"><h2>${esc(tx('home.campings.kop', 'Campings waar we het fijnst vonden'))}</h2><div style="margin-top:22px">${ck}</div><p style="margin-top:22px"><a class="btn" href="campings/">${esc(tx('home.campings.knop', 'Bekijk alle {aantal} campings').replace('{aantal}', aantal))}</a></p></div></section>` : ''}
+<!-- HOME-AUTO-EINDE -->`;
+  try {
+    const h = fs.readFileSync('index.html', 'utf8');
+    const re = /<!-- HOME-AUTO-START[\s\S]*?<!-- HOME-AUTO-EINDE -->/;
+    if (re.test(h)) { const n = h.replace(re, () => blok); if (n !== h) fs.writeFileSync('index.html', n); }
+    else console.log('Homepage overgeslagen: merktekens HOME-AUTO-START/EINDE niet gevonden in index.html');
+  } catch (e) { console.log('Homepage overgeslagen:', e.message); }
+}
 
 // ---- uitrusting (een pagina per categorie)
 const cap = s => { s = schoon(s); return s.charAt(0).toUpperCase() + s.slice(1); };

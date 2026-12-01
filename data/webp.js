@@ -1649,6 +1649,7 @@ window.WEBP={
  "img/uitrusting/cadac-carri-chef-stelpootje-1792918598300.webp":1,
  "img/uitrusting/cadac-paella-pan-1792066200392-klein.webp":1,
  "img/uitrusting/cadac-paella-pan-1792066200392.webp":1,
+ "img/uitrusting/categorie-keuken-1796089551158.webp":1,
  "img/uitrusting/coleman-spruce-falls-4-1792338292091-klein.webp":1,
  "img/uitrusting/coleman-spruce-falls-4-1792338292091.webp":1,
  "img/uitrusting/dometic-gale-electric-pump-1792918909027-klein.webp":1,

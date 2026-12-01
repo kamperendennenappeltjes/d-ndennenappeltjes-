@@ -1,6 +1,7 @@
 // Maakt voor elke camping en elk verhaal een eigen pagina, plus sitemap.xml en robots.txt.
 // Draait automatisch via GitHub Actions (.github/workflows/paginas.yml).
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 
 const BASE = 'https://www.dennenappeltjes.nl';
 const SITE = "Kamperen met d'n Dennenappeltjes";
@@ -39,6 +40,8 @@ const VERHAALVARS = verhaalVars({});
 
 const esc = x => String(x ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const schoon = x => String(x ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+// Cijfer als '8,5/10' (Nederlandse komma, schaal erbij).
+const cijfer10 = c => c === undefined || c === null || String(c).trim() === '' ? '' : String(c).trim().replace('.', ',') + '/10';
 // Datum van een verhaal (Beheer > Verhalen > Datum, notatie 2026-10-18) als '18 oktober 2026'. Leeg of ongeldig = geen datum.
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const geldigeDatum = d => /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) && +String(d).slice(5, 7) >= 1 && +String(d).slice(5, 7) <= 12 ? String(d) : '';
@@ -107,6 +110,7 @@ dl.lijst{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));g
 .camp h3{margin:0;line-height:1.25}.camp h3 small{display:block;font-size:.9rem;font-weight:600;color:var(--oranje);margin-top:2px}
 .camp p{margin:6px 0 0;font-size:1rem;line-height:1.5;color:var(--zacht)}
 .camp .cijfer{flex:none}.camp>div:last-child{flex:1 1 240px}
+.camp .cijfer small{display:inline;font-size:.55em;font-weight:600;opacity:.75;margin:0 0 0 1px;color:inherit}
 .ruit{height:48px;background:repeating-conic-gradient(#fff 0 25%,var(--rood) 0 50%) 0 0/48px 48px}
 footer{background:#070f0b;padding:44px 0;text-align:center;color:var(--zacht)}
 footer img{height:90px}footer p{margin:.6em 0}
@@ -456,7 +460,7 @@ var LJS='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',LC
 var LM=null,LLAAG=null,LFOUT=false,LBEZIG=false;
 function kaartToegestaan(){try{if(typeof ckOk=='function'&&ckOk('stat')&&ckOk('vid'))return true;return sessionStorage.getItem('kaartok')=='1'}catch(e){return false}}
 function laadLeaflet(){return new Promise(function(ok,nee){if(window.L&&L.map)return ok();if(!document.getElementById('lcss')){var c=document.createElement('link');c.id='lcss';c.rel='stylesheet';c.href=LCSS;document.head.appendChild(c)}var s=document.createElement('script');s.src=LJS;s.onload=function(){window.L&&L.map?ok():nee()};s.onerror=nee;document.head.appendChild(s)})}
-function popupHtml(cs){return '<div class="lpop">'+cs.map(function(c){return '<div><a href="'+eh(c.id)+'">'+eh(c.naam)+'</a>'+(c.cijfer?' <span>cijfer '+eh(c.cijfer)+'</span>':'')+(c.p[2]!='exact'?'<br><small>Plek bij benadering</small>':'')+'</div>'}).join('')+'</div>'}
+function popupHtml(cs){return '<div class="lpop">'+cs.map(function(c){return '<div><a href="'+eh(c.id)+'">'+eh(c.naam)+'</a>'+(c.cijfer?' <span>cijfer '+eh(String(c.cijfer).replace('.',','))+'/10</span>':'')+(c.p[2]!='exact'?'<br><small>Plek bij benadering</small>':'')+'</div>'}).join('')+'</div>'}
 function leafBijwerken(vis){
 LLAAG.clearLayers();var grp={};
 vis.forEach(function(c){var p=c.p;if(!p)return;var key=p[0].toFixed(3)+'|'+p[1].toFixed(3);(grp[key]=grp[key]||{p:p,cs:[]}).cs.push(c)});
@@ -604,7 +608,7 @@ for (const c of CAMPINGS) {
   const beschrijving = kort(`${c.naam}${c.plaats ? ' (' + c.plaats + ')' : ''}: ${c.tekst || ''}`, 158);
   const body = `<h1>${esc(c.naam)}</h1>
 ${c.foto ? `<img class="foto" src="${esc(rel(c.foto))}" alt="${esc(naamPlaats)}">` : ''}
-<p class="lead">${esc([c.plaats, c.regio, c.land, c.type, c.cijfer ? tx('campings.cijfer', 'Ons cijfer') + ': ' + c.cijfer : ''].filter(Boolean).join(' \u00b7 '))}</p>
+<p class="lead">${esc([c.plaats, c.regio, c.land, c.type, c.cijfer ? tx('campings.cijfer', 'Ons cijfer') + ': ' + cijfer10(c.cijfer) : ''].filter(Boolean).join(' \u00b7 '))}</p>
 <p class="lead">${esc(c.tekst || '')}</p>
 ${c.url ? `<p><a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener nofollow">${esc(tx('campings.web', 'Naar de website'))}</a></p>` : ''}
 ${feiten.length ? `<h2 class="sec">${esc(tx('campings.info', 'Info over het park'))}</h2>` : ''}
@@ -633,7 +637,7 @@ fs.writeFileSync('campings/index.html', pagina({ extra: 'campings', kruimels: [[
   body: `<h1>${esc(tx('campings.h2', 'Onze campings'))}</h1>
 <p class="lead">${esc(tx('campings.lead', 'Dit zijn de campings en vakantieparken waar wij met ons gezin en de caravan zijn geweest. Bij elke camping lees je ons cijfer, wat wij fijn vonden en wat beter kon.'))}</p>
 <div class="filters" id="filters"></div>
-<div id="lijst" style="margin-top:22px">${CAMPINGS.filter(c => c.id).map(c => `<a class="camp" data-id="${esc(c.id)}" href="${esc(c.id)}">${c.foto ? `<img src="${esc(klein(c.foto))}" alt="" loading="lazy">` : ''}<div class="cijfer">${esc(c.cijfer || '\u2013')}</div><div><h3>${esc(c.naam)} <small>${esc([c.plaats, c.regio, c.land].filter(Boolean).join(' \u00b7 '))}</small></h3><p>${esc(kort(c.tekst, 160))}</p></div></a>`).join('')}</div>
+<div id="lijst" style="margin-top:22px">${CAMPINGS.filter(c => c.id).map(c => `<a class="camp" data-id="${esc(c.id)}" href="${esc(c.id)}">${c.foto ? `<img src="${esc(klein(c.foto))}" alt="" loading="lazy">` : ''}<div class="cijfer">${c.cijfer ? `${esc(String(c.cijfer).trim().replace('.', ','))}<small>/10</small>` : '\u2013'}</div><div><h3>${esc(c.naam)} <small>${esc([c.plaats, c.regio, c.land].filter(Boolean).join(' \u00b7 '))}</small></h3><p>${esc(kort(c.tekst, 160))}</p></div></a>`).join('')}</div>
 ${ytStd()}
 ${NAARBOVEN}`
 }));
@@ -1019,7 +1023,7 @@ fs.writeFileSync('contact/index.html', pagina({ kruimels: [[tx('menu.contact', '
   body: `${EXTRACSS}<div class="twee"><div><h1>${esc(tx('contact.h2', 'Contact'))}</h1>
 <p class="lead">${esc(tx('contact.lead', 'Een vraag over een camping, onze uitrusting of een video? Stuur ons een bericht, we reageren zo snel mogelijk.'))}</p>
 <p><a class="btn" href="mailto:${esc(MAILADRES)}">${esc(MAILADRES)}</a></p>
-<form class="form" id="cf" data-mail="${esc(MAILADRES)}"><input id="cn" placeholder="Je naam" required aria-label="Je naam"><textarea id="cb" rows="5" placeholder="Je bericht" required aria-label="Je bericht"></textarea><button class="btn" style="border:0;cursor:pointer;font:inherit;font-weight:700;justify-self:start">Open in mijn mailprogramma</button></form></div>
+<form class="form" id="cf" data-mail="${esc(MAILADRES)}"><input id="cn" placeholder="Je naam" required aria-label="Je naam"><textarea id="cb" rows="5" placeholder="Je bericht" required aria-label="Je bericht"></textarea><button class="btn" style="border:0;cursor:pointer;font:inherit;font-weight:700;justify-self:start">Stuur ons een mail</button></form></div>
 <img class="foto" src="${esc(rel((INST && INST.contact) || 'img/foto-7.jpg'))}" alt="Twee kampeerders bij de caravans"></div>`
 }));
 urls.push(['contact/', 0.4]);
@@ -1122,6 +1126,28 @@ console.log(`Foto's: ${fotoTeller} pagina's`);
 fs.writeFileSync('home/index.html', `<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>${esc(SITE)}</title><meta name="robots" content="noindex"><link rel="canonical" href="${BASE}/"><meta http-equiv="refresh" content="0;url=../"><script>location.replace('../'+location.hash)</script></head><body><p><a href="../">Naar de homepage</a></p></body></html>\n`);
 
 // ---- sitemap en robots
-fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, pr]) => `  <url><loc>${BASE}/${p}</loc><lastmod>${vandaag}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`);
+// lastmod per pagina: alleen als de zichtbare inhoud van een pagina veranderd is krijgt hij de datum van vandaag,
+// anders blijft de vorige datum staan. Een vingerafdruk per pagina staat als commentaar in sitemap.xml (Google negeert dat).
+{
+  const vorig = {};
+  try {
+    for (const m of fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>.*?<\/url>(?:<!--h=([0-9a-f]+)-->)?/g)) vorig[m[1]] = { d: m[2], h: m[3] || '' };
+  } catch (e) {}
+  const bestand = p => p === '' ? 'index.html' : p.endsWith('/') ? p + 'index.html' : p + '.html';
+  const vinger = p => {
+    try {
+      let t = fs.readFileSync(bestand(p), 'utf8');
+      const b = t.search(/<body[\s>]/i); if (b >= 0) t = t.slice(b);
+      t = t.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/[?&]v=[\w.-]+/g, '').replace(/\s+/g, ' ');
+      return crypto.createHash('sha1').update(t).digest('hex').slice(0, 12);
+    } catch (e) { return ''; }
+  };
+  const regels = urls.map(([p, pr]) => {
+    const loc = `${BASE}/${p}`, h = vinger(p), v = vorig[loc];
+    const d = v && v.d && (v.h === h || (!v.h && h)) ? v.d : vandaag;
+    return `  <url><loc>${loc}</loc><lastmod>${d}</lastmod><priority>${pr}</priority></url>${h ? `<!--h=${h}-->` : ''}`;
+  });
+  fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${regels.join('\n')}\n</urlset>\n`);
+}
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log(`Klaar: ${CAMPINGS.length} campings, ${VERHALEN.length} verhalen, ${UITCATS.length} uitrustingspagina's, paklijst, ${TIPLIJST.length} tips, over ons, ${urls.length} adressen in de sitemap.`);

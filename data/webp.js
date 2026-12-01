@@ -1651,6 +1651,7 @@ window.WEBP={
  "img/uitrusting/cadac-paella-pan-1792066200392.webp":1,
  "img/uitrusting/categorie-badkamer-en-was-1796090913195-klein.webp":1,
  "img/uitrusting/categorie-badkamer-en-was-1796090913195.webp":1,
+ "img/uitrusting/categorie-elektra-licht-en-internet-1796107233032-klein.webp":1,
  "img/uitrusting/categorie-elektra-licht-en-internet-1796107233032.webp":1,
  "img/uitrusting/categorie-keuken-1796089551158-klein.webp":1,
  "img/uitrusting/categorie-keuken-1796089551158.webp":1,

@@ -1655,6 +1655,7 @@ window.WEBP={
  "img/uitrusting/categorie-keuken-1796089551158.webp":1,
  "img/uitrusting/categorie-keuken-1796089600727-klein.webp":1,
  "img/uitrusting/categorie-keuken-1796089600727.webp":1,
+ "img/uitrusting/categorie-slapen-en-wonen-1796091221214-klein.webp":1,
  "img/uitrusting/categorie-slapen-en-wonen-1796091221214.webp":1,
  "img/uitrusting/categorie-voortent-en-buitenkant-caravan-1796090891157-klein.webp":1,
  "img/uitrusting/categorie-voortent-en-buitenkant-caravan-1796090891157.webp":1,

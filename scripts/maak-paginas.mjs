@@ -838,7 +838,8 @@ for (const [catNaam, subs] of Object.entries(UIT || {})) {
 // Toont per uitrustingspagina maar één onderdeel tegelijk (Koken of Servies, niet allebei onder elkaar)
 const SUBTABS = "var ss=[].slice.call(document.querySelectorAll('section.sub')),cs=[].slice.call(document.querySelectorAll('.chips a'));function toon(){var h=decodeURIComponent((location.hash||'').slice(1)),el=h?document.getElementById(h):null,f=(el&&el.closest('section.sub'))||ss.filter(function(x){return x.id==h})[0]||ss[0];ss.forEach(function(x){x.hidden=x!==f});cs.forEach(function(x){x.classList.toggle('on',x.getAttribute('href')=='#'+f.id)});if(el&&el!==f&&f.contains(el))setTimeout(function(){el.scrollIntoView({block:'start'})},0)}if(ss.length>1){window.addEventListener('hashchange',toon);toon()}";
 
-const catFoto = c => (c.subs.flatMap(s => s.p).find(q => q.foto) || c.subs.flatMap(s => s.oud).find(q => q.foto) || {}).foto;
+const UITFOTO = (INST && INST.uitfoto) || {};
+const catFoto = c => UITFOTO[c.naam] || (c.subs.flatMap(s => s.p).find(q => q.foto) || c.subs.flatMap(s => s.oud).find(q => q.foto) || {}).foto;
 for (const c of UITCATS) {
   const foto = catFoto(c);
   const namen = c.subs.map(s => s.naam.toLowerCase()).join(', ');

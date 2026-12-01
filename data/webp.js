@@ -1649,6 +1649,7 @@ window.WEBP={
  "img/uitrusting/cadac-carri-chef-stelpootje-1792918598300.webp":1,
  "img/uitrusting/cadac-paella-pan-1792066200392-klein.webp":1,
  "img/uitrusting/cadac-paella-pan-1792066200392.webp":1,
+ "img/uitrusting/categorie-badkamer-en-was-1796090913195-klein.webp":1,
  "img/uitrusting/categorie-badkamer-en-was-1796090913195.webp":1,
  "img/uitrusting/categorie-keuken-1796089551158-klein.webp":1,
  "img/uitrusting/categorie-keuken-1796089551158.webp":1,

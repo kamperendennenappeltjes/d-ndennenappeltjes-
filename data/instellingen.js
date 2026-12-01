@@ -36,5 +36,8 @@ const INST={
    "p": "Dit hebben we door de jaren heen geleerd en ervaren.",
    "img": "img/tegel-tips-1793472389961.png"
   }
+ },
+ "uitfoto": {
+  "Keuken": "img/uitrusting/categorie-keuken-1796089600727.jpg"
  }
 };

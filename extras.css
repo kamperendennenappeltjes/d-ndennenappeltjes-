@@ -36,3 +36,14 @@
   body.print-pak .ukop,body.print-pak #uitgebreid{display:none!important}
   body.print-ck h1,body.print-ck h1+.lead,body.print-ck #pakbox,body.print-ck #algemeen,body.print-ck .ukop>h2,body.print-ck #uitgebreid>h2,body.print-ck #uitgebreid>.lead,body.print-ck details.uk:not(.print-doel),body.print-ck details.uk>summary{display:none!important}
 }
+/* datum bij verhalen */
+.datum{margin:.25em 0 .4em;font-size:.9rem;font-weight:700;color:var(--oranje,#f08a3c)}
+.kaart .datum{margin-top:.35em}
+.kop .datum{color:inherit;opacity:.8}
+/* affiliate-label bij uitrusting */
+.pk .aff{align-self:flex-start;font-size:.85rem}
+.pk .aff summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-weight:700;padding:3px 12px;border-radius:999px;background:rgba(240,138,60,.18);color:var(--oranje)}
+.pk .aff summary::-webkit-details-marker{display:none}
+.pk .aff summary span{font-size:1.05em;line-height:1}
+.pk .aff p{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--oranje);background:rgba(240,138,60,.10);border-radius:8px;color:var(--room)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

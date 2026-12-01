@@ -41,6 +41,7 @@ const INST={
   "Keuken": "img/uitrusting/categorie-keuken-1796089600727.jpg",
   "Slapen en wonen": "img/uitrusting/categorie-slapen-en-wonen-1796091221214.jpg",
   "Voortent en buitenkant caravan": "img/uitrusting/categorie-voortent-en-buitenkant-caravan-1796090891157.jpg",
+  "Elektra, licht en Internet": "img/uitrusting/categorie-elektra-licht-en-internet-1796107233032.jpg",
   "Badkamer en was": "img/uitrusting/categorie-badkamer-en-was-1796090913195.jpg"
  }
 };

@@ -38,6 +38,8 @@ const INST={
   }
  },
  "uitfoto": {
-  "Keuken": "img/uitrusting/categorie-keuken-1796089600727.jpg"
+  "Keuken": "img/uitrusting/categorie-keuken-1796089600727.jpg",
+  "Voortent en buitenkant caravan": "img/uitrusting/categorie-voortent-en-buitenkant-caravan-1796090891157.jpg",
+  "Badkamer en was": "img/uitrusting/categorie-badkamer-en-was-1796090913195.jpg"
  }
 };

@@ -78,7 +78,7 @@ const CAMPINGS=[
   "type": "Vakantiepark",
   "emoji": "🏖️",
   "url": "https://siblu.nl/camping/nederland/drenthe/de-lente-van-drenthe",
-  "tekst": "Aan de rand van het Gieten-Borgerbos, op loopafstand van de zwemplas 't Nije Hemelriek. Ruime kampeerveldjes, een zwembad, speeltuinen en veel fiets- en wandelroutes in de buurt.",
+  "tekst": "Park aan de rand van het Gieten-Borgerbos, met de zwemplas 't Nije Hemelriek op loopafstand. Wij zijn er vooral veel op de fiets uit geweest. Jammer dat de faciliteiten 's avonds al vroeg dicht gingen.",
   "info": {
    "Provincie": "Drenthe",
    "Adres": "Houtvester Jansenweg 2, 9462 TB Gasselte",
@@ -140,7 +140,7 @@ const CAMPINGS=[
   "plaats": "Baarlo, Limburg",
   "type": "Vakantiepark",
   "emoji": "🐉",
-  "tekst": "Een park met een middeleeuws kastelenthema, vlak bij de Maas. Het zwemparadijs heeft draken, een slotgracht en een drakenglijbaan, leuk voor de kinderen.",
+  "tekst": "Park met een ridderthema vlak bij de Maas. De kinderen gingen meteen naar het zwembad met de draken en de drakenglijbaan. De animatie was goed en het personeel vriendelijk, alleen het onderhoud mocht wel wat beter.",
   "info": {
    "Provincie": "Limburg",
    "Thema": "Middeleeuwen",
@@ -192,7 +192,7 @@ const CAMPINGS=[
   "plaats": "Ommel (gemeente Asten)",
   "type": "Vakantiepark",
   "cijfer": 7,
-  "tekst": "Groot vakantiepark in Ommel bij Asten, aan een recreatieplas met zandstrand. Met een subtropisch zwembad, glijbanen, speeltuinen en midgetgolf is er voor kinderen genoeg te doen.",
+  "tekst": "Groot park in Ommel bij Asten, aan een plas met zandstrand. Je kunt er lekker rondlopen over de laantjes. Het subtropisch zwembad was voor ons gevoel wel wat aan de koude kant.",
   "info": {
    "Oppervlakte park": "ca. 54 hectare",
    "Toeristische plaatsen": "483",
@@ -234,7 +234,7 @@ const CAMPINGS=[
   "plaats": "Houthalen-Helchteren (België)",
   "type": "Vakantiepark",
   "cijfer": 7.5,
-  "tekst": "Groot park in de bossen van Belgisch-Limburg, met een meer met zandstrand en een overdekt zwembad. De kinderen hebben zich er prima vermaakt, vooral in de binnenspeeltuin. Wel lagen de kampeerplekken achteraan op het park, en toiletpapier moest je zelf meenemen.\"",
+  "tekst": "Groot park in de bossen van Belgisch-Limburg, met een meer met zandstrand en een overdekt zwembad. De kinderen hebben zich er prima vermaakt, vooral in de binnenspeeltuin. Wel lagen de kampeerplekken achteraan op het park, en toiletpapier moest je zelf meenemen.",
   "info": {
    "Adres": "Tulpenstraat 156, 3530 Houthalen-Helchteren",
    "Aantal plaatsen": "ongeveer 478, waarvan 368 voor toertenten en caravans",
@@ -303,7 +303,7 @@ const CAMPINGS=[
   "plaats": "Soerendonk, Noord-Brabant",
   "type": "Vakantiepark",
   "emoji": "🎣",
-  "tekst": "Een gezinspark in het groen. Midden op het terrein ligt een visvijver met autovrije plekken eromheen. Er zijn speeltoestellen op de velden, een binnenspeelplaats, tennisbanen en een binnen- en buitenbad.",
+  "tekst": "Midden op het park ligt een visvijver met autovrije plekken eromheen. Hier is in 2024 de naam d'n Dennenappeltjes ontstaan, dus voor ons een speciale plek. Fijn zwembad en goede animatie. Het onderhoud kon beter.",
   "info": {
    "Provincie": "Noord-Brabant",
    "Zwembad binnen": "Ja",
@@ -358,7 +358,7 @@ const CAMPINGS=[
   "plaats": "Lommel, België",
   "type": "Camping",
   "emoji": "🏝️",
-  "tekst": "Een vakantiepark aan een meer en bos aan de rand van Lommel. Er is een strandje aan het meer, een restaurant, een binnenzwembad en een grote binnen speelruimte met water.",
+  "tekst": "Park aan een meer aan de rand van Lommel. Op het terras was er elke avond live muziek, en de kinderen konden zich uitleven op het overdekte speelstrand. De plekken waren wel opnieuw ingedeeld en daardoor best krap.",
   "info": {
    "Land": "België, Limburg",
    "Adres": "Kattenbos 169, 3920 Lommel, België",
@@ -500,7 +500,7 @@ const CAMPINGS=[
   "plaats": "Bocholt, België",
   "type": "Familiepark",
   "emoji": "🐐",
-  "tekst": "Een uitgebreid familiepark in Belgisch Limburg met buitenbaden, een strand aan het meer, een speeltuin, een restaurant en een winkel. Er is ook een kinderboerderij. Het Nationaal Park Hoge Kempen ligt op ongeveer een half uur rijden.",
+  "tekst": "Familiepark in Belgisch-Limburg met een groot buitenbad en een meer waar je kunt zwemmen en vissen. Er was zoveel animatie dat de kinderen bijna geen tijd hadden om te eten. 's Avonds naar de nostalgische disco. Met droog weer zijn de wegen wel stoffig.",
   "info": {
    "Land": "België, Limburg",
    "Adres": "Bosstraat 1, 3950 Bocholt, België",
@@ -580,7 +580,7 @@ const CAMPINGS=[
   "plaats": "Markelo (Overijssel)",
   "type": "Minicamping",
   "cijfer": 8,
-  "tekst": "Kleinschalige, groene camping net buiten Markelo, op het Twentse platteland. De ruime plaatsen hebben water, stroom en een eigen afvoerpunt. Het dorp en de wandel- en fietsroutes in de omgeving liggen dichtbij.",
+  "tekst": "Kleine camping net buiten Markelo, op het Twentse platteland. Ruime plekken van zo'n 120 m² met water, 16A en afvoer op je eigen plek. Het sanitair is nieuw en schoon, alleen de douches zijn krap.",
   "info": {
    "Adres": "Rijssenseweg 18b, 7475 VB Markelo",
    "Type plaats": "comfortabele kampeerplaatsen (ca. 120 m²)",

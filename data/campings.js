@@ -6,7 +6,7 @@ const CAMPINGS=[
   "type": "Vakantiepark",
   "emoji": "🌲",
   "url": "https://www.luttenberg.nl",
-  "tekst": "Een gemoedelijk familiepark aan de bosrand, aan de voet van de Sallandse Heuvelrug. Je loopt zo het bos in, er zijn meerdere speeltuinen en het park heeft een binnenbad, een buitenbad en een sauna. Ook handig als je wilt fietsen.",
+  "tekst": "Familiepark aan de bosrand, onder de Sallandse Heuvelrug. Het park is overzichtelijk, dus de kinderen vonden zelf hun weg. Mooi fietsgebied. Voor de volwassenen werd er op de camping zelf weinig georganiseerd.",
   "info": {
    "Provincie": "Overijssel",
    "Adres": "Heuvelweg 9, 8105 SZ Luttenberg",
@@ -234,7 +234,7 @@ const CAMPINGS=[
   "plaats": "Houthalen-Helchteren (België)",
   "type": "Vakantiepark",
   "cijfer": 7.5,
-  "tekst": "Groot vakantiepark in de bossen van Belgisch-Limburg, met een zandstrand aan een meer en een overdekt subtropisch zwembad met glijbanen. Ideaal voor gezinnen met kinderen: er is veel te doen, zodat je het park bijna niet uit hoeft.",
+  "tekst": "Groot park in de bossen van Belgisch-Limburg, met een meer met zandstrand en een overdekt zwembad. De kinderen hebben zich er prima vermaakt, vooral in de binnenspeeltuin. Wel lagen de kampeerplekken achteraan op het park, en toiletpapier moest je zelf meenemen.\"",
   "info": {
    "Adres": "Tulpenstraat 156, 3530 Houthalen-Helchteren",
    "Aantal plaatsen": "ongeveer 478, waarvan 368 voor toertenten en caravans",
@@ -433,7 +433,7 @@ const CAMPINGS=[
   "plaats": "Zeeland (Noord-Brabant)",
   "type": "Minicamping",
   "cijfer": 8,
-  "tekst": "Rustige minicamping aan een visvijver in Zeeland (Noord-Brabant). De ruime plaatsen liggen in zon of schaduw; vanaf veel plekken kijk je uit over het water. Een fijne uitvalsbasis voor vissen, wandelen en fietsen in de omgeving.",
+  "tekst": "Kleine camping in Zeeland (Brabant) rond een visvijver. Vanaf veel plekken kijk je op het water en je kunt gewoon vanaf je eigen plek vissen. De eigenaren lopen regelmatig even langs. Heb je kinderen zonder zwemdiploma, dan moet je wel goed opletten met die vijver in het midden.",
   "info": {
    "Adres": "Peelweg 37a, 5411 VC Zeeland",
    "Aantal plaatsen": "50 (70m²-150m²)",
@@ -641,7 +641,7 @@ const CAMPINGS=[
   "plaats": "Arcen (Limburg)",
   "type": "Vakantiepark",
   "cijfer": 6.5,
-  "tekst": "Landal Klein Vink is een groot recreatiepark in het bos bij Arcen. Het ligt naast Thermaal bad Arcen en aan een recreatieplas met een zandstrand. De kampeerplaatsen zijn comfortplaatsen. Je hebt er stroom, water, afvoer, kabel-tv en gratis wifi. Het is een goede basis voor gezinnen, want er zijn speeltuinen en een zwembad. Het dorpscentrum van Arcen ligt op 3 km.",
+  "tekst": "Groot park in het bos bij Arcen, naast Thermaalbad Arcen. Daar krijg je als campinggast korting op de entree, en dat is echt de moeite waard. De plekken zijn wel klein (net 80 m²) en behoorlijk schuin. Neem dus genoeg blokken mee.",
   "info": {
    "Adres": "Klein Vink 4, 5944 EX Arcen",
    "Type plaats": "Comfortplaats",

@@ -1,5 +1,9 @@
 const VID=[
  {
+  "titel": "Slaan ze nog raak? Glowgolf en de laatste dag herfstvakantie",
+  "url": "https://youtu.be/OPm-6F5vTLo"
+ },
+ {
   "titel": "Naar de wondere wereld van Enchanted Gardens",
   "url": "https://youtu.be/fcGIRJmzIEo"
  },

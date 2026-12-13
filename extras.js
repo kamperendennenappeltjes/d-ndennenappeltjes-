@@ -84,7 +84,7 @@
   /* 3. Kaarten zacht in beeld laten schuiven tijdens het scrollen (niet bij "minder beweging") */
   var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   if (!rustig && 'IntersectionObserver' in window) {
-    var SEL = '.kaart,.camp,.pk,.tegel,.tc,.vlog,.cat,.uk,.blok,.overkort,.vlak,.galerij figure';
+    var SEL = '.kaart,.camp,.pk,.tegel,.tc,.vlog,.cat,.uk,.blok,.overkort,.vlak,.galerij figure,.fcard';
     var io = new IntersectionObserver(function (items) {
       items.forEach(function (it) {
         if (!it.isIntersecting) return;

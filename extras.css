@@ -56,9 +56,10 @@ nav a[style*="flex"] img:hover,footer img:hover{animation:dwiebel .6s ease-in-ou
 footer img{animation:dzweef 5s ease-in-out infinite}
 .btn,.dk,.terugboven,.chips a,.filters button,.tabs button{transition:transform .2s,background .2s,color .2s}
 .btn:hover,.dk:hover,.terugboven:hover,.chips a:hover,.tabs button:hover{transform:translateY(-2px)}
-.kaart,.camp,.pk,.tegel,.tc,.vlog,.uk{transition:transform .25s,box-shadow .25s,border-color .25s,opacity .7s}
-.kaart:hover,.camp:hover,.pk:hover,.tegel:hover,.tc:hover,.vlog:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45);border-color:var(--oranje,#f08a3c)}
+.kaart,.camp,.pk,.tegel,.tc,.vlog,.uk,.fcard{transition:transform .25s,box-shadow .25s,border-color .25s,opacity .7s}
+.kaart:hover,.camp:hover,.pk:hover,.tegel:hover,.tc:hover,.vlog:hover,.fcard:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45);border-color:var(--oranje,#f08a3c)}
 .kaart img,.camp img{transition:transform .5s}.kaart:hover img{transform:scale(1.05)}
+.fcard img{transition:transform .6s,filter .6s}.fcard:hover img{transform:scale(1.07);filter:brightness(1.1)}
 .kaart{overflow:hidden}.kaart>a:first-child,.kaart>img:first-child{display:block;overflow:hidden}
 .galerij img,.fotos img,.rij img{transition:transform .4s,filter .4s}.galerij figure:hover img,.rij figure:hover img{transform:scale(1.03);filter:brightness(1.08)}
 main .wrap>h1,main .wrap>h2,main .wrap>.lead,.pagekop>*{animation:hop .7s cubic-bezier(.2,.7,.2,1) both}
@@ -68,8 +69,8 @@ main .wrap>.lead,.pagekop>*+*{animation-delay:.12s}
 .verschijn.zien:hover{transition-delay:0s!important}
 @media (prefers-reduced-motion:reduce){
   footer img,nav a img:hover,footer img:hover,main .wrap>h1,main .wrap>h2,main .wrap>.lead,.pagekop>*{animation:none!important}
-  .kaart,.camp,.pk,.tegel,.tc,.vlog,.uk,.btn,.kaart img{transition:none!important}
-  .kaart:hover,.camp:hover,.pk:hover,.tegel:hover,.tc:hover,.vlog:hover,.btn:hover,.kaart:hover img{transform:none}
+  .kaart,.camp,.pk,.tegel,.tc,.vlog,.uk,.fcard,.fcard img,.btn,.kaart img{transition:none!important}
+  .kaart:hover,.camp:hover,.pk:hover,.tegel:hover,.tc:hover,.vlog:hover,.fcard:hover,.fcard:hover img,.btn:hover,.kaart:hover img{transform:none}
   .verschijn{opacity:1;transform:none}
 }
 @media print{.verschijn{opacity:1!important;transform:none!important}}

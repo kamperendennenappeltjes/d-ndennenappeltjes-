@@ -1608,6 +1608,7 @@ window.WEBP={
  "img/fotos/eerder/1791966896788-1.webp":1,
  "img/fotos/eerder/1792188712048-1-klein.webp":1,
  "img/fotos/eerder/1792188712048-1.webp":1,
+ "img/hero-1797185226017.webp":1,
  "img/homefoto-campings-klein.webp":1,
  "img/homefoto-campings.webp":1,
  "img/homefoto-paklijst-1-klein.webp":1,

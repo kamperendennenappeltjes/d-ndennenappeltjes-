@@ -253,6 +253,42 @@ img[data-vn]{cursor:zoom-in}
 .abo .btn{margin:0;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
 .abo .btn svg{width:22px;height:auto}
 @media(max-width:700px){.abo .wrap{flex-direction:column;align-items:flex-start}.abo .btn{width:100%;justify-content:center;box-sizing:border-box;white-space:normal;text-align:center}}
+/* homepage vernieuwd (december 2026) */
+.hero{overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:inherit;animation:hzoom 18s ease-in-out infinite alternate}
+@keyframes hzoom{to{transform:scale(1.12)}}
+.hero h1{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.5)}.hero h1 span{color:var(--oranje)}
+.hero .btn.rood{background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.6);padding:10px 22px}
+.hero .btn.rood:hover{background:rgba(255,255,255,.18)}
+.nieuwvlog{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:0 0 16px;padding:6px 14px;border:1px solid var(--oranje);border-radius:999px;background:rgba(13,26,21,.75);color:var(--oranje);font-weight:700;font-size:.9rem;text-decoration:none}
+.nieuwvlog[hidden]{display:none}.nieuwvlog:hover{background:var(--oranje);color:#1a0f05}
+.nieuwvlog span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.hero .wrap>div{min-width:0}
+.hero .wrap>div>*{animation:hop .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>div>*:nth-child(2){animation-delay:.15s}.hero .wrap>div>*:nth-child(3){animation-delay:.3s}.hero .wrap>div>*:nth-child(n+4){animation-delay:.45s}
+.hero .logo{animation:dzweef 5s ease-in-out infinite;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}.hero .logo:hover{animation:dwiebel .6s ease-in-out}
+.tegel.mf{padding:0;overflow:hidden;background:var(--nacht)}
+.tegel .tf{position:relative;height:190px;overflow:hidden;background:var(--mos)}
+.tegel .tf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .6s}
+.tegel.mf:hover .tf img{transform:scale(1.06)}
+.tegel .tf img.b{opacity:0}.tegel.mf:hover .tf img.b{opacity:1}
+.tegel .tf.c{background:#3cae22}.tegel .tf.c img{inset:10%;width:80%;height:80%;object-fit:contain}
+.tegel .tt{padding:18px 22px 22px}.tegel .meer{display:inline-block;margin-top:12px;color:var(--oranje)}
+.topcamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:26px}
+.tc{position:relative;display:block;height:340px;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;border:2px solid transparent}
+.tc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,18,12,.92))}
+.tc .tcc{position:absolute;top:16px;right:16px;z-index:1;background:var(--oranje);color:#1a0f05;border-radius:14px;padding:8px 12px;text-align:center;line-height:1}
+.tc .tcc b{display:block;font:700 1.6rem Fredoka,sans-serif}.tc .tcc small{font-size:.7rem;font-weight:700}
+.tc .tct{position:absolute;left:20px;right:20px;bottom:18px;z-index:1}
+.tc .tct small{display:block;color:var(--oranje);font-weight:700;font-size:.85rem}.tc .tct b{display:block;font:600 1.45rem/1.2 Fredoka,sans-serif;margin:2px 0}.tc .tct span{display:block;font-size:.95rem;opacity:.88}
+.tc:hover img{transform:scale(1.06)}
+.kopje{font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--oranje);margin:0 0 4px}
+.kopregel{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}.kopregel h2{margin:0}.kopregel a{font-weight:700;text-decoration:none}
+.overkort{display:flex;flex-wrap:wrap;gap:44px;align-items:center;background:var(--den);border:2px solid rgba(240,138,60,.35);border-radius:28px;padding:40px}
+.overkort img{flex:1 1 300px;max-width:440px;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;transform:rotate(-2deg);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.overkort>div{flex:1 1 360px}.overkort p{font-size:1.08rem}
+@media(max-width:600px){.overkort{padding:24px}}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero .wrap>div>*,.hero .logo{animation:none}}
 </style><link rel="stylesheet" href="extras.css"></head><body>
 <nav><div class="wrap"><a href="./" data-r="#home" style="display:flex"><img src="img/logo.png" alt="Home"></a><b>d'n Dennenappeltjes</b>
 <button class="menuknop" id="mk" aria-expanded="false" aria-controls="lk">Menu</button>
@@ -260,18 +296,21 @@ img[data-vn]{cursor:zoom-in}
 <main>
 
 <div class="page" id="p-home"><header class="hero"><div class="wrap"><div>
-<h1>Kamperen met d'n Dennenappeltjes</h1>
+<a class="nieuwvlog" id="nieuwvlog" target="_blank" rel="noopener" hidden><span></span></a>
+<h1>Kamperen met <span>d'n Dennenappeltjes</span></h1>
 <p>Met de caravan op pad, met het hele gezin. Onze uitrusting, verhalen, tips en door ons bezochten campings, bij elkaar op één plek.</p>
 <a class="btn" href="verhalen/">Lees onze verhalen</a><a class="btn rood" href="campings/">De door ons 
 bezochten campings</a></div>
 <img class="logo" src="img/logo.png" alt="Logo van d'n Dennenappeltjes"></div></header>
 <section class="abo"><div class="wrap"><div class="abotxt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><div><b>Mis geen enkele kampeertrip</b><small>Abonneer je gratis op ons YouTube-kanaal.</small></div></div><a class="btn rood" href="https://www.youtube.com/@kamperenmetdndennenappeltjes?sub_confirmation=1" target="_blank" rel="noopener">Klik hier en abonneer op YouTube op ons kanaal</a></div></section>
 <section class="s-den"><div class="wrap"><h2>Waar zoek je naar?</h2><div class="tegels">
-<a class="tegel" href="paklijst/"><span><img src="img/tegel-paklijst-1793471580817.png" alt=""></span><h3>Wat neem je mee</h3><p>Verschillende paklijsten, een algemene of per seizoen. Klaar om af te vinken of uit te printen.</p></a>
-<a class="tegel" href="campings/"><span><img src="img/tegel-campings-1793472777532.png" alt=""></span><h3>Campings</h3><p>Waar wij waren en wat wij ervan vonden.</p></a>
-<a class="tegel" href="verhalen/"><span>📖</span><h3>Verhalen</h3><p>Liever wat lezen, lees dan hier onze verhalen van onze kampeertrips.</p></a>
-<a class="tegel" href="tips/"><span><img src="img/tegel-tips-1793472389961.png" alt=""></span><h3>Tips</h3><p>Dit hebben we door de jaren heen geleerd en ervaren.</p></a>
-</div></div></section></div>
+<a class="tegel mf" href="paklijst/"><div class="tf"><img src="img/homefoto-paklijst-1.jpg" alt="Onze kampeerspullen klaar om in te pakken" loading="lazy"><img class="b" src="img/homefoto-paklijst-2.jpg" alt="De aanhanger ingepakt met kratten" loading="lazy" style="object-position:center 45%"></div><div class="tt"><h3>Wat neem je mee</h3><p>Verschillende paklijsten, een algemene of per seizoen. Klaar om af te vinken of uit te printen.</p><b class="meer">Bekijk &rarr;</b></div></a>
+<a class="tegel mf" href="campings/"><div class="tf"><img src="img/homefoto-campings.jpg" alt="Luchtfoto van een camping met meertje en zwembad" loading="lazy"></div><div class="tt"><h3>Campings</h3><p>Waar wij waren en wat wij ervan vonden.</p><b class="meer">Bekijk &rarr;</b></div></a>
+<a class="tegel mf" href="verhalen/"><div class="tf"><img src="img/homefoto-verhalen.jpg" alt="Getekend kampeergezin bij de caravan in een opengeslagen boek" loading="lazy" style="object-position:center 88%"></div><div class="tt"><h3>Verhalen</h3><p>Liever wat lezen, lees dan hier onze verhalen van onze kampeertrips.</p><b class="meer">Bekijk &rarr;</b></div></a>
+<a class="tegel mf" href="tips/"><div class="tf c"><img src="img/homefoto-tips.jpg" alt="Tips en tricks" loading="lazy"></div><div class="tt"><h3>Tips</h3><p>Dit hebben we door de jaren heen geleerd en ervaren.</p><b class="meer">Bekijk &rarr;</b></div></a>
+</div></div></section>
+<section class="s-mos" id="topcampsvak" hidden><div class="wrap"><div class="kopregel"><div><p class="kopje">De door ons</p><h2>Best beoordeelde campings</h2></div><a href="campings/" data-r="#campings">Alle campings &rarr;</a></div><div class="topcamps" id="topcamps"></div></div></section>
+<section class="s-den"><div class="wrap"><div class="overkort"><img id="overkortfoto" src="img/foto-3.jpg" alt="Ons gezin op een uitkijktoren boven het bos" loading="lazy"><div><p class="kopje">Over ons</p><h2>Wij zijn d'n Dennenappeltjes</h2><p>Een kampeergezin uit Brabant: Egbert, Renate, Jayden en Kaitlyn. Met onze Hobby-caravan trekken we er zo vaak mogelijk op uit, in elk seizoen, ook als er sneeuw ligt.</p><p>Onze naam? Die komt van een dennenappel als weerstation, die we in 2019 aan de tent kregen.</p><a class="btn" href="over-ons/" data-r="#over">Lees ons verhaal</a></div></div></div></section></div>
 
 <section id="p-over" class="page s-den"><div class="wrap twee" id="overwrap"></div></section>
 
@@ -644,7 +683,8 @@ var TI=INST.tegelinfo||{},EQ=function(x){return String(x).replace(/&/g,'&amp;').
 Object.keys(TI).forEach(function(k){var o=TI[k];if(TG[k]&&o){if(o.i)TG[k][0]=o.i;if(o.t)TG[k][1]=o.t;if(o.p)TG[k][2]=o.p;if(o.img)TG[k][4]=o.img}});
 var TL=(Array.isArray(INST.tegels)&&INST.tegels.length)?INST.tegels:(Object.keys(TI).length?['paklijst','campings','verhalen','tips']:null);
 if(TL){var w=document.querySelector('#p-home .tegels'),ids=TL.filter(function(k,i,a){return TG[k]&&a.indexOf(k)==i});
-if(w&&ids.length)w.innerHTML=ids.map(function(k){var g=TG[k];return '<a class="tegel" href="'+g[3]+'"><span>'+(g[4]?'<img src="'+EQ(g[4])+'" alt="">':EQ(g[0]))+'</span><h3>'+EQ(g[1])+'</h3><p>'+EQ(g[2])+'</p></a>'}).join('')}
+var HF={paklijst:['img/homefoto-paklijst-1.jpg','img/homefoto-paklijst-2.jpg','','Onze kampeerspullen klaar om in te pakken'],campings:['img/homefoto-campings.jpg','','','Luchtfoto van een camping met meertje en zwembad'],verhalen:['img/homefoto-verhalen.jpg','','center 88%','Getekend kampeergezin bij de caravan in een opengeslagen boek'],tips:['img/homefoto-tips.jpg','','c','Tips en tricks']},WF=function(s){var M=window.WEBP,x=String(s).replace(/\.(jpe?g|png)$/i,'.webp');return M&&x!==s&&M[x]?x:s};
+if(w&&ids.length)w.innerHTML=ids.map(function(k){var g=TG[k],f=HF[k];if(f)return '<a class="tegel mf" href="'+g[3]+'"><div class="tf'+(f[2]=='c'?' c':'')+'"><img src="'+WF(f[0])+'" alt="'+EQ(f[3])+'" loading="lazy"'+(f[2]&&f[2]!='c'?' style="object-position:'+f[2]+'"':'')+'>'+(f[1]?'<img class="b" src="'+WF(f[1])+'" alt="" loading="lazy" style="object-position:center 45%">':'')+'</div><div class="tt"><h3>'+EQ(g[1])+'</h3><p>'+EQ(g[2])+'</p><b class="meer">Bekijk &rarr;</b></div></a>';return '<a class="tegel" href="'+g[3]+'"><span>'+(g[4]?'<img src="'+EQ(g[4])+'" alt="">':EQ(g[0]))+'</span><h3>'+EQ(g[1])+'</h3><p>'+EQ(g[2])+'</p></a>'}).join('')}
 }catch(e){}})();
 </script>
 <script>
@@ -674,5 +714,24 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 addEventListener('hashchange',function(){setTimeout(deelUpd,0)});deelUpd();})();
 </script>
 <script>document.getElementById('fotoboven').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});</script>
+<script>
+/* Homepage: nieuwste vlog in de hero en de best beoordeelde campings */
+(function(){try{
+var E=function(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+var M=window.WEBP||{},K=function(s){if(!s||/^https?:/.test(s))return s;var t=String(s).replace(/^\//,''),k=t.replace(/\.(jpe?g|png|webp)$/i,'-klein.webp'),w=t.replace(/\.(jpe?g|png)$/i,'.webp');return M[k]?k:(M[w]?w:t)};
+var nv=document.getElementById('nieuwvlog');
+if(nv&&typeof VID!=='undefined'&&VID&&VID[0]&&VID[0].url){nv.href=VID[0].url;nv.querySelector('span').textContent='Nieuwe vlog: '+(VID[0].titel||'bekijk hem op YouTube');nv.hidden=false}
+var of=document.getElementById('overkortfoto');
+if(of&&typeof OVER!=='undefined'&&OVER&&OVER.foto){of.src=K(OVER.foto).replace(/-klein\.webp$/,'.webp');if(OVER.alt)of.alt=OVER.alt}
+if(typeof CAMPINGS==='undefined'||!Array.isArray(CAMPINGS))return;
+var n=function(c){var x=parseFloat(String(c.cijfer==null?'':c.cijfer).replace(',','.'));return isFinite(x)?x:null};
+var top=CAMPINGS.filter(function(c){return c&&c.id&&c.foto&&n(c)!=null}).sort(function(a,b){return n(b)-n(a)}).slice(0,3);
+if(!top.length)return;
+var plek=function(c){var pl=String(c.plaats||'').trim(),ld=String(c.land||'').trim();if(ld&&(/^n(l|ederland)$/i.test(ld)||pl.toLowerCase().indexOf(ld.toLowerCase())>-1))ld='';return [pl,ld].filter(Boolean).join(' · ')};
+var kort=function(t){t=String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();var m=t.match(/^.*?[.!?](\s|$)/),z=m?m[0].trim():t;return z.length>110?z.slice(0,107).replace(/\s+\S*$/,'')+'…':z};
+document.getElementById('topcamps').innerHTML=top.map(function(c){return '<a class="tc" href="#camping/'+E(c.id)+'"><img src="'+E(K(c.foto))+'" alt="'+E(c.naam)+'" loading="lazy"><span class="tcc"><b>'+E(String(c.cijfer).replace('.',','))+'</b><small>van 10</small></span><span class="tct"><small>'+E(plek(c))+'</small><b>'+E(c.naam)+'</b><span>'+E(kort(c.tekst))+'</span></span></a>'}).join('');
+document.getElementById('topcampsvak').hidden=false;
+}catch(e){}})();
+</script>
 <script src="extras.js" defer></script>
 </body></html>

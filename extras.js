@@ -80,4 +80,30 @@
     var doel = p.closest('details.uk') || d.getElementById('chkbox') || d.getElementById('uitgebreid');
     if (doel) druk('print-ck', doel, leeg);
   });
+
+  /* 3. Kaarten zacht in beeld laten schuiven tijdens het scrollen (niet bij "minder beweging") */
+  var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (!rustig && 'IntersectionObserver' in window) {
+    var SEL = '.kaart,.camp,.pk,.tegel,.tc,.vlog,.cat,.uk,.blok,.overkort,.vlak,.galerij figure';
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) {
+        if (!it.isIntersecting) return;
+        it.target.classList.add('zien'); io.unobserve(it.target);
+      });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    var zoek = function () {
+      var vh = window.innerHeight || 800, n = 0;
+      [].forEach.call(d.querySelectorAll(SEL), function (e) {
+        if (e.__vs) return; e.__vs = 1;
+        var r = e.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) return; /* al in beeld: niet verbergen */
+        if (!r.width && !r.height) { e.__vs = 0; return; } /* verborgen pagina: later opnieuw */
+        e.classList.add('verschijn'); e.style.transitionDelay = ((n++ % 4) * 70) + 'ms'; io.observe(e);
+      });
+    };
+    var wacht = 0, later = function () { clearTimeout(wacht); wacht = setTimeout(zoek, 60); };
+    zoek();
+    if (window.MutationObserver) new MutationObserver(later).observe(d.querySelector('main') || d.body, { childList: true, subtree: true });
+    addEventListener('hashchange', later);
+  }
 })();

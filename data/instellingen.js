@@ -16,7 +16,8 @@ const INST={
   "campings.vlog.kopmeer": "Enkele van onze vlog's",
   "campings.fotos": "Enkele foto’s van deze plek",
   "filt.k.tv": "TV-aansluiting",
-  "home.vlog": "Laatste nieuwe vlog:"
+  "home.vlog": "Laatste nieuwe vlog:",
+  "home.knop2": "De door ons \nbezochte campings"
  },
  "tegelinfo": {
   "paklijst": {

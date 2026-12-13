@@ -23,7 +23,7 @@ const FOTOSDATA = laad('data/fotos.js', 'FOTOS', {});
 const VIDDATA = laad('data/videos.js', 'VID', []);
 // Aangepaste titels en teksten uit Beheer > Paginateksten. Is er niets aangepast, dan blijft de standaardtekst staan.
 const TX = (INST && INST.teksten) || {};
-const LOGO = (INST && INST.logo) || 'img/logo.png';
+const LOGO = (INST && INST.logo) || 'img/logo-klein.webp'; // klein logo (12 KB), wordt maar 44-90 px groot getoond
 const DELEN = (INST && INST.delen) || 'img/delen-logo.jpg';
 const tx = (k, std) => (TX[k] != null && String(TX[k]).trim() !== '') ? String(TX[k]).trim() : std;
 // Opmaak van uitgebreide verhalen (Beheer > Verhalen): tekstgrootte, breedte zijfoto's, plaats van de tekst. Zonder keuze blijft de standaard staan.

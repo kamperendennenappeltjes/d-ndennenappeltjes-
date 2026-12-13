@@ -84,3 +84,16 @@ main .wrap>.lead,.pagekop>*+*{animation-delay:.12s}
 #dwa::before{background:#25d366}
 #dsh{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 6L7 12l10 6' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3Ccircle cx='17' cy='5' r='3.4'/%3E%3Ccircle cx='6' cy='12' r='3.4'/%3E%3Ccircle cx='17' cy='19' r='3.4'/%3E%3C/svg%3E")}
 #dkp{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E")}
+/* Telefoon en tablet (geen muis): beweging bij aantikken en bij in beeld komen, want daar bestaat "erover bewegen" niet */
+@media (hover:none){
+  .kaart,.camp,.pk,.tegel,.tc,.vlog,.fcard,.btn,.dk{-webkit-tap-highlight-color:transparent}
+  .kaart:active,.camp:active,.pk:active,.tegel:active,.tc:active,.vlog:active,.fcard:active{transform:scale(.97);border-color:var(--oranje,#f08a3c);transition:transform .12s}
+  .btn:active,.dk:active,.chips a:active,.tabs button:active{transform:scale(.94);transition:transform .1s}
+  .verschijn .tf img,.verschijn.tc img,.verschijn.kaart img,.verschijn.fcard img{transform:scale(1.14)}
+  .verschijn.zien .tf img,.verschijn.zien.tc img,.verschijn.zien.kaart img,.verschijn.zien.fcard img{transform:none;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .1s}
+  nav a[style*="flex"] img:active,footer img:active{animation:dwiebel .6s ease-in-out}
+}
+@media (hover:none) and (prefers-reduced-motion:reduce){
+  .verschijn .tf img,.verschijn.tc img,.verschijn.kaart img,.verschijn.fcard img{transform:none}
+  .kaart:active,.camp:active,.pk:active,.tegel:active,.tc:active,.vlog:active,.fcard:active,.btn:active,.dk:active{transform:none}
+}

@@ -108,7 +108,7 @@
   }
 
   /* 4. Telefoon: een kaart reageert zodra je hem aanraakt, ook als je daarmee gaat scrollen */
-  if (!rustig && window.matchMedia && matchMedia('(hover:none)').matches) {
+  if (!rustig && 'ontouchstart' in window) { /* sommige telefoons zeggen ten onrechte dat ze kunnen 'zweven', dus niet op hover:none vertrouwen */
     var KAART = '.kaart,.camp,.pk,.tegel,.tc,.vlog,.fcard';
     d.addEventListener('touchstart', function (e) {
       var k = e.target.closest && e.target.closest(KAART); if (!k) return;

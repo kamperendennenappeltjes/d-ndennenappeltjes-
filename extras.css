@@ -116,3 +116,11 @@ main .wrap>.lead,.pagekop>*+*{animation-delay:.12s}
   .tegel .tf.c img{transform-origin:center}
 }
 @media (hover:none) and (prefers-reduced-motion:reduce){.tegel.aan .tf img,.tc.aan img{transform:none}}
+
+/* Aanraak-effect ("aan" wordt alleen bij aanraken gezet, dus dit geldt nooit voor de muis). Ook buiten (hover:none), want sommige telefoons melden dat ze kunnen zweven */
+.kaart.aan,.camp.aan,.pk.aan,.tegel.aan,.tc.aan,.vlog.aan,.fcard.aan{transform:translateY(-6px) scale(1.01);box-shadow:0 18px 40px rgba(0,0,0,.45);border-color:var(--oranje,#f08a3c);transition:transform .25s,box-shadow .25s,border-color .25s;transition-delay:0s!important}
+.kaart.aan.aan img,.fcard.aan.aan img{transform:scale(1.08);filter:brightness(1.08);transition:transform .45s,filter .45s}
+.tegel.aan.aan .tf img,.tc.aan.aan img{transform:scale(1.16);filter:brightness(1.1);transition:transform .4s,filter .4s,opacity .4s}
+.tegel.mf.aan .tf img.b{opacity:1}
+.camp.aan.aan img{transform:scale(1.2) rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .35s,box-shadow .35s}
+@media (prefers-reduced-motion:reduce){.kaart.aan,.camp.aan,.pk.aan,.tegel.aan,.tc.aan,.vlog.aan,.fcard.aan,.kaart.aan.aan img,.fcard.aan.aan img,.tegel.aan.aan .tf img,.tc.aan.aan img,.camp.aan.aan img{transform:none}}

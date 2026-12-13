@@ -77,6 +77,7 @@ main{padding:64px 0 72px;min-height:60vh}
 @media print{.bk,.ytcta{display:none!important}}
 .lead{color:var(--zacht);max-width:62ch}
 .foto{width:100%;max-height:380px;border-radius:18px;display:block;object-fit:cover;margin:0 0 18px}
+.foto.heel{max-height:none;height:auto;object-fit:contain}
 .btn{display:inline-block;background:var(--oranje);color:#1a0f05;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:999px;margin:6px 10px 0 0}
 .btn.s{background:transparent;color:var(--room);border:2px solid var(--oranje);padding:10px 22px}
 .feiten{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0}
@@ -1037,7 +1038,7 @@ fs.writeFileSync('contact/index.html', pagina({ kruimels: [[tx('menu.contact', '
 <p class="lead">${esc(tx('contact.lead', 'Een vraag over een camping, onze uitrusting of een video? Stuur ons een bericht, we reageren zo snel mogelijk.'))}</p>
 <p><a class="btn" href="mailto:${esc(MAILADRES)}">${esc(MAILADRES)}</a></p>
 <form class="form" id="cf" data-mail="${esc(MAILADRES)}"><input id="cn" placeholder="Je naam" required aria-label="Je naam"><textarea id="cb" rows="5" placeholder="Je bericht" required aria-label="Je bericht"></textarea><button class="btn" style="border:0;cursor:pointer;font:inherit;font-weight:700;justify-self:start">Stuur ons een mail</button></form></div>
-<img class="foto" src="${esc(rel((INST && INST.contact) || 'img/foto-7.jpg'))}" alt="Twee kampeerders bij de caravans"></div>`
+<img class="foto heel" src="${esc(rel((INST && INST.contact) || 'img/foto-7.jpg'))}" alt="Twee kampeerders bij de caravans"></div>`
 }));
 urls.push(['contact/', 0.4]);
 

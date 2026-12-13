@@ -788,8 +788,21 @@ ${ytStd()}
     const TL = (Array.isArray(INST.tegels) && INST.tegels.length) ? INST.tegels : ['paklijst', 'campings', 'verhalen', 'tips'];
     const ids = TL.filter((k, i, a) => TG[k] && a.indexOf(k) === i);
     if (ids.length) {
-      const tegels = ids.map(k => { const g = TG[k]; return `<a class="tegel" href="${g[3]}"><span>${g[4] ? `<img src="${esc(g[4])}" alt="">` : esc(g[0])}</span><h3>${esc(g[1])}</h3><p>${esc(g[2])}</p></a>`; }).join('\n');
-      h = h.replace(/(<div class="tegels">)[\s\S]*?(<\/div><\/div><\/section><\/div>)/, (m, a, b) => `${a}\n${tegels}\n${b}`);
+      // Grote foto's op de knoppen: zelfde standaard als in index.html en beheer.html (HFD); Beheer kan ze aanpassen of uitzetten ('geen')
+      const HFD = { paklijst: { foto: 'img/homefoto-paklijst-1.jpg', foto2: 'img/homefoto-paklijst-2.jpg', alt: 'Onze kampeerspullen klaar om in te pakken' }, campings: { foto: 'img/homefoto-campings.jpg', alt: 'Luchtfoto van een camping met meertje en zwembad' }, verhalen: { foto: 'img/homefoto-verhalen.jpg', pos: 'onder', alt: 'Getekend kampeergezin bij de caravan in een opengeslagen boek' }, tips: { foto: 'img/homefoto-tips.jpg', fit: 'heel', kl: '#3cae22', alt: 'Tips en tricks' } };
+      const HV = (k, f) => { const v = (TI[k] || {})[f]; if (v != null && v !== '') return v === 'geen' ? '' : v; return (HFD[k] || {})[f] || ''; };
+      const POS = { midden: 'center', boven: 'center 15%', onder: 'center 88%' };
+      const BK = (TX && TX['home.bekijk']) || 'Bekijk →';
+      const tegels = ids.map(k => {
+        const g = TG[k], f1 = HV(k, 'foto');
+        if (f1) {
+          const f2 = HV(k, 'foto2'), st = ` style="object-position:${POS[HV(k, 'pos')] || 'center'}"`, heel = HV(k, 'fit') === 'heel';
+          return `<a class="tegel mf" href="${g[3]}"><div class="tf${heel ? ' c' : ''}"${heel ? ` style="background:${esc(HV(k, 'kl') || '#21402c')}"` : ''}><img src="${esc(f1)}" alt="${esc((HFD[k] || {}).alt || g[1])}" loading="lazy"${st}>${f2 ? `<img class="b" src="${esc(f2)}" alt="" loading="lazy"${st}>` : ''}</div><div class="tt"><h3>${esc(g[1])}</h3><p>${esc(g[2])}</p><b class="meer">${esc(BK)}</b></div></a>`;
+        }
+        return `<a class="tegel" href="${g[3]}"><span>${g[4] ? `<img src="${esc(g[4])}" alt="">` : esc(g[0])}</span><h3>${esc(g[1])}</h3><p>${esc(g[2])}</p></a>`;
+      }).join('\n');
+      // Alleen het blok met de knoppen vervangen (tot de eerste </div></div></section>), zodat de blokken eronder blijven staan
+      h = h.replace(/(<div class="tegels">)[\s\S]*?(<\/div><\/div><\/section>)/, (m, a, b) => `${a}\n${tegels}\n${b}`);
     }
     // Teksten bovenaan de homepage (Beheer > Paginateksten > Home en YouTube-oproep)
     const zet = (re, k) => { const v = TX[k]; if (v != null && String(v).trim() !== '') h = h.replace(re, (m, a, _, b) => a + esc(String(v).trim()) + b); };

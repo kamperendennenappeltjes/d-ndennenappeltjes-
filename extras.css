@@ -74,3 +74,13 @@ main .wrap>.lead,.pagekop>*+*{animation-delay:.12s}
   .verschijn{opacity:1;transform:none}
 }
 @media print{.verschijn{opacity:1!important;transform:none!important}}
+
+/* Icoontjes op de deelknoppen (WhatsApp, Delen met drie puntjes, Link kopiëren) */
+.deel .dk{display:inline-flex;align-items:center;gap:8px}
+.deel .dk[hidden]{display:none}
+.deel .dk::before{content:"";width:18px;height:18px;flex:none;background:var(--oranje,#f08a3c);-webkit-mask:var(--ik) center/contain no-repeat;mask:var(--ik) center/contain no-repeat;transition:background .2s}
+.deel .dk:hover::before,.deel .dk:focus-visible::before{background:#1a0f05}
+#dwa{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z'/%3E%3C/svg%3E")}
+#dwa::before{background:#25d366}
+#dsh{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 6L7 12l10 6' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3Ccircle cx='17' cy='5' r='3.4'/%3E%3Ccircle cx='6' cy='12' r='3.4'/%3E%3Ccircle cx='17' cy='19' r='3.4'/%3E%3C/svg%3E")}
+#dkp{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E")}

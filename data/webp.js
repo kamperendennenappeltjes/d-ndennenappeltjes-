@@ -1620,6 +1620,7 @@ window.WEBP={
  "img/homefoto-verhalen.webp":1,
  "img/landal-klein-vink-voorheen-roompot-klein-vink-1792863745518-klein.webp":1,
  "img/landal-klein-vink-voorheen-roompot-klein-vink-1792863745518.webp":1,
+ "img/logo-klein.webp":1,
  "img/logo.webp":1,
  "img/over-ons-2-1792003095693-klein.webp":1,
  "img/over-ons-2-1792003095693.webp":1,

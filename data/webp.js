@@ -1,4 +1,6 @@
 window.WEBP={
+ "img/beheer-icoon-192.webp":1,
+ "img/beheer-icoon-512.webp":1,
  "img/camping-blauwemeer-1791968351216-klein.webp":1,
  "img/camping-blauwemeer-1791968351216.webp":1,
  "img/camping-het-peelvenneke-1791997319760-klein.webp":1,

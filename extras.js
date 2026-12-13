@@ -106,4 +106,19 @@
     if (window.MutationObserver) new MutationObserver(later).observe(d.querySelector('main') || d.body, { childList: true, subtree: true });
     addEventListener('hashchange', later);
   }
+
+  /* 4. Telefoon: een kaart reageert zodra je hem aanraakt, ook als je daarmee gaat scrollen */
+  if (!rustig && window.matchMedia && matchMedia('(hover:none)').matches) {
+    var KAART = '.kaart,.camp,.pk,.tegel,.tc,.vlog,.fcard';
+    d.addEventListener('touchstart', function (e) {
+      var k = e.target.closest && e.target.closest(KAART); if (!k) return;
+      clearTimeout(k.__aan); k.classList.add('aan');
+    }, { passive: true });
+    var los = function (e) {
+      var k = e.target.closest && e.target.closest(KAART); if (!k) return;
+      clearTimeout(k.__aan); k.__aan = setTimeout(function () { k.classList.remove("aan"); }, 900);
+    };
+    d.addEventListener('touchend', los, { passive: true });
+    d.addEventListener('touchcancel', los, { passive: true });
+  }
 })();

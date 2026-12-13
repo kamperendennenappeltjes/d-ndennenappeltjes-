@@ -1,5 +1,5 @@
 const INST={
- "hero": "img/foto-1.jpg",
+ "hero": "img/hero-1797185226017.jpg",
  "contact": "img/foto-7.jpg",
  "tegels": [
   "paklijst",

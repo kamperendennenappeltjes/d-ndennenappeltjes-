@@ -1637,7 +1637,7 @@ window.WEBP={
  "img/seizoen/halloween/snoep.webp":1,
  "img/seizoen/halloween/spin.webp":1,
  "img/seizoen/halloween/tak.webp":1,
- "img/seizoen/halloween/vleermuis-anim.webp":1,
+ "img/seizoen/halloween/vleermuis-vlieg.webp":1,
  "img/seizoen/halloween/vleermuis.webp":1,
  "img/seizoen/halloween/web.webp":1,
  "img/seizoen/kerst/bal-donkerrood.webp":1,

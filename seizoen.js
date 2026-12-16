@@ -99,7 +99,9 @@ SZ.toon=function(id){var h=document.querySelector('#p-home .hero')||document.que
  if(id=='pasen'){var ep=w<700?[[6,20,34],[22,50,28],[50,26,26],[78,44,30],[94,16,36]]:[[3,30,44],[10,70,34],[18,20,30],[27,90,38],[45,40,32],[56,96,38],[73,80,36],[82,24,30],[90,64,36],[97,26,44]];hang(L,ep,0,function(i){return P+'ei-'+(i%6)+'.webp'},'linear-gradient(#f7c6dd,#d79ac0)')}
  if(id=='zomer')[['blad-lo','sz-blad sz-lo'],['blad-r','sz-blad sz-r'],['blad-lb','sz-blad sz-lb'],['blad-rb','sz-blad sz-rb'],['zon','sz-zon'],['margrieten','sz-margriet'],['stoel','sz-stoel'],['glas','sz-glas'],['bal','sz-strandbal'],['wegwijzer','sz-wijzer'],['bloembak','sz-bloembak']].forEach(function(z){L.insertAdjacentHTML('beforeend','<img class="sz-z '+z[1]+'" src="'+src(P+z[0]+'.webp')+'" alt="">')});
  var R={kerst:'sneeuw',carnaval:'confetti',pasen:'bloesem',sinterklaas:'sint'}[id];
- if(R&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))regen(L,R)};
+ if(R){var mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  if(!mq||!mq.matches)regen(L,R);
+  else if(mq.addEventListener)mq.addEventListener('change',function x(){if(!mq.matches&&L.isConnected){mq.removeEventListener('change',x);regen(L,R)}})}};
 
 /* Automatisch starten op de homepage */
 SZ.start=function(){var q=(location.search.match(/[?&]thema=([a-z]+)/)||[])[1],id;

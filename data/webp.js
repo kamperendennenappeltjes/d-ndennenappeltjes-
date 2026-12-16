@@ -1642,6 +1642,7 @@ window.WEBP={
  "img/seizoen/kerst/bal-streep.webp":1,
  "img/seizoen/kerst/slinger.webp":1,
  "img/seizoen/logo-carnaval.webp":1,
+ "img/seizoen/logo-halloween.webp":1,
  "img/seizoen/logo-kerst.webp":1,
  "img/seizoen/logo-pasen.webp":1,
  "img/seizoen/logo-sinterklaas.webp":1,

@@ -284,7 +284,7 @@ var c0=ckRead();if(!c0)b.hidden=false;else if(c0.stat&&window.startGC)startGC();
     fetch('https://formsubmit.co/ajax/' + f.getAttribute('data-doel'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'fout'); }); })
       .then(function () { f.reset(); meld('Bedankt voor je bericht! We reageren zo snel mogelijk.'); })
-      .catch(function () { meld('Het versturen is niet gelukt. Probeer het later nog eens, of stuur ons gewoon een mailtje via de knop hieronder.', true); })
+      .catch(function (err) { var m = (err && err.message) || ''; if (window.console) console.warn('Contactformulier:', m); meld('Het versturen is niet gelukt. Probeer het later nog eens, of stuur ons gewoon een mailtje via de knop hieronder.' + (m && m !== 'fout' ? ' (' + m + ')' : ''), true); })
       .then(function () { knop.disabled = false; knop.textContent = 'Bericht versturen'; });
   };
 })();</script>

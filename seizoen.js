@@ -76,7 +76,7 @@ var CSS='.hero .sz-laag{position:absolute;inset:0;z-index:1;pointer-events:none;
 '.hero .sz-blad{transform-origin:0 0;animation:szblad 7s ease-in-out infinite}@keyframes szblad{0%,100%{transform:rotate(0)}50%{transform:rotate(1.2deg)}}'+
 '.hero .sz-lb{left:-8px;top:-8px;width:clamp(150px,25vw,370px)}.hero .sz-rb{right:-8px;top:-8px;width:clamp(200px,38vw,560px);transform-origin:100% 0;animation-delay:-3s}'+
 '.hero .sz-r{right:-6px;top:30%;width:clamp(60px,11vw,160px);transform-origin:100% 50%;animation-delay:-5s}.hero .sz-lo{left:-8px;bottom:-8px;width:clamp(130px,22vw,320px);transform-origin:0 100%;animation-delay:-2s}'+
-'@media(min-width:701px){.hero.sz-zomer img.logo{position:relative;top:-110px;left:-7vw}.hero.sz-halloween img.logo{position:relative;top:-60px;left:-3vw}}'+
+'@media(min-width:701px){.hero.sz-zomer img.logo{position:relative;top:-40px;left:1vw}.hero.sz-halloween img.logo{position:relative;top:-60px;left:-3vw}}'+
 '.hero .sz-zon{left:calc(43% - clamp(40px,6vw,90px));top:4%;width:clamp(80px,12vw,180px);animation:szzon 5s ease-in-out infinite}@keyframes szzon{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.05)}}'+
 '.hero .sz-margriet{left:-10px;bottom:-6px;width:clamp(110px,15vw,220px);transform-origin:50% 100%;animation:szwip 4s ease-in-out infinite}@keyframes szwip{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}'+
 '.hero .sz-stoel{left:53%;bottom:2%;width:clamp(90px,11vw,160px)}.hero .sz-glas{left:calc(53% + clamp(80px,10vw,150px));bottom:2%;width:clamp(34px,4vw,58px)}'+

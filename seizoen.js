@@ -76,7 +76,7 @@ var CSS='.hero .sz-laag{position:absolute;inset:0;z-index:1;pointer-events:none;
 '.hero .sz-blad{transform-origin:0 0;animation:szblad 7s ease-in-out infinite}@keyframes szblad{0%,100%{transform:rotate(0)}50%{transform:rotate(1.2deg)}}'+
 '.hero .sz-lb{left:-8px;top:-8px;width:clamp(150px,25vw,370px)}.hero .sz-rb{right:-8px;top:-8px;width:clamp(200px,38vw,560px);transform-origin:100% 0;animation-delay:-3s}'+
 '.hero .sz-r{right:-6px;top:30%;width:clamp(60px,11vw,160px);transform-origin:100% 50%;animation-delay:-5s}.hero .sz-lo{left:-8px;bottom:-8px;width:clamp(130px,22vw,320px);transform-origin:0 100%;animation-delay:-2s}'+
-'@media(min-width:701px){.hero.sz-zomer img.logo{position:relative;top:-110px;left:-7vw}.hero.sz-halloween img.logo{position:relative;top:-120px;left:-5vw}}'+
+'@media(min-width:701px){.hero.sz-zomer img.logo{position:relative;top:-110px;left:-7vw}.hero.sz-halloween img.logo{position:relative;top:-60px;left:-3vw}}'+
 '.hero .sz-zon{left:calc(43% - clamp(40px,6vw,90px));top:4%;width:clamp(80px,12vw,180px);animation:szzon 5s ease-in-out infinite}@keyframes szzon{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.05)}}'+
 '.hero .sz-margriet{left:-10px;bottom:-6px;width:clamp(110px,15vw,220px);transform-origin:50% 100%;animation:szwip 4s ease-in-out infinite}@keyframes szwip{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}'+
 '.hero .sz-stoel{left:53%;bottom:2%;width:clamp(90px,11vw,160px)}.hero .sz-glas{left:calc(53% + clamp(80px,10vw,150px));bottom:2%;width:clamp(34px,4vw,58px)}'+
@@ -88,10 +88,10 @@ var CSS='.hero .sz-laag{position:absolute;inset:0;z-index:1;pointer-events:none;
 '.hero .sz-h{position:absolute;height:auto}'+
 '.hero .sz-maan{left:50%;top:5%;width:clamp(70px,9vw,140px);filter:drop-shadow(0 0 30px rgba(255,220,120,.55))}'+
 '.hero .sz-web{left:-4px;top:-4px;width:clamp(140px,22vw,330px);opacity:.9}'+
-'.hero .sz-htak{right:-10px;top:-10px;width:clamp(170px,30vw,440px);transform-origin:100% 0;animation:sztak 6s ease-in-out infinite}@keyframes sztak{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}'+
+'.hero .sz-htak{right:-10px;top:clamp(-90px,-6vw,-30px);width:clamp(170px,30vw,440px);transform-origin:100% 0;animation:sztak 6s ease-in-out infinite}@keyframes sztak{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}'+
 '.hero .sz-mist{position:absolute;left:-10%;right:-10%;bottom:0;height:28%;background:radial-gradient(ellipse at 30% 100%,rgba(200,210,230,.28),transparent 60%),radial-gradient(ellipse at 75% 100%,rgba(200,210,230,.22),transparent 55%);animation:szmist 14s ease-in-out infinite alternate}@keyframes szmist{to{transform:translateX(6%)}}'+
-'.hero .sz-pompoen{right:-1%;bottom:-4px;width:clamp(150px,20vw,290px);filter:drop-shadow(0 0 18px rgba(255,140,20,.45));animation:szgloed 3s ease-in-out infinite}@keyframes szgloed{50%{filter:drop-shadow(0 0 32px rgba(255,160,40,.8))}}'+
-'.hero .sz-lantaarn{left:54%;bottom:2%;width:clamp(50px,6vw,90px);filter:drop-shadow(0 0 22px rgba(255,180,60,.7));animation:szgloed 2.2s ease-in-out infinite}.hero .sz-snoep{left:calc(54% + clamp(60px,7vw,105px));bottom:2%;width:clamp(60px,7vw,105px)}'+
+'.hero .sz-pompoen{right:-1%;bottom:-4px;width:clamp(120px,14vw,210px);filter:drop-shadow(0 0 18px rgba(255,140,20,.45));animation:szgloed 3s ease-in-out infinite}@keyframes szgloed{50%{filter:drop-shadow(0 0 32px rgba(255,160,40,.8))}}'+
+'.hero .sz-lantaarn{left:54%;bottom:2%;width:clamp(38px,4.5vw,66px);filter:drop-shadow(0 0 22px rgba(255,180,60,.7));animation:szgloed 2.2s ease-in-out infinite}.hero .sz-snoep{left:calc(54% + clamp(46px,5.5vw,80px));bottom:2%;width:clamp(46px,5vw,76px)}'+
 '.hero .sz-spin{position:absolute;top:0;width:clamp(44px,5vw,72px);animation:szspin 4s ease-in-out infinite}.hero .sz-spin i{display:block;width:1px;margin:0 auto;background:rgba(255,255,255,.6)}.hero .sz-spin img{display:block;width:100%;margin-top:-4px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}@keyframes szspin{0%,100%{transform:translateY(0)}50%{transform:translateY(30px)}}'+
 '.hero .sz-vleer{position:absolute;left:-160px;width:clamp(70px,8vw,120px);animation:szvlieg 16s linear infinite}@keyframes szvlieg{0%{transform:translate(0,0)}25%{transform:translate(30vw,-30px)}50%{transform:translate(60vw,20px)}75%{transform:translate(90vw,-20px)}100%{transform:translate(calc(100vw + 320px),10px)}}'+
 '.hero .sz-vleer img{display:block;width:100%;filter:drop-shadow(0 0 6px rgba(255,190,120,.5));animation:szflap .35s ease-in-out infinite alternate}@keyframes szflap{to{transform:scaleY(.55)}}'+

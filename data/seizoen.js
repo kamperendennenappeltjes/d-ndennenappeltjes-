@@ -1,4 +1,9 @@
 const SEIZOEN={
+ "halloween": {
+  "aan": true,
+  "van": "10-24",
+  "tot": "11-01"
+ },
  "sinterklaas": {
   "aan": true,
   "tot": "12-05",

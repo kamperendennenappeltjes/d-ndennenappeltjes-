@@ -213,7 +213,9 @@ body.mos{background:var(--mos)}body.nacht{background:var(--nacht)}
 .kaart .vph{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:var(--mos) center/cover no-repeat;text-align:center}
 .vplay{width:70px;height:50px;border:0;border-radius:14px;background:#d90f14;color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}.vplay:hover,.vplay:focus-visible{background:#f12a2e}
 .vph small{color:var(--room);font-size:.82rem;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.9);max-width:280px}
-.form{display:grid;gap:14px;max-width:560px;margin-top:20px}.form input,.form textarea{font:inherit;color:var(--room);background:var(--nacht);border:2px solid rgba(240,138,60,.45);border-radius:12px;padding:12px}
+.form{display:grid;gap:8px;max-width:560px;margin-top:20px}.form input,.form textarea{font:inherit;color:var(--room);background:var(--nacht);border:2px solid rgba(240,138,60,.45);border-radius:12px;padding:12px}
+.form label{font-weight:700;margin-top:6px}.form input:focus,.form textarea:focus{outline:none;border-color:var(--oranje)}.form textarea{resize:vertical;min-height:140px}.form .btn{border:0;cursor:pointer;font:inherit;font-weight:700;margin-top:10px;width:100%;justify-content:center;text-align:center}.form .btn:disabled{opacity:.6;cursor:wait}
+.cstatus{margin:4px 0 0;min-height:1.2em;font-weight:700}.cstatus.goed{color:#9fd88a}.cstatus.fout{color:#ff9b8a}.cmail{margin:26px 0 6px}.btn.rand{background:transparent;color:var(--room);border:2px solid var(--oranje)}.cklein{font-size:.85rem;opacity:.8;margin-top:18px}.cklein a{color:inherit}
 .twee .foto{margin:0}
 .fkr{margin:26px 0 8px;font-size:1.25rem;color:var(--oranje)}.fkr a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:20px}.fcard{position:relative;display:block;border-radius:18px;overflow:hidden;height:230px;background:var(--nacht);text-decoration:none;color:var(--room);border:2px solid rgba(240,138,60,.4)}.fcard img{width:100%;height:100%;object-fit:cover;display:block}.fcard span{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(13,26,21,.92));display:grid}.fcard b{font:700 1.3rem Fredoka,sans-serif}.fcard small{opacity:.85}
@@ -226,8 +228,17 @@ dialog img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh 
 .lbt{position:absolute;top:max(22px,calc(env(safe-area-inset-top,0px) + 10px));left:20px;font-weight:700;color:var(--zacht)}
 @media(max-width:640px){.lb{padding:56px 8px 24px}.lbn{width:44px;height:44px;top:42%}}</style><div class="twee"><div><h1>Contact</h1>
 <p class="lead">Een vraag over een camping, onze uitrusting, een video of iets anders? Stuur ons een bericht, we reageren zo snel mogelijk.</p>
-<p><a class="btn" href="mailto:kamperendennenappeltjes@gmail.com">kamperendennenappeltjes@gmail.com</a></p>
-<form class="form" id="cf" data-mail="kamperendennenappeltjes@gmail.com"><input id="cn" placeholder="Je naam" required aria-label="Je naam"><textarea id="cb" rows="5" placeholder="Je bericht" required aria-label="Je bericht"></textarea><button class="btn" style="border:0;cursor:pointer;font:inherit;font-weight:700;justify-self:start">Stuur ons een mail</button></form></div>
+<form class="form" id="cf" data-doel="kamperendennenappeltjes@gmail.com" novalidate>
+<label for="cn">Naam</label><input id="cn" name="naam" autocomplete="name" required>
+<label for="cc">E-mail of telefoon</label><input id="cc" name="contact" autocomplete="email" required>
+<label for="cb">Bericht</label><textarea id="cb" name="bericht" rows="6" required></textarea>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button class="btn" type="submit">Bericht versturen</button>
+<p class="cstatus" id="cs" role="status" aria-live="polite"></p>
+</form>
+<p class="cmail">Liever zelf mailen?</p>
+<p><a class="btn rand" href="mailto:kamperendennenappeltjes@gmail.com">Stuur ons een mailtje</a></p>
+<p class="cklein">Met je bericht sturen we je naam, contactgegevens en tekst via FormSubmit naar onze mailbox. Lees meer in onze <a href="../privacyverklaring">privacyverklaring</a>.</p></div>
 <img class="foto heel" src="../img/foto-7.jpg" alt="Twee kampeerders bij de caravans"></div>
 </div></main>
 <div class="ruit"></div>
@@ -260,9 +271,21 @@ var c0=ckRead();if(!c0)b.hidden=false;else if(c0.stat&&window.startGC)startGC();
 })();</script>
 <script>var mk=document.getElementById('mk'),lk=document.getElementById('lk');mk.onclick=function(){var o=lk.classList.toggle('open');mk.setAttribute('aria-expanded',o)};(function(){var a=document.getElementById('dwa'),sh=document.getElementById('dsh'),kp=document.getElementById('dkp');if(!a)return;a.href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);if(navigator.share){sh.hidden=false;sh.onclick=function(){navigator.share({title:document.title,url:location.href}).catch(function(){})}}kp.onclick=function(){var t=kp.textContent;function ok(){kp.textContent='Gekopieerd!';setTimeout(function(){kp.textContent=t},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(ok,function(){})}else{var i=document.createElement('input');i.value=location.href;document.body.appendChild(i);i.select();try{document.execCommand('copy');ok()}catch(e){}i.remove()}}})();(function contactScript() {
   var f = document.getElementById('cf'); if (!f) return;
+  var st = document.getElementById('cs'), knop = f.querySelector('button');
+  function meld(t, fout) { st.textContent = t; st.className = 'cstatus' + (fout ? ' fout' : ' goed'); }
   f.onsubmit = function (e) {
     e.preventDefault();
-    location.href = 'mailto:' + f.getAttribute('data-mail') + '?subject=' + encodeURIComponent('Bericht via de website van ' + document.getElementById('cn').value) + '&body=' + encodeURIComponent(document.getElementById('cb').value);
+    if (f.elements._honey.value) return;
+    var naam = f.elements.naam.value.trim(), contact = f.elements.contact.value.trim(), bericht = f.elements.bericht.value.trim();
+    if (!naam || !contact || !bericht) { meld('Vul alle velden in, dan kunnen we je antwoorden.', true); return; }
+    var data = { naam: naam, 'e-mail of telefoon': contact, bericht: bericht, _subject: 'Bericht via dennenappeltjes.nl van ' + naam, _template: 'table', _captcha: 'false' };
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) data._replyto = contact;
+    knop.disabled = true; knop.textContent = 'Bezig met versturen...'; st.className = 'cstatus'; st.textContent = '';
+    fetch('https://formsubmit.co/ajax/' + f.getAttribute('data-doel'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'fout'); }); })
+      .then(function () { f.reset(); meld('Bedankt voor je bericht! We reageren zo snel mogelijk.'); })
+      .catch(function () { meld('Het versturen is niet gelukt. Probeer het later nog eens, of stuur ons gewoon een mailtje via de knop hieronder.', true); })
+      .then(function () { knop.disabled = false; knop.textContent = 'Bericht versturen'; });
   };
 })();</script>
 <script src="../extras.js?v=20261213f" defer></script>

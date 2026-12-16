@@ -228,7 +228,7 @@ dialog img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh 
 .lbt{position:absolute;top:max(22px,calc(env(safe-area-inset-top,0px) + 10px));left:20px;font-weight:700;color:var(--zacht)}
 @media(max-width:640px){.lb{padding:56px 8px 24px}.lbn{width:44px;height:44px;top:42%}}</style><div class="twee"><div><h1>Contact</h1>
 <p class="lead">Een vraag over een camping, onze uitrusting, een video of iets anders? Stuur ons een bericht, we reageren zo snel mogelijk.</p>
-<form class="form" id="cf" data-doel="kamperendennenappeltjes@gmail.com" novalidate>
+<form class="form" id="cf" data-doel="bde21e42-b2f2-4080-8755-eb843aa9be24" novalidate>
 <label for="cn">Naam</label><input id="cn" name="naam" autocomplete="name" required>
 <label for="cc">E-mail of telefoon</label><input id="cc" name="contact" autocomplete="email" required>
 <label for="cb">Bericht</label><textarea id="cb" name="bericht" rows="6" required></textarea>
@@ -238,7 +238,7 @@ dialog img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh 
 </form>
 <p class="cmail">Liever zelf mailen?</p>
 <p><a class="btn rand" href="mailto:kamperendennenappeltjes@gmail.com">Stuur ons een mailtje</a></p>
-<p class="cklein">Met je bericht sturen we je naam, contactgegevens en tekst via FormSubmit naar onze mailbox. Lees meer in onze <a href="../privacyverklaring">privacyverklaring</a>.</p></div>
+<p class="cklein">Met je bericht sturen we je naam, contactgegevens en tekst via Web3Forms naar onze mailbox. Lees meer in onze <a href="../privacyverklaring">privacyverklaring</a>.</p></div>
 <img class="foto heel" src="../img/foto-7.jpg" alt="Twee kampeerders bij de caravans"></div>
 </div></main>
 <div class="ruit"></div>
@@ -278,11 +278,11 @@ var c0=ckRead();if(!c0)b.hidden=false;else if(c0.stat&&window.startGC)startGC();
     if (f.elements._honey.value) return;
     var naam = f.elements.naam.value.trim(), contact = f.elements.contact.value.trim(), bericht = f.elements.bericht.value.trim();
     if (!naam || !contact || !bericht) { meld('Vul alle velden in, dan kunnen we je antwoorden.', true); return; }
-    var data = { naam: naam, 'e-mail of telefoon': contact, bericht: bericht, _subject: 'Bericht via dennenappeltjes.nl van ' + naam, _template: 'table', _captcha: 'false' };
-    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) data._replyto = contact;
+    var data = { access_key: f.getAttribute('data-doel'), subject: 'Bericht via dennenappeltjes.nl van ' + naam, from_name: 'dennenappeltjes.nl', naam: naam, 'e-mail of telefoon': contact, bericht: bericht, botcheck: '' };
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) data.replyto = contact;
     knop.disabled = true; knop.textContent = 'Bezig met versturen...'; st.className = 'cstatus'; st.textContent = '';
-    fetch('https://formsubmit.co/ajax/' + f.getAttribute('data-doel'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'fout'); }); })
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || 'fout'); }); })
       .then(function () { f.reset(); meld('Bedankt voor je bericht! We reageren zo snel mogelijk.'); })
       .catch(function (err) { var m = (err && err.message) || ''; if (window.console) console.warn('Contactformulier:', m); meld('Het versturen is niet gelukt. Probeer het later nog eens, of stuur ons gewoon een mailtje via de knop hieronder.' + (m && m !== 'fout' ? ' (' + m + ')' : ''), true); })
       .then(function () { knop.disabled = false; knop.textContent = 'Bericht versturen'; });

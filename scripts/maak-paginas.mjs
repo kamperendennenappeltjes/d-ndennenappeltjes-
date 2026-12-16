@@ -1026,8 +1026,8 @@ urls.push(['videos/', 0.6]);
 
 // -- contact
 const MAILADRES = (MAIL.match(/mailto:([^"]+)/) || [])[1] || 'kamperendennenappeltjes@gmail.com';
-// Waar het contactformulier heen gaat (FormSubmit). Na activeren mag hier ook de geheime code van FormSubmit staan in plaats van het mailadres.
-const FORMDOEL = MAILADRES;
+// Toegangssleutel van Web3Forms voor het contactformulier (openbaar, werkt alleen om naar ons eigen mailadres te sturen).
+const FORMDOEL = 'bde21e42-b2f2-4080-8755-eb843aa9be24';
 function contactScript() {
   var f = document.getElementById('cf'); if (!f) return;
   var st = document.getElementById('cs'), knop = f.querySelector('button');
@@ -1037,11 +1037,11 @@ function contactScript() {
     if (f.elements._honey.value) return;
     var naam = f.elements.naam.value.trim(), contact = f.elements.contact.value.trim(), bericht = f.elements.bericht.value.trim();
     if (!naam || !contact || !bericht) { meld('Vul alle velden in, dan kunnen we je antwoorden.', true); return; }
-    var data = { naam: naam, 'e-mail of telefoon': contact, bericht: bericht, _subject: 'Bericht via dennenappeltjes.nl van ' + naam, _template: 'table', _captcha: 'false' };
-    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) data._replyto = contact;
+    var data = { access_key: f.getAttribute('data-doel'), subject: 'Bericht via dennenappeltjes.nl van ' + naam, from_name: 'dennenappeltjes.nl', naam: naam, 'e-mail of telefoon': contact, bericht: bericht, botcheck: '' };
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) data.replyto = contact;
     knop.disabled = true; knop.textContent = 'Bezig met versturen...'; st.className = 'cstatus'; st.textContent = '';
-    fetch('https://formsubmit.co/ajax/' + f.getAttribute('data-doel'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'fout'); }); })
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || 'fout'); }); })
       .then(function () { f.reset(); meld('Bedankt voor je bericht! We reageren zo snel mogelijk.'); })
       .catch(function (err) { var m = (err && err.message) || ''; if (window.console) console.warn('Contactformulier:', m); meld('Het versturen is niet gelukt. Probeer het later nog eens, of stuur ons gewoon een mailtje via de knop hieronder.' + (m && m !== 'fout' ? ' (' + m + ')' : ''), true); })
       .then(function () { knop.disabled = false; knop.textContent = 'Bericht versturen'; });
@@ -1062,7 +1062,7 @@ fs.writeFileSync('contact/index.html', pagina({ kruimels: [[tx('menu.contact', '
 </form>
 <p class="cmail">Liever zelf mailen?</p>
 <p><a class="btn rand" href="mailto:${esc(MAILADRES)}">Stuur ons een mailtje</a></p>
-<p class="cklein">Met je bericht sturen we je naam, contactgegevens en tekst via FormSubmit naar onze mailbox. Lees meer in onze <a href="../privacyverklaring">privacyverklaring</a>.</p></div>
+<p class="cklein">Met je bericht sturen we je naam, contactgegevens en tekst via Web3Forms naar onze mailbox. Lees meer in onze <a href="../privacyverklaring">privacyverklaring</a>.</p></div>
 <img class="foto heel" src="${esc(rel((INST && INST.contact) || 'img/foto-7.jpg'))}" alt="Twee kampeerders bij de caravans"></div>`
 }));
 urls.push(['contact/', 0.4]);

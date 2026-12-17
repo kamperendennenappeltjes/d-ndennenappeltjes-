@@ -51,6 +51,7 @@ const INST={
   "tot": "2026-12-31",
   "waar": "alle",
   "wacht": 2,
+  "pauze": 2,
   "sluiten": "Sluiten",
   "alt": "Fijne feestdagen en een gezond en gelukkig 2027, namens d'n Dennenappeltjes"
  }

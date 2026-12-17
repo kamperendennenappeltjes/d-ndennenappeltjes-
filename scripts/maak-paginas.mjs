@@ -255,7 +255,7 @@ body.mos{background:var(--mos)}body.nacht{background:var(--nacht)}
 .camp[hidden]{display:none}`;
 
 // Pop-up (beheer > Pop-up): gegevens meegeven, popup.js controleert zelf de datums
-const POPUPHTML = (INST && INST.popup && INST.popup.img && INST.popup.aan !== false) ? `<script>window.POPUP=${JSON.stringify(INST.popup).replace(/</g, '\\u003c')}</script><script src="/popup.js?v=1" defer></script>` : '';
+const POPUPHTML = (INST && INST.popup && INST.popup.img && INST.popup.aan !== false) ? `<script>window.POPUP=${JSON.stringify(INST.popup).replace(/</g, '\\u003c')}</script><script src="/popup.js?v=2" defer></script>` : '';
 const COOKIEJS = `var CKEY='dennenappeltjes-cookies';function ckRead(){try{var r=localStorage.getItem(CKEY)||sessionStorage.getItem(CKEY);return r?JSON.parse(r):null}catch(e){return null}}function ckSave(o){try{var j=JSON.stringify(o);if(o.stat||o.vid){localStorage.setItem(CKEY,j);sessionStorage.removeItem(CKEY)}else{sessionStorage.setItem(CKEY,j);localStorage.removeItem(CKEY)}}catch(e){}}function ckOk(k){var c=ckRead();return !!(c&&c[k])}
 var GC_CODE='dennenappeltjes';
 window.goatcounter={no_onload:true};

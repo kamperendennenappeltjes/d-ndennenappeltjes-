@@ -7,8 +7,12 @@
   var nu = new Date(), vandaag = nu.getFullYear() + '-' + ('0' + (nu.getMonth() + 1)).slice(-2) + '-' + ('0' + nu.getDate()).slice(-2);
   if (P.van && vandaag < P.van) return;
   if (P.tot && vandaag > P.tot) return;
-  var sleutel = 'dennenappeltjes-popup-' + P.img;
-  try { if (sessionStorage.getItem(sleutel)) return; } catch (e) {}
+  // Opnieuw tonen pas als de bezoeker een tijd (standaard 2 uur) niet op de site is geweest, of bij een nieuwe afbeelding
+  var SL = 'dennenappeltjes-popup', pauze = (parseFloat(P.pauze) > 0 ? parseFloat(P.pauze) : 2) * 3600000, tijd = Date.now(), oud = null;
+  try { oud = JSON.parse(localStorage.getItem(SL) || 'null'); } catch (e) {}
+  var nodig = !oud || oud.img !== P.img || !oud.gezien || (tijd - (oud.laatst || 0)) > pauze;
+  try { localStorage.setItem(SL, JSON.stringify({ img: P.img, gezien: oud && oud.img === P.img ? oud.gezien : 0, laatst: tijd })); } catch (e) {}
+  if (!nodig) return;
   var src = /^(https?:)?\//.test(P.img) ? P.img : '/' + P.img;
   function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function toon() {
@@ -32,7 +36,7 @@
     document.body.appendChild(d);
     requestAnimationFrame(function () { d.classList.add('zicht'); });
     d.querySelector('button').focus({ preventScroll: true });
-    try { sessionStorage.setItem(sleutel, '1'); } catch (e) {}
+    try { localStorage.setItem(SL, JSON.stringify({ img: P.img, gezien: Date.now(), laatst: Date.now() })); } catch (e) {}
   }
   var wacht = Math.max(0, Math.min(30, parseFloat(P.wacht) >= 0 ? parseFloat(P.wacht) : 2)) * 1000;
   var plaatje = new Image();

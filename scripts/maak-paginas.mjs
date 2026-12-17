@@ -909,6 +909,7 @@ function upd(){var n=0;bx.forEach(function(b){var k=b.getAttribute(attr);if(b.ch
 balk.style.width=(bx.length?100*n/bx.length:0)+'%';tel.textContent=n+' van '+bx.length+' ingepakt';try{localStorage.setItem(sleutel,JSON.stringify(st))}catch(e){}}
 bx.forEach(function(b){b.checked=!!st[b.getAttribute(attr)];b.onchange=upd});wis.onclick=function(){var n=bx.filter(function(b){return b.checked}).length;if(!n)return;wisVraag(n,bx.length,wis,function(){bx.forEach(function(b){b.checked=false});upd()})};upd()}
 /* Vraag voor Alles wissen, in de stijl van de site (zelfde kleuren als de cookiemelding) */
+var WVT=${JSON.stringify({kop:tx('wis.kop','Alle vinkjes wissen?'),tekst:tx('wis.tekst','Je hebt {n} van de {tot} afgevinkt. Die vinkjes gaan allemaal weg, en dat kun je niet terugdraaien.'),nee:tx('wis.nee','Annuleren'),ja:tx('wis.ja','Ja, alles wissen')}).replace(/</g,'\\u003c')};
 function wisVraag(n,tot,terug,ja){
 if(!document.getElementById('wv-css')){var st=document.createElement('style');st.id='wv-css';st.textContent='#wv{position:fixed;inset:0;z-index:10000;background:rgba(8,14,10,.78);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .2s}#wv.zicht{opacity:1}'
 +'#wv .wvk{background:var(--den,#17301f);color:var(--room,#f6ecd6);border:2px solid var(--oranje,#f08a3c);border-radius:22px;padding:22px 24px;max-width:430px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.6);transform:scale(.94);transition:transform .2s}#wv.zicht .wvk{transform:none}'
@@ -917,7 +918,8 @@ if(!document.getElementById('wv-css')){var st=document.createElement('style');st
 +'#wv .wvnee{background:transparent;color:var(--room,#f6ecd6)}#wv .wvja{background:var(--oranje,#f08a3c);color:#1a0f05}#wv button:focus-visible{outline:3px solid var(--room,#f6ecd6);outline-offset:3px}'
 +'@media (prefers-reduced-motion:reduce){#wv,#wv .wvk{transition:none}}';document.head.appendChild(st)}
 var d=document.createElement('div');d.id='wv';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','wv-kop');d.setAttribute('aria-describedby','wv-tekst');
-d.innerHTML='<div class="wvk"><h2 id="wv-kop">Alle vinkjes wissen?</h2><p id="wv-tekst">Je hebt <b>'+n+' van de '+tot+'</b> afgevinkt. Die vinkjes gaan allemaal weg, en dat kun je niet terugdraaien.</p><div class="wvb"><button type="button" class="wvnee">Annuleren</button><button type="button" class="wvja">Ja, alles wissen</button></div></div>';
+d.innerHTML='<div class="wvk"><h2 id="wv-kop"></h2><p id="wv-tekst"></p><div class="wvb"><button type="button" class="wvnee"></button><button type="button" class="wvja"></button></div></div>';
+d.querySelector('h2').textContent=WVT.kop;d.querySelector('p').textContent=WVT.tekst.split('{n}').join(n).split('{tot}').join(tot);d.querySelector('.wvnee').textContent=WVT.nee;d.querySelector('.wvja').textContent=WVT.ja;
 var nee=d.querySelector('.wvnee'),jaK=d.querySelector('.wvja');
 function dicht(){document.removeEventListener('keydown',toets);d.classList.remove('zicht');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},200);if(terug)terug.focus({preventScroll:true})}
 function toets(e){if(e.key==='Escape'){e.preventDefault();dicht()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===nee?jaK:nee).focus()}}
@@ -941,7 +943,7 @@ for (const c of CHKLIJST) {
     kruimels: [[tx('menu.paklijst', 'Wat neem je mee'), 'paklijst/'], [naam]],
     body: `<h1>${esc(schoon(c.tekst) || `Checklist ${laag}`)}</h1>
 <p class="lead">${esc(`Onze uitgebreide checklist voor kamperen met de caravan: ${n} dingen in ${c.cats.length} onderdelen. Vink af wat al in de auto of caravan ligt. Jouw vinkjes blijven bewaard in deze browser.`)}</p>
-<div id="chkbox">${voortgang(n, 'Deze lijst wissen')}
+<div id="chkbox">${voortgang(n, esc(tx('checklist.wis', 'Deze lijst wissen')))}
 <div class="lijst">${c.cats.map(t => `<div class="cat"><h2>${esc(t.n)}</h2>${(t.i || []).map(x => vink('data-xk', c.id + '|' + t.n + '|' + x, x)).join('')}</div>`).join('')}</div></div>
 <p style="margin-top:32px"><a class="btn" href="../paklijst/">${esc(tx('checklist.alg', 'Algemene paklijst'))}</a>${anderen.map(x => `<a class="btn s" href="${esc(x.id)}">${esc(x.naam)}</a>`).join('')}</p>
 ${NAARBOVEN}`
@@ -954,7 +956,7 @@ fs.writeFileSync('paklijst/index.html', pagina({ extra: 'paklijst', kruimels: [[
   pad: 'paklijst/', afbeelding: '', actief: 'paklijst', achter: 'mos', script: (CHKLIJST.length ? CHKREDIR(CHKLIJST.map(c => c.id)) : '') + PAKSCRIPT,
   body: `<h1>${esc(tx('meenemen.h2', 'Wat neem je mee'))}</h1>
 <p class="lead">${esc(tx('meenemen.lead', 'Onze paklijst voor een kampeertrip met de caravan. Vink af wat al in de auto of caravan ligt. Jouw vinkjes blijven bewaard in deze browser.'))}</p>
-<div id="pakbox">${voortgang(PAKAANTAL, 'Alles wissen')}
+<div id="pakbox">${voortgang(PAKAANTAL, esc(tx('paklijst.wis', 'Alles wissen')))}
 <div class="lijst">${PAKCATS.map(([k, a]) => `<div class="cat"><h2>${esc(k)}</h2>${a.map(x => vink('data-k', x, x)).join('')}</div>`).join('')}</div></div>
 ${CHKLIJST.length ? `<div class="ukop"><h2>${esc(tx('paklijst.chk', 'Uitgebreide checklists'))}</h2><p class="lead">${esc(tx('paklijst.chk.lead', 'Wil je het nog uitgebreider? Kies een lijst, bijvoorbeeld voor een bepaald seizoen. Elke lijst heeft zijn eigen pagina en zijn eigen vinkjes.'))}</p>
 <div style="margin-top:22px">${CHKLIJST.map(c => `<a class="camp" href="${esc(c.id)}"><div><h3>${esc(c.naam)}<small>${esc(c.tekst || 'Uitgebreide checklist')}</small></h3><p>${esc(kort(c.cats.map(t => t.n).join(', '), 160))}</p></div></a>`).join('')}</div></div>` : ''}

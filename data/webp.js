@@ -1630,6 +1630,7 @@ window.WEBP={
  "img/over-ons-2-1792003486701.webp":1,
  "img/over-ons-2-1792003541976-klein.webp":1,
  "img/over-ons-2-1792003541976.webp":1,
+ "img/popup-feestdagen-2026.webp":1,
  "img/seizoen/carnaval/slinger.webp":1,
  "img/seizoen/halloween/lantaarn.webp":1,
  "img/seizoen/halloween/maan.webp":1,

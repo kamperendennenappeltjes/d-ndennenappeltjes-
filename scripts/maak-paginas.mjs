@@ -1071,7 +1071,7 @@ fs.writeFileSync('contact/index.html', pagina({ kruimels: [[tx('menu.contact', '
 </form>
 ${txv('contact.mail', 'Liever zelf mailen?') ? `<p class="cmail">${esc(txv('contact.mail', 'Liever zelf mailen?'))}</p>` : ''}
 ${txv('contact.mailknop', 'Stuur ons een mailtje') ? `<p><a class="btn rand" href="mailto:${esc(MAILADRES)}">${esc(txv('contact.mailknop', 'Stuur ons een mailtje'))}</a></p>` : ''}
-${txv('contact.privacy', 'Met je bericht sturen we je naam, contactgegevens en tekst via Web3Forms naar onze mailbox.') ? `<p class="cklein"><span>${esc(txv('contact.privacy', 'Met je bericht sturen we je naam, contactgegevens en tekst via Web3Forms naar onze mailbox.'))}</span> <span>${esc(tx('contact.privacy.link', 'Lees meer in onze'))}</span> <a href="../privacyverklaring">${esc(tx('alle.privacy', 'Privacyverklaring').toLowerCase())}</a>.</p>` : ''}</div>
+${(() => { const t = txv('contact.privacy', 'Met je bericht sturen we je naam, contactgegevens en tekst via Web3Forms naar onze mailbox.'), l = txv('contact.privacy.link', 'Lees meer in onze'); if (!t && !l) return ''; return `<p class="cklein">${t ? `<span>${esc(t)}</span> ` : ''}${l ? `<span>${esc(l)}</span> <a href="../privacyverklaring">${esc(tx('alle.privacy', 'Privacyverklaring').toLowerCase())}</a>.` : ''}</p>`; })()}</div>
 <img class="foto heel" src="${esc(rel((INST && INST.contact) || 'img/foto-7.jpg'))}" alt="${esc(tx('contact.foto.alt', 'Twee kampeerders bij de caravans'))}"></div>`
 }));
 urls.push(['contact/', 0.4]);

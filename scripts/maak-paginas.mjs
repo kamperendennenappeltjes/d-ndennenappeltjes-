@@ -552,7 +552,7 @@ else S[k]=w;
 S.pick=null;teken()}});
 document.getElementById('fsort').onchange=function(e){S.sort=e.target.value;teken(true)}}
 function kopBijwerken(vis){var a=aantalActief(),kop=document.getElementById('fkop');
-kop.innerHTML='<button type="button" id="ftoggle" class="ftoggle" aria-expanded="'+S.open+'" aria-controls="fpanel"><span aria-hidden="true">&#9776;</span> '+eh(T('filt.knop','Filteren'))+''+(a?' <span class="fbadge">'+a+'</span>':'')+' <span class="fpijl" aria-hidden="true">'+(S.open?'&#9650;':'&#9660;')+'</span></button><span id="ftel" aria-live="polite">'+(vis.length==C.length?T('filt.tel.alle','Alle {n} campings').replace('{n}',vis.length):T('filt.tel.deel','{n} van de {m} campings').replace('{n}',vis.length).replace('{m}',C.length))+'</span>'+(a?'<button type="button" id="fwis" class="fklein">'+eh(T('filt.wis','Wis filters'))+'</button>':'');
+kop.innerHTML='<button type="button" id="ftoggle" class="ftoggle" aria-expanded="'+S.open+'" aria-controls="fpanel"><span aria-hidden="true">&#9776;</span> '<span>'+eh(T('filt.knop','Filteren'))+'</span>'+(a?' <span class="fbadge">'+a+'</span>':'')+' <span class="fpijl" aria-hidden="true">'+(S.open?'&#9650;':'&#9660;')+'</span></button><span id="ftel" aria-live="polite">'+(vis.length==C.length?T('filt.tel.alle','Alle {n} campings').replace('{n}',vis.length):T('filt.tel.deel','{n} van de {m} campings').replace('{n}',vis.length).replace('{m}',C.length))+'</span>'+(a?'<button type="button" id="fwis" class="fklein">'+eh(T('filt.wis','Wis filters'))+'</button>':'');
 document.getElementById('ftoggle').onclick=function(){S.open=!S.open;document.getElementById('fpanel').hidden=!S.open;kopBijwerken(vis);if(S.open)teken(true)};
 var w=document.getElementById('fwis');if(w)w.onclick=function(){S.land=[];S.regio=[];S.stroom=[];S.opp=[];S.type=[];S.min=[];S.kenm=[];S.pick=null;teken()}}
 function bouwSkelet(){f.innerHTML='<div class="fkop" id="fkop"></div><div id="fpanel" hidden><div id="fbouw"></div><div id="fkaartvak"></div></div>'}
@@ -613,7 +613,7 @@ for (const c of CAMPINGS) {
   const beschrijving = kort(`${c.naam}${c.plaats ? ' (' + c.plaats + ')' : ''}: ${c.tekst || ''}`, 158);
   const body = `<h1>${esc(c.naam)}</h1>
 ${c.foto ? `<img class="foto" src="${esc(rel(c.foto))}" alt="${esc(naamPlaats)}">` : ''}
-<p class="lead">${esc([c.plaats, c.regio, c.land, c.type, c.cijfer ? tx('campings.cijfer', 'Ons cijfer') + ': ' + cijfer10(c.cijfer) : ''].filter(Boolean).join(' \u00b7 '))}</p>
+<p class="lead">${[...[c.plaats, c.regio, c.land, c.type].filter(Boolean).map(esc), ...(c.cijfer ? [`<span>${esc(tx('campings.cijfer', 'Ons cijfer'))}</span>: ${esc(cijfer10(c.cijfer))}`] : [])].join(' \u00b7 ')}</p>
 <p class="lead">${esc(c.tekst || '')}</p>
 ${c.url ? `<p><a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener nofollow">${esc(tx('campings.web', 'Naar de website'))}</a></p>` : ''}
 ${feiten.length ? `<h2 class="sec">${esc(tx('campings.info', 'Info over het park'))}</h2>` : ''}
@@ -1116,7 +1116,7 @@ const OUDEFOTOS = {}; // oude adressen (#2026/Klein Vink) naar de nieuwe pagina
 const fsleutel = n => n.P.join('/') + (n.df ? '/' : '');
 // Mappen met maar één keuze slaan we over, net als voorheen
 const flos = (n, d) => { const over = [], keys = [fsleutel(n)]; while (fenkel(n)) { const k = n.kids[0]; if (k.s !== '') d = [...d, fslugs(n).m.get(k.s)]; if (n.P.length) over.push(fnaam(n)); n = fnode([...n.P, k.s]); keys.push(fsleutel(n)); } keys.forEach(x => { OUDEFOTOS[x] = fpad(d); }); return { n, d, over }; };
-const fkaart = (href, src, t, aantal) => `<a class="fcard" href="../${esc(href)}"><img src="${esc(klein(src))}" alt="" loading="lazy"><span><b>${esc(t)}</b><small>${aantal} ${esc(tx('fotos.woord', "foto's"))}</small></span></a>`;
+const fkaart = (href, src, t, aantal) => `<a class="fcard" href="../${esc(href)}"><img src="${esc(klein(src))}" alt="" loading="lazy"><span><b>${esc(t)}</b><small>${aantal} <span>${esc(tx('fotos.woord', "foto's"))}</span></small></span></a>`;
 function lbScript() {
   var im = [].slice.call(document.querySelectorAll('.galerij img')), d = document.getElementById('dlg'); if (!im.length || !d) return;
   var di = d.querySelector('img'), dc = d.querySelector('figcaption'), dn = d.querySelector('.lbt'), bp = d.querySelector('.lbp'), bv = d.querySelector('.lbv'), li = 0;
@@ -1155,7 +1155,7 @@ function fotoPagina(n, d, ouders, over, isRoot) {
   const beschrijving = isRoot ? tx('seo.fotos.tekst', "Foto's van onze reizen met de caravan en van de campings waar we zijn geweest, per jaar en per plek.") : kort(`${aantal ? aantal + ' foto’s' : 'Foto’s'} van ${[...ouders.slice(1).map(o => o[0]), kop].join(', ')}: onze kampeerfoto's met de caravan.`, 158);
   // pagina's dieper dan /fotos/ krijgen <base href="/">, zodat alle links (../) vanaf de hoofdmap werken
   let html = pagina({ kruimels, titel, beschrijving, pad: p, afbeelding: eerste, actief: 'fotos', achter: 'mos', script,
-    body: `${MERK}${EXTRACSS}${terug ? `<a class="terug" href="../${esc(terug[1])}">${esc(tx('fotos.terug', 'Terug naar'))} ${esc(ouders.length == 1 ? tx('fotos.allejaren', 'alle jaren') : terug[0])}</a>` : ''}<h1>${esc(isRoot ? naam : kop)}</h1>
+    body: `${MERK}${EXTRACSS}${terug ? `<a class="terug" href="../${esc(terug[1])}">${`<span>${esc(tx('fotos.terug', 'Terug naar'))}</span>`} ${ouders.length == 1 ? `<span>${esc(tx('fotos.allejaren', 'alle jaren'))}</span>` : esc(terug[0])}</a>` : ''}<h1>${esc(isRoot ? naam : kop)}</h1>
 ${isRoot ? `<p class="lead">${esc(tx('fotos.lead', 'Kies eerst een jaar, dan een plek (en soms nog een album), en tik daarna op een foto om hem groter te zien.'))}</p>` : ''}
 ${inhoud}
 ${ytcta(tx('yt.kop', 'Bekijk onze vlogs op ons YouTube-kanaal'), tx('yt.tekst', 'Abonneer je, dan mis je geen enkele kampeertrip.'))}

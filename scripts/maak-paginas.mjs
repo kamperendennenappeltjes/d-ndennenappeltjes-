@@ -255,7 +255,7 @@ body.mos{background:var(--mos)}body.nacht{background:var(--nacht)}
 .camp[hidden]{display:none}`;
 
 // Pop-up (beheer > Pop-up): gegevens meegeven, popup.js controleert zelf de datums
-const POPUPHTML = (INST && INST.popup && INST.popup.img && INST.popup.aan !== false) ? `<script>window.POPUP=${JSON.stringify(INST.popup).replace(/</g, '\\u003c')}</script><script src="/popup.js?v=2" defer></script>` : '';
+const POPUPHTML = (INST && INST.popup && INST.popup.img && INST.popup.aan !== false) ? `<script>window.POPUP=${JSON.stringify(INST.popup).replace(/</g, '\\u003c')}</script><script src="/popup.js?v=3" defer></script>` : '';
 const COOKIEJS = `var CKEY='dennenappeltjes-cookies';function ckRead(){try{var r=localStorage.getItem(CKEY)||sessionStorage.getItem(CKEY);return r?JSON.parse(r):null}catch(e){return null}}function ckSave(o){try{var j=JSON.stringify(o);if(o.stat||o.vid){localStorage.setItem(CKEY,j);sessionStorage.removeItem(CKEY)}else{sessionStorage.setItem(CKEY,j);localStorage.removeItem(CKEY)}}catch(e){}}function ckOk(k){var c=ckRead();return !!(c&&c[k])}
 var GC_CODE='dennenappeltjes';
 window.goatcounter={no_onload:true};
@@ -351,6 +351,8 @@ const CK0 = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, ''
 const LANDNAAM = { nl: 'Nederland', nederland: 'Nederland', holland: 'Nederland', be: 'Belgi\u00eb', belgie: 'Belgi\u00eb', de: 'Duitsland', duitsland: 'Duitsland', deutschland: 'Duitsland', fr: 'Frankrijk', frankrijk: 'Frankrijk', lu: 'Luxemburg', luxemburg: 'Luxemburg', at: 'Oostenrijk', oostenrijk: 'Oostenrijk', dk: 'Denemarken', denemarken: 'Denemarken', es: 'Spanje', spanje: 'Spanje', it: 'Itali\u00eb', italie: 'Itali\u00eb', ch: 'Zwitserland', zwitserland: 'Zwitserland' };
 const landVan = c => { const t = String(c.land || '').trim(); return t ? (LANDNAAM[CK0(t)] || t) : 'Nederland'; };
 const REGIOALIAS = { fryslan: 'Friesland', noordbrabant: 'Noord-Brabant', noordholland: 'Noord-Holland', zuidholland: 'Zuid-Holland' };
+// Plaats, provincie en land zonder herhaling: 'Luttenberg, Overijssel' + 'Overijssel' wordt alleen 'Luttenberg, Overijssel'
+const plekDelen = (...d) => d.map(s => String(s || '').trim()).filter((s, i, a) => s && !a.slice(0, i).some(p => p.toLowerCase().includes(s.toLowerCase())));
 const regioVan = c => { const r = String(c.regio || '').trim(); return r ? (REGIOALIAS[CK0(r)] || r) : ''; };
 const LANDPUNT = { Nederland: [52.2, 5.3], 'Belgi\u00eb': [50.6, 4.6], Duitsland: [51.2, 10.4], Frankrijk: [46.6, 2.4], Luxemburg: [49.8, 6.1], Oostenrijk: [47.6, 14.1], Denemarken: [56, 9.5], Spanje: [40.2, -3.7], 'Itali\u00eb': [42.5, 12.5], Zwitserland: [46.8, 8.2] };
 const REGIOPUNT = { 'Nederland|groningen': [53.22, 6.74], 'Nederland|friesland': [53.1, 5.85], 'Nederland|drenthe': [52.85, 6.6], 'Nederland|overijssel': [52.45, 6.4], 'Nederland|flevoland': [52.5, 5.55], 'Nederland|gelderland': [52.05, 5.9], 'Nederland|utrecht': [52.08, 5.15], 'Nederland|noordholland': [52.6, 4.8], 'Nederland|zuidholland': [52, 4.5], 'Nederland|zeeland': [51.45, 3.8], 'Nederland|noordbrabant': [51.55, 5.1], 'Nederland|limburg': [51.2, 5.9],
@@ -615,7 +617,7 @@ for (const c of CAMPINGS) {
   const beschrijving = kort(`${c.naam}${c.plaats ? ' (' + c.plaats + ')' : ''}: ${c.tekst || ''}`, 158);
   const body = `<h1>${esc(c.naam)}</h1>
 ${c.foto ? `<img class="foto" src="${esc(rel(c.foto))}" alt="${esc(naamPlaats)}">` : ''}
-<p class="lead">${[...[c.plaats, c.regio, c.land, c.type].filter(Boolean).map(esc), ...(c.cijfer ? [`<span>${esc(tx('campings.cijfer', 'Ons cijfer'))}</span>: ${esc(cijfer10(c.cijfer))}`] : [])].join(' \u00b7 ')}</p>
+<p class="lead">${[...[...plekDelen(c.plaats, c.regio, c.land), c.type].filter(Boolean).map(esc), ...(c.cijfer ? [`<span>${esc(tx('campings.cijfer', 'Ons cijfer'))}</span>: ${esc(cijfer10(c.cijfer))}`] : [])].join(' \u00b7 ')}</p>
 <p class="lead">${esc(c.tekst || '')}</p>
 ${c.url ? `<p><a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener nofollow">${esc(tx('campings.web', 'Naar de website'))}</a></p>` : ''}
 ${feiten.length ? `<h2 class="sec">${esc(tx('campings.info', 'Info over het park'))}</h2>` : ''}
@@ -629,7 +631,7 @@ ${vloggen.length ? '' : ytStd()}
 <p><a class="btn s" href="./">${esc(tx('campings.alle.knop', 'Alle campings'))}</a></p>`;
   const jsonld = c.cijfer ? {
     '@context': 'https://schema.org', '@type': 'Review',
-    itemReviewed: { '@type': 'Campground', name: c.naam, ...(c.plaats ? { address: [c.plaats, c.regio, c.land].filter(Boolean).join(', ') } : {}), ...(c.lat && c.lon ? { geo: { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lon } } : {}), ...(c.url ? { url: c.url } : {}) },
+    itemReviewed: { '@type': 'Campground', name: c.naam, ...(c.plaats ? { address: plekDelen(c.plaats, c.regio, c.land).join(', ') } : {}), ...(c.lat && c.lon ? { geo: { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lon } } : {}), ...(c.url ? { url: c.url } : {}) },
     reviewRating: { '@type': 'Rating', ratingValue: c.cijfer, bestRating: 10, worstRating: 1 },
     author: { '@type': 'Organization', name: SITE }, reviewBody: schoon(c.tekst)
   } : null;
@@ -644,7 +646,7 @@ fs.writeFileSync('campings/index.html', pagina({ extra: 'campings', kruimels: [[
   body: `<h1>${esc(tx('campings.h2', 'Onze campings'))}</h1>
 <p class="lead">${esc(tx('campings.lead', 'Dit zijn de campings en vakantieparken waar wij met ons gezin en de caravan zijn geweest. Bij elke camping lees je ons cijfer, wat wij fijn vonden en wat beter kon.'))}</p>
 <div class="filters" id="filters"></div>
-<div id="lijst" style="margin-top:22px">${CAMPINGS.filter(c => c.id).map(c => `<a class="camp" data-id="${esc(c.id)}" href="${esc(c.id)}">${c.foto ? `<img src="${esc(klein(c.foto))}" alt="" loading="lazy">` : ''}<div class="cijfer">${c.cijfer ? `${esc(String(c.cijfer).trim().replace('.', ','))}<small>/10</small>` : '\u2013'}</div><div><h3>${esc(c.naam)} <small>${esc([c.plaats, c.regio, c.land].filter(Boolean).join(' \u00b7 '))}</small></h3><p>${esc(kort(c.tekst, 160))}</p></div></a>`).join('')}</div>
+<div id="lijst" style="margin-top:22px">${CAMPINGS.filter(c => c.id).map(c => `<a class="camp" data-id="${esc(c.id)}" href="${esc(c.id)}">${c.foto ? `<img src="${esc(klein(c.foto))}" alt="" loading="lazy">` : ''}<div class="cijfer">${c.cijfer ? `${esc(String(c.cijfer).trim().replace('.', ','))}<small>/10</small>` : '\u2013'}</div><div><h3>${esc(c.naam)} <small>${esc(plekDelen(c.plaats, c.regio, c.land).join(' \u00b7 '))}</small></h3><p>${esc(kort(c.tekst, 160))}</p></div></a>`).join('')}</div>
 ${ytStd()}
 ${NAARBOVEN}`
 }));
@@ -905,7 +907,7 @@ const MAAKFN = `function maak(box,sleutel,attr,vol){var bx=[].slice.call(box.que
 try{st=JSON.parse(localStorage.getItem(sleutel)||'{}')}catch(e){}
 function upd(){var n=0;bx.forEach(function(b){var k=b.getAttribute(attr);if(b.checked)n++;if(vol)st[k]=b.checked;else if(b.checked)st[k]=true;else delete st[k]});
 balk.style.width=(bx.length?100*n/bx.length:0)+'%';tel.textContent=n+' van '+bx.length+' ingepakt';try{localStorage.setItem(sleutel,JSON.stringify(st))}catch(e){}}
-bx.forEach(function(b){b.checked=!!st[b.getAttribute(attr)];b.onchange=upd});wis.onclick=function(){bx.forEach(function(b){b.checked=false});upd()};upd()}`;
+bx.forEach(function(b){b.checked=!!st[b.getAttribute(attr)];b.onchange=upd});wis.onclick=function(){var n=bx.filter(function(b){return b.checked}).length;if(!n)return;if(!confirm('Weet je zeker dat je alle '+n+' vinkjes wilt wissen? Dit kun je niet terugdraaien.'))return;bx.forEach(function(b){b.checked=false});upd()};upd()}`;
 const PAKSCRIPT = MAAKFN + `
 maak(document.getElementById('pakbox'),'pak','data-k',true);`;
 const CHKSCRIPT = MAAKFN + `

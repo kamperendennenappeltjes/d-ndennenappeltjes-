@@ -39,7 +39,7 @@ const CAMPINGS=[
   "cijfer": 7,
   "plus": [
    "Sanitair was heel netjes en werd goed bij gehouden.",
-   "Het is een overzichtelijk park. Kinderen kunnen we weg makkelijk vinden."
+   "Het is een overzichtelijk park. Kinderen kunnen hun weg makkelijk vinden."
   ],
   "min": [
    "Animatie voor de kinderen",

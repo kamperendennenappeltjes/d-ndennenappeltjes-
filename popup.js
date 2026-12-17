@@ -17,6 +17,15 @@
   function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function toon() {
     if (document.getElementById('dpop')) return;
+    // Staat de cookiemelding nog open? Dan pas tonen als de bezoeker een keuze heeft gemaakt.
+    var ck = document.querySelector('.ck-bar');
+    if (ck && !ck.hidden) {
+      if ('MutationObserver' in window) {
+        var mo = new MutationObserver(function () { if (ck.hidden) { mo.disconnect(); setTimeout(toon, 600); } });
+        mo.observe(ck, { attributes: true, attributeFilter: ['hidden'] });
+      }
+      return;
+    }
     var st = document.createElement('style');
     st.textContent = '#dpop{position:fixed;inset:0;z-index:9999;background:rgba(8,14,10,.78);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .35s}'
       + '#dpop.zicht{opacity:1}#dpop .dpv{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(92vw,900px);transform:scale(.92);transition:transform .35s}'

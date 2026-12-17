@@ -18,7 +18,7 @@ const PAK={
   "Knuffel van de kinderen"
  ],
  "Koken en eten": [
-  "Gaspit en vullingen of",
+  "Gaspit en vullingen",
   "Inductie kookplaatje en pan",
   "Koelbox of koelkast gevuld",
   "Afwasspullen en theedoeken",

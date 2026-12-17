@@ -25,6 +25,8 @@ const VIDDATA = laad('data/videos.js', 'VID', []);
 const TX = (INST && INST.teksten) || {};
 const LOGO = (INST && INST.logo) || 'img/logo-klein.webp'; // klein logo (12 KB), wordt maar 44-90 px groot getoond
 const DELEN = (INST && INST.delen) || 'img/delen-logo.jpg';
+// txv: als tekst, maar een enkel - in beheer betekent: niet tonen
+const txv = (k, std) => (TX[k] != null && String(TX[k]).trim() === '-') ? '' : tx(k, std);
 const tx = (k, std) => (TX[k] != null && String(TX[k]).trim() !== '') ? String(TX[k]).trim() : std;
 // Opmaak van uitgebreide verhalen (Beheer > Verhalen): tekstgrootte, breedte zijfoto's, plaats van de tekst. Zonder keuze blijft de standaard staan.
 const VI = (INST && INST.verhaal) || {};
@@ -1065,9 +1067,9 @@ fs.writeFileSync('contact/index.html', pagina({ kruimels: [[tx('menu.contact', '
 <button class="btn" type="submit">Bericht versturen</button>
 <p class="cstatus" id="cs" role="status" aria-live="polite"></p>
 </form>
-<p class="cmail">Liever zelf mailen?</p>
-<p><a class="btn rand" href="mailto:${esc(MAILADRES)}">Stuur ons een mailtje</a></p>
-<p class="cklein">Met je bericht sturen we je naam, contactgegevens en tekst via Web3Forms naar onze mailbox. Lees meer in onze <a href="../privacyverklaring">privacyverklaring</a>.</p></div>
+${txv('contact.mail', 'Liever zelf mailen?') ? `<p class="cmail">${esc(txv('contact.mail', 'Liever zelf mailen?'))}</p>` : ''}
+${txv('contact.mailknop', 'Stuur ons een mailtje') ? `<p><a class="btn rand" href="mailto:${esc(MAILADRES)}">${esc(txv('contact.mailknop', 'Stuur ons een mailtje'))}</a></p>` : ''}
+${txv('contact.privacy', 'Met je bericht sturen we je naam, contactgegevens en tekst via Web3Forms naar onze mailbox.') ? `<p class="cklein">${esc(txv('contact.privacy', 'Met je bericht sturen we je naam, contactgegevens en tekst via Web3Forms naar onze mailbox.'))} Lees meer in onze <a href="../privacyverklaring">privacyverklaring</a>.</p>` : ''}</div>
 <img class="foto heel" src="${esc(rel((INST && INST.contact) || 'img/foto-7.jpg'))}" alt="Twee kampeerders bij de caravans"></div>`
 }));
 urls.push(['contact/', 0.4]);

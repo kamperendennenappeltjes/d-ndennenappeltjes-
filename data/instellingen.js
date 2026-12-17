@@ -17,7 +17,8 @@ const INST={
   "campings.fotos": "Enkele foto’s van deze plek",
   "filt.k.tv": "TV-aansluiting",
   "home.vlog": "Laatste nieuwe vlog:",
-  "home.knop2": "De door ons \nbezochte campings"
+  "contact.privacy": "-",
+  "contact.privacy.link": "-"
  },
  "tegelinfo": {
   "paklijst": {

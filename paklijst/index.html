@@ -249,7 +249,22 @@ var c0=ckRead();if(!c0)b.hidden=false;else if(c0.stat&&window.startGC)startGC();
 try{st=JSON.parse(localStorage.getItem(sleutel)||'{}')}catch(e){}
 function upd(){var n=0;bx.forEach(function(b){var k=b.getAttribute(attr);if(b.checked)n++;if(vol)st[k]=b.checked;else if(b.checked)st[k]=true;else delete st[k]});
 balk.style.width=(bx.length?100*n/bx.length:0)+'%';tel.textContent=n+' van '+bx.length+' ingepakt';try{localStorage.setItem(sleutel,JSON.stringify(st))}catch(e){}}
-bx.forEach(function(b){b.checked=!!st[b.getAttribute(attr)];b.onchange=upd});wis.onclick=function(){var n=bx.filter(function(b){return b.checked}).length;if(!n)return;if(!confirm('Weet je zeker dat je alle '+n+' vinkjes wilt wissen? Dit kun je niet terugdraaien.'))return;bx.forEach(function(b){b.checked=false});upd()};upd()}
+bx.forEach(function(b){b.checked=!!st[b.getAttribute(attr)];b.onchange=upd});wis.onclick=function(){var n=bx.filter(function(b){return b.checked}).length;if(!n)return;wisVraag(n,bx.length,wis,function(){bx.forEach(function(b){b.checked=false});upd()})};upd()}
+/* Vraag voor Alles wissen, in de stijl van de site (zelfde kleuren als de cookiemelding) */
+function wisVraag(n,tot,terug,ja){
+if(!document.getElementById('wv-css')){var st=document.createElement('style');st.id='wv-css';st.textContent='#wv{position:fixed;inset:0;z-index:10000;background:rgba(8,14,10,.78);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .2s}#wv.zicht{opacity:1}'
++'#wv .wvk{background:var(--den,#17301f);color:var(--room,#f6ecd6);border:2px solid var(--oranje,#f08a3c);border-radius:22px;padding:22px 24px;max-width:430px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.6);transform:scale(.94);transition:transform .2s}#wv.zicht .wvk{transform:none}'
++'#wv h2{font:700 1.45rem/1.2 Fredoka,sans-serif;margin:0 0 .4em;color:var(--room,#f6ecd6)}#wv p{margin:0 0 1.1em;line-height:1.5;color:var(--zacht,#c9d6c4)}#wv p b{color:var(--room,#f6ecd6)}'
++'#wv .wvb{display:flex;flex-wrap:wrap;gap:10px}#wv button{font:700 1rem Nunito,sans-serif;cursor:pointer;border-radius:999px;padding:12px 22px;border:2px solid var(--oranje,#f08a3c);flex:1 1 150px;min-height:48px}'
++'#wv .wvnee{background:transparent;color:var(--room,#f6ecd6)}#wv .wvja{background:var(--oranje,#f08a3c);color:#1a0f05}#wv button:focus-visible{outline:3px solid var(--room,#f6ecd6);outline-offset:3px}'
++'@media (prefers-reduced-motion:reduce){#wv,#wv .wvk{transition:none}}';document.head.appendChild(st)}
+var d=document.createElement('div');d.id='wv';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','wv-kop');d.setAttribute('aria-describedby','wv-tekst');
+d.innerHTML='<div class="wvk"><h2 id="wv-kop">Alle vinkjes wissen?</h2><p id="wv-tekst">Je hebt <b>'+n+' van de '+tot+'</b> afgevinkt. Die vinkjes gaan allemaal weg, en dat kun je niet terugdraaien.</p><div class="wvb"><button type="button" class="wvnee">Annuleren</button><button type="button" class="wvja">Ja, alles wissen</button></div></div>';
+var nee=d.querySelector('.wvnee'),jaK=d.querySelector('.wvja');
+function dicht(){document.removeEventListener('keydown',toets);d.classList.remove('zicht');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},200);if(terug)terug.focus({preventScroll:true})}
+function toets(e){if(e.key==='Escape'){e.preventDefault();dicht()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===nee?jaK:nee).focus()}}
+nee.onclick=dicht;jaK.onclick=function(){dicht();ja()};d.onclick=function(e){if(e.target===d)dicht()};
+document.addEventListener('keydown',toets);document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('zicht')});nee.focus({preventScroll:true})}
 maak(document.getElementById('pakbox'),'pak','data-k',true);</script>
 <script src="../extras.js?v=20261213f" defer></script>
 </body></html>

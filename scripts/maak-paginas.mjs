@@ -331,6 +331,8 @@ ${body}
 }
 
 const YTKANAAL = 'https://youtube.com/@kamperenmetdndennenappeltjes';
+// Rode knop op Video's: gaat meteen naar Abonneren op YouTube (adres aan te passen in beheer > Paginateksten > Video's)
+const YTABO = tx('videos.yt.link', YTKANAAL + '?sub_confirmation=1');
 const ytcta = (kop, tekst) => `<a class="vlog ytcta" href="${YTKANAAL}" target="_blank" rel="noopener"><i aria-hidden="true"></i><span><b>${esc(kop)}</b><small>${esc(tekst)}</small></span></a>`;
 const ytStd = () => ytcta(tx('yt.kop', 'Bekijk onze vlogs op ons YouTube-kanaal'), tx('yt.tekst', 'Abonneer je, dan mis je geen enkele kampeertrip.'));
 const NAARBOVEN = `<p style="margin-top:32px"><a class="btn s" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">${esc(tx('alle.omhoog', 'Terug naar boven'))}</a></p>`;
@@ -1041,10 +1043,10 @@ fs.writeFileSync('videos/index.html', pagina({ kruimels: [[tx('menu.videos', "Vi
   pad: 'videos/', afbeelding: '', actief: 'videos', script: '(' + vidScript.toString() + ')();',
   body: `${EXTRACSS}<h1>${esc(tx('videos.h2', "Onze video's"))}</h1>
 <p class="lead">${esc(tx('videos.lead', 'Wij houden van kamperen en caravans, klussen eraan en leuke uitjes. Kijk gezellig mee op ons YouTube-kanaal.'))}</p>
-<a class="btn rood" href="${YTKANAAL}" target="_blank" rel="noopener">${esc(tx('videos.yt', 'Naar ons YouTube-kanaal'))}</a><a class="btn" href="${YTKANAAL}/videos" target="_blank" rel="noopener">${esc(tx('videos.alle', "Alle video's"))}</a>
+<a class="btn rood" href="${esc(YTABO)}" target="_blank" rel="noopener">${esc(tx('videos.yt', 'Abonneer op ons YouTube-kanaal'))}</a><a class="btn" href="${YTKANAAL}/videos" target="_blank" rel="noopener">${esc(tx('videos.alle', "Alle video's"))}</a>
 <div class="grid" id="vids">${VIDLIJST.length ? VIDLIJST.map(vidKaart).join('') : `<p class="lead">${esc(tx('videos.leeg', "Onze video's staan op ons YouTube-kanaal. Hier komen binnenkort de nieuwste te staan."))}</p>`}</div>
 <p class="lead" style="margin-top:28px">${esc(tx('videos.lead2', 'Nieuw hier? Abonneer je en zet het belletje aan, dan mis je geen video.'))}</p>
-<p><a class="btn rood" href="${YTKANAAL}" target="_blank" rel="noopener">${esc(tx('videos.yt', 'Naar ons YouTube-kanaal'))}</a></p>
+<p><a class="btn rood" href="${esc(YTABO)}" target="_blank" rel="noopener">${esc(tx('videos.yt', 'Abonneer op ons YouTube-kanaal'))}</a></p>
 ${NAARBOVEN}`
 }));
 urls.push(['videos/', 0.6]);

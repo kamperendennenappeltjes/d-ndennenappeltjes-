@@ -254,6 +254,8 @@ body.mos{background:var(--mos)}body.nacht{background:var(--nacht)}
 .lpop{font:15px/1.4 Nunito,system-ui,sans-serif;color:#1a0f05}.lpop div+div{margin-top:6px}.lpop a{color:#a33f00;font-weight:800}.lpop small{color:#555}
 .camp[hidden]{display:none}`;
 
+// Pop-up (beheer > Pop-up): gegevens meegeven, popup.js controleert zelf de datums
+const POPUPHTML = (INST && INST.popup && INST.popup.img && INST.popup.aan !== false) ? `<script>window.POPUP=${JSON.stringify(INST.popup).replace(/</g, '\\u003c')}</script><script src="/popup.js?v=1" defer></script>` : '';
 const COOKIEJS = `var CKEY='dennenappeltjes-cookies';function ckRead(){try{var r=localStorage.getItem(CKEY)||sessionStorage.getItem(CKEY);return r?JSON.parse(r):null}catch(e){return null}}function ckSave(o){try{var j=JSON.stringify(o);if(o.stat||o.vid){localStorage.setItem(CKEY,j);sessionStorage.removeItem(CKEY)}else{sessionStorage.setItem(CKEY,j);localStorage.removeItem(CKEY)}}catch(e){}}function ckOk(k){var c=ckRead();return !!(c&&c[k])}
 var GC_CODE='dennenappeltjes';
 window.goatcounter={no_onload:true};
@@ -321,7 +323,7 @@ ${body}
 <div class="ruit"></div>
 <div class="deel"><div class="wrap"><p>${esc(tx('alle.deel', 'Deel deze pagina met andere kampeerders'))}</p><a class="dk" id="dwa" target="_blank" rel="noopener">${esc(tx('alle.whatsapp', 'WhatsApp'))}</a><button type="button" class="dk" id="dsh" hidden>${esc(tx('alle.delen', 'Delen'))}</button><button type="button" class="dk" id="dkp">${esc(tx('alle.kopieer', 'Link kopi\u00ebren'))}</button></div></div>
 <footer><div class="wrap"><img src="../${esc(LOGO)}" alt="${esc(SITE)}"><p>${esc(tx('footer.tekst', 'Kamperen met d\'n Dennenappeltjes. Samen op pad, in elk seizoen.'))}</p>${SOC}<p>${MAIL}${VERSIE}<button type="button" class="ck-link" data-ckopen>${esc(tx('alle.cookieinst', 'Cookie-instellingen'))}</button> &middot; <a href="../privacyverklaring">${esc(tx('alle.privacy', 'Privacyverklaring'))}</a> &middot; <a href="../cookieverklaring">${esc(tx('alle.cookieverkl', 'Cookieverklaring'))}</a></p></div></footer>
-<script>${COOKIEJS}</script>
+<script>${COOKIEJS}</script>${POPUPHTML}
 <script>var mk=document.getElementById('mk'),lk=document.getElementById('lk');mk.onclick=function(){var o=lk.classList.toggle('open');mk.setAttribute('aria-expanded',o)};(function(){var a=document.getElementById('dwa'),sh=document.getElementById('dsh'),kp=document.getElementById('dkp');if(!a)return;a.href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);if(navigator.share){sh.hidden=false;sh.onclick=function(){navigator.share({title:document.title,url:location.href}).catch(function(){})}}kp.onclick=function(){var t=kp.textContent;function ok(){kp.textContent='Gekopieerd!';setTimeout(function(){kp.textContent=t},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(ok,function(){})}else{var i=document.createElement('input');i.value=location.href;document.body.appendChild(i);i.select();try{document.execCommand('copy');ok()}catch(e){}i.remove()}}})();${script}</script>
 <script src="../extras.js?v=20261213f" defer></script>
 </body></html>

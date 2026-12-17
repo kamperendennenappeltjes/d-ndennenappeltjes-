@@ -228,7 +228,7 @@ dialog img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh 
 .lbt{position:absolute;top:max(22px,calc(env(safe-area-inset-top,0px) + 10px));left:20px;font-weight:700;color:var(--zacht)}
 @media(max-width:640px){.lb{padding:56px 8px 24px}.lbn{width:44px;height:44px;top:42%}}</style><div class="twee"><div><h1>Contact</h1>
 <p class="lead">Een vraag over een camping, onze uitrusting, een video of iets anders? Stuur ons een bericht, we reageren zo snel mogelijk.</p>
-<form class="form" id="cf" data-doel="bde21e42-b2f2-4080-8755-eb843aa9be24" novalidate>
+<form class="form" id="cf" data-doel="bde21e42-b2f2-4080-8755-eb843aa9be24" data-knop="Bericht versturen" data-bezig="Bezig met versturen..." data-leeg="Vul alle velden in, dan kunnen we je antwoorden." data-ok="Bedankt voor je bericht! We reageren zo snel mogelijk." data-fout="Het versturen is niet gelukt. Probeer het later nog eens, of stuur ons gewoon een mailtje via de knop hieronder." data-wa="Hoi {naam}, bedankt voor je bericht via onze website! Groetjes, d'n Dennenappeltjes" novalidate>
 <label for="cn">Naam</label><input id="cn" name="naam" autocomplete="name" required>
 <label for="cc">E-mail of telefoon</label><input id="cc" name="contact" autocomplete="email" required>
 <label for="cb">Bericht</label><textarea id="cb" name="bericht" rows="6" required></textarea>
@@ -277,20 +277,20 @@ var c0=ckRead();if(!c0)b.hidden=false;else if(c0.stat&&window.startGC)startGC();
     e.preventDefault();
     if (f.elements._honey.value) return;
     var naam = f.elements.naam.value.trim(), contact = f.elements.contact.value.trim(), bericht = f.elements.bericht.value.trim();
-    if (!naam || !contact || !bericht) { meld('Vul alle velden in, dan kunnen we je antwoorden.', true); return; }
+    if (!naam || !contact || !bericht) { meld(f.getAttribute('data-leeg'), true); return; }
     var data = { access_key: f.getAttribute('data-doel'), subject: 'Bericht via dennenappeltjes.nl van ' + naam, from_name: 'dennenappeltjes.nl', naam: naam, 'e-mail of telefoon': contact, bericht: bericht, botcheck: '' };
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) data.replyto = contact;
     else {
       var nr = contact.replace(/[^\d+]/g, '');
       if (/^\+/.test(nr)) nr = nr.slice(1); else if (/^00/.test(nr)) nr = nr.slice(2); else if (/^0/.test(nr)) nr = '31' + nr.slice(1);
-      if (/^\d{9,15}$/.test(nr)) data['Reageer via WhatsApp'] = 'https://wa.me/' + nr + '?text=' + encodeURIComponent('Hoi ' + naam + ', bedankt voor je bericht via onze website! Groetjes, d\'n Dennenappeltjes');
+      if (/^\d{9,15}$/.test(nr)) data['Reageer via WhatsApp'] = 'https://wa.me/' + nr + '?text=' + encodeURIComponent(f.getAttribute('data-wa').replace(/\{naam\}/g, naam));
     }
-    knop.disabled = true; knop.textContent = 'Bezig met versturen...'; st.className = 'cstatus'; st.textContent = '';
+    knop.disabled = true; knop.textContent = f.getAttribute('data-bezig'); st.className = 'cstatus'; st.textContent = '';
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || 'fout'); }); })
-      .then(function () { f.reset(); meld('Bedankt voor je bericht! We reageren zo snel mogelijk.'); })
-      .catch(function (err) { var m = (err && err.message) || ''; if (window.console) console.warn('Contactformulier:', m); meld('Het versturen is niet gelukt. Probeer het later nog eens, of stuur ons gewoon een mailtje via de knop hieronder.' + (m && m !== 'fout' ? ' (' + m + ')' : ''), true); })
-      .then(function () { knop.disabled = false; knop.textContent = 'Bericht versturen'; });
+      .then(function () { f.reset(); meld(f.getAttribute('data-ok')); })
+      .catch(function (err) { var m = (err && err.message) || ''; if (window.console) console.warn('Contactformulier:', m); meld(f.getAttribute('data-fout') + (m && m !== 'fout' ? ' (' + m + ')' : ''), true); })
+      .then(function () { knop.disabled = false; knop.textContent = f.getAttribute('data-knop'); });
   };
 })();</script>
 <script src="../extras.js?v=20261213f" defer></script>

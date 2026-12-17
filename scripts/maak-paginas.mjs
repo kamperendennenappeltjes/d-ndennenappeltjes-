@@ -40,6 +40,8 @@ const verhaalVars = o => {
 };
 const VERHAALVARS = verhaalVars({});
 
+// jh: tekst uit beheer, veilig voor in een JavaScript-string met enkele aanhalingstekens in HTML
+const jh = (k, d) => esc(tx(k, d)).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 const esc = x => String(x ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const schoon = x => String(x ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 // Cijfer als '8,5/10' (Nederlandse komma, schaal erbij).
@@ -262,9 +264,9 @@ var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/cou
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-gcn]');if(a)gcCount('/klik/'+a.getAttribute('data-gcn'),'Klik: '+a.getAttribute('data-gcn'),1)})};
 (function(){
 var b=document.createElement('div');b.className='ck-bar';b.setAttribute('role','dialog');b.setAttribute('aria-label','Cookies');b.hidden=true;
-b.innerHTML='<h2>Deze cookies zijn niet voor bij de koffie en laten ook geen kruimels achter in de caravan. 🍪</h2>'
-+'<details><summary>Benieuwd wat er gebeurt? <u>Lees hier</u>.</summary><p><b>Alles accepteren:</b> GoatCounter wordt gestart om bezoekstatistieken bij te houden. YouTube-video’s worden pas ingeladen wanneer je daarvoor kiest; YouTube kan daarbij gegevens ontvangen en eventueel cookies of vergelijkbare technieken gebruiken. Ook de kaart met campings (OpenStreetMap) wordt dan automatisch geladen; OpenStreetMap kan daarbij je IP-adres zien. <b>Alleen noodzakelijk:</b> GoatCounter wordt niet gestart en ingesloten YouTube-video’s blijven uit. De kaart met campings laden we dan pas nadat je daar zelf om vraagt. Als je bij een video op afspelen drukt, wordt YouTube alsnog geladen. Kies je dit, dan vragen we het bij je volgende bezoek opnieuw. <b>Paklijst:</b> je paklijst wordt lokaal op je eigen toestel bewaard, zodat die blijft werken zonder optionele onderdelen. Je kunt je keuze later aanpassen via Cookie-instellingen onderaan de pagina. Lees ook onze <a href="../cookieverklaring">cookieverklaring</a> en <a href="../privacyverklaring">privacyverklaring</a>.</p></details>'
-+'<div class="ck-knoppen"><button type="button" class="ck-knop ja" data-ck="ja">Alles accepteren</button><button type="button" class="ck-knop nee" data-ck="nodig">Alleen noodzakelijk</button></div>';
+b.innerHTML='<h2>${jh('cookie.kop', 'Deze cookies zijn niet voor bij de koffie en laten ook geen kruimels achter in de caravan. 🍪')}</h2>'
++'<details><summary>${jh('cookie.vraag', 'Benieuwd wat er gebeurt?')} <u>${jh('cookie.leeshier', 'Lees hier')}</u>.</summary><p><b>${jh('cookie.ja', 'Alles accepteren')}:</b> ${jh('cookie.uitleg.ja', 'GoatCounter wordt gestart om bezoekstatistieken bij te houden. YouTube-video’s worden pas ingeladen wanneer je daarvoor kiest; YouTube kan daarbij gegevens ontvangen en eventueel cookies of vergelijkbare technieken gebruiken. Ook de kaart met campings (OpenStreetMap) wordt dan automatisch geladen; OpenStreetMap kan daarbij je IP-adres zien.')} <b>${jh('cookie.nee', 'Alleen noodzakelijk')}:</b> ${jh('cookie.uitleg.nee', 'GoatCounter wordt niet gestart en ingesloten YouTube-video’s blijven uit. De kaart met campings laden we dan pas nadat je daar zelf om vraagt. Als je bij een video op afspelen drukt, wordt YouTube alsnog geladen. Kies je dit, dan vragen we het bij je volgende bezoek opnieuw.')} <b>${jh('cookie.paklijst', 'Paklijst')}:</b> ${jh('cookie.uitleg.paklijst', 'je paklijst wordt lokaal op je eigen toestel bewaard, zodat die blijft werken zonder optionele onderdelen. Je kunt je keuze later aanpassen via Cookie-instellingen onderaan de pagina.')} ${jh('cookie.leesook', 'Lees ook onze')} <a href="../cookieverklaring">${jh('alle.cookieverkl', 'Cookieverklaring').toLowerCase()}</a> ${jh('cookie.en', 'en')} <a href="../privacyverklaring">${jh('alle.privacy', 'Privacyverklaring').toLowerCase()}</a>.</p></details>'
++'<div class="ck-knoppen"><button type="button" class="ck-knop ja" data-ck="ja">${jh('cookie.ja', 'Alles accepteren')}</button><button type="button" class="ck-knop nee" data-ck="nodig">${jh('cookie.nee', 'Alleen noodzakelijk')}</button></div>';
 document.body.appendChild(b);
 function kies(c){ckSave(c);b.hidden=true;if(typeof drawVids==='function')drawVids();if(c.stat&&window.startGC)startGC()}
 document.addEventListener('click',function(e){
@@ -317,8 +319,8 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 ${body}
 </div></main>
 <div class="ruit"></div>
-<div class="deel"><div class="wrap"><p>${esc(tx('alle.deel', 'Deel deze pagina met andere kampeerders'))}</p><a class="dk" id="dwa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="dk" id="dsh" hidden>${esc(tx('alle.delen', 'Delen'))}</button><button type="button" class="dk" id="dkp">${esc(tx('alle.kopieer', 'Link kopi\u00ebren'))}</button></div></div>
-<footer><div class="wrap"><img src="../${esc(LOGO)}" alt="${esc(SITE)}"><p>${esc(tx('footer.tekst', 'Kamperen met d\'n Dennenappeltjes. Samen op pad, in elk seizoen.'))}</p>${SOC}<p>${MAIL}${VERSIE}<button type="button" class="ck-link" data-ckopen>Cookie-instellingen</button> &middot; <a href="../privacyverklaring">Privacyverklaring</a> &middot; <a href="../cookieverklaring">Cookieverklaring</a></p></div></footer>
+<div class="deel"><div class="wrap"><p>${esc(tx('alle.deel', 'Deel deze pagina met andere kampeerders'))}</p><a class="dk" id="dwa" target="_blank" rel="noopener">${esc(tx('alle.whatsapp', 'WhatsApp'))}</a><button type="button" class="dk" id="dsh" hidden>${esc(tx('alle.delen', 'Delen'))}</button><button type="button" class="dk" id="dkp">${esc(tx('alle.kopieer', 'Link kopi\u00ebren'))}</button></div></div>
+<footer><div class="wrap"><img src="../${esc(LOGO)}" alt="${esc(SITE)}"><p>${esc(tx('footer.tekst', 'Kamperen met d\'n Dennenappeltjes. Samen op pad, in elk seizoen.'))}</p>${SOC}<p>${MAIL}${VERSIE}<button type="button" class="ck-link" data-ckopen>${esc(tx('alle.cookieinst', 'Cookie-instellingen'))}</button> &middot; <a href="../privacyverklaring">${esc(tx('alle.privacy', 'Privacyverklaring'))}</a> &middot; <a href="../cookieverklaring">${esc(tx('alle.cookieverkl', 'Cookieverklaring'))}</a></p></div></footer>
 <script>${COOKIEJS}</script>
 <script>var mk=document.getElementById('mk'),lk=document.getElementById('lk');mk.onclick=function(){var o=lk.classList.toggle('open');mk.setAttribute('aria-expanded',o)};(function(){var a=document.getElementById('dwa'),sh=document.getElementById('dsh'),kp=document.getElementById('dkp');if(!a)return;a.href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);if(navigator.share){sh.hidden=false;sh.onclick=function(){navigator.share({title:document.title,url:location.href}).catch(function(){})}}kp.onclick=function(){var t=kp.textContent;function ok(){kp.textContent='Gekopieerd!';setTimeout(function(){kp.textContent=t},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(ok,function(){})}else{var i=document.createElement('input');i.value=location.href;document.body.appendChild(i);i.select();try{document.execCommand('copy');ok()}catch(e){}i.remove()}}})();${script}</script>
 <script src="../extras.js?v=20261213f" defer></script>
@@ -463,7 +465,7 @@ var LJS='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',LC
 var LM=null,LLAAG=null,LFOUT=false,LBEZIG=false;
 function kaartToegestaan(){try{if(typeof ckOk=='function'&&ckOk('stat')&&ckOk('vid'))return true;return sessionStorage.getItem('kaartok')=='1'}catch(e){return false}}
 function laadLeaflet(){return new Promise(function(ok,nee){if(window.L&&L.map)return ok();if(!document.getElementById('lcss')){var c=document.createElement('link');c.id='lcss';c.rel='stylesheet';c.href=LCSS;document.head.appendChild(c)}var s=document.createElement('script');s.src=LJS;s.onload=function(){window.L&&L.map?ok():nee()};s.onerror=nee;document.head.appendChild(s)})}
-function popupHtml(cs){return '<div class="lpop">'+cs.map(function(c){return '<div><a href="'+eh(c.id)+'">'+eh(c.naam)+'</a>'+(c.cijfer?' <span>cijfer '+eh(String(c.cijfer).replace('.',','))+'/10</span>':'')+(c.p[2]!='exact'?'<br><small>Plek bij benadering</small>':'')+'</div>'}).join('')+'</div>'}
+function popupHtml(cs){return '<div class="lpop">'+cs.map(function(c){return '<div><a href="'+eh(c.id)+'">'+eh(c.naam)+'</a>'+(c.cijfer?' <span>cijfer '+eh(String(c.cijfer).replace('.',','))+'/10</span>':'')+(c.p[2]!='exact'?'<br><small>'+eh(T('filt.kaart.benadering','Plek bij benadering'))+'</small>':'')+'</div>'}).join('')+'</div>'}
 function leafBijwerken(vis){
 LLAAG.clearLayers();var grp={};
 vis.forEach(function(c){var p=c.p;if(!p)return;var key=p[0].toFixed(3)+'|'+p[1].toFixed(3);(grp[key]=grp[key]||{p:p,cs:[]}).cs.push(c)});
@@ -478,7 +480,7 @@ if(pts.length==1)LM.setView(pts[0],S.regio.length?11:S.land.length?9:8,{animate:
 else LM.fitBounds(pts,{padding:[34,34],maxZoom:max,animate:true})}
 function tekenLeaflet(v,vis){
 var div=document.getElementById('lkaart');
-if(!div||!LM){v.innerHTML='<div class="kaartvak"><div id="lkaart" role="region" aria-label="Kaart met onze campings"></div><p class="kaartnoot">Kaart: &copy; OpenStreetMap-bijdragers. Tik op een oranje stip om de camping te zien. Met twee vingers of de plus en min zoom je in en uit.</p></div>';div=document.getElementById('lkaart');
+if(!div||!LM){v.innerHTML='<div class="kaartvak"><div id="lkaart" role="region" aria-label="Kaart met onze campings"></div><p class="kaartnoot">Kaart: &copy; OpenStreetMap-bijdragers. '+eh(T('filt.kaart.uitleg','Tik op een oranje stip om de camping te zien. Met twee vingers of de plus en min zoom je in en uit.'))+'</p></div>';div=document.getElementById('lkaart');
 LM=L.map(div,{scrollWheelZoom:false,worldCopyJump:false,minZoom:3}).setView([50.5,6],5);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(LM);
 LLAAG=L.layerGroup().addTo(LM);
@@ -503,15 +505,15 @@ act=S.pick&&g.cs.every(function(c){return S.pick.indexOf(c.id)>=0}),naam=n==1?g.
 svg+='<g class="kp" tabindex="0" role="button" data-ids="'+eh(g.cs.map(function(c){return c.id}).join(','))+'" aria-label="'+eh(naam)+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+(r+4).toFixed(1)+'" fill="#f08a3c" fill-opacity=".22"/><circle cx="'+cx+'" cy="'+cy+'" r="'+r.toFixed(1)+'" fill="#f08a3c" stroke="'+(act?'#f6ecd6':'#1a0f05')+'" stroke-width="'+(act?3:2)+'"/>'+(n>1?'<text x="'+cx+'" y="'+(+cy+5).toFixed(1)+'" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#1a0f05">'+n+'</text>':'')+'<title>'+eh(naam)+'</title></g>'});
 return svg+'</svg>'}
 function tekenSvg(v,vis,uitleg){var svg=kaartSvg(vis);
-v.innerHTML=svg?'<div class="kaartvak">'+svg+'<p class="kaartnoot">'+(uitleg||'')+'Elke oranje stip is een camping of een groep campings. Tik op een stip om alleen die te zien.'+(S.pick?' <button type="button" class="fklein" id="fpickwis">Toon weer alles</button>':'')+'</p></div>':'';
+v.innerHTML=svg?'<div class="kaartvak">'+svg+'<p class="kaartnoot">'+(uitleg||'')+eh(T('filt.kaart.stip','Elke oranje stip is een camping of een groep campings. Tik op een stip om alleen die te zien.'))+(S.pick?' <button type="button" class="fklein" id="fpickwis">'+eh(T('filt.kaart.alles','Toon weer alles'))+'</button>':'')+'</p></div>':'';
 [].slice.call(v.querySelectorAll('.kp')).forEach(function(g){var go=function(){var ids=g.getAttribute('data-ids').split(',');if(ids.length==1){location.href=ids[0];return}S.pick=ids;teken()};g.onclick=go;g.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}}});
 var pw=document.getElementById('fpickwis');if(pw)pw.onclick=function(){S.pick=null;teken()}}
 function tekenKaart(vis){var v=document.getElementById('fkaartvak');if(!v||!S.open)return;
 if(!C.some(function(c){return c.p})){v.innerHTML='';return}
-if(window.KAART_ZONDER_TEGELS||LFOUT){leafWeg();tekenSvg(v,vis,LFOUT?'De gedetailleerde kaart kon niet laden, dit is een eenvoudige kaart. ':'');return}
-if(!kaartToegestaan()){leafWeg();v.innerHTML='<div class="kaartvak kaartvraag"><p><b>Kaart van onze campings</b></p><p>Voor een kaart waarop je goed kunt zien waar we zijn geweest, gebruiken we OpenStreetMap. Als je de kaart laadt, krijgt OpenStreetMap je IP-adres te zien. Je kunt ook gewoon de lijst hieronder gebruiken.</p><button type="button" id="fkaartlaad">Kaart laden</button></div>';document.getElementById('fkaartlaad').onclick=function(){try{sessionStorage.setItem('kaartok','1')}catch(e){}teken()};return}
+if(window.KAART_ZONDER_TEGELS||LFOUT){leafWeg();tekenSvg(v,vis,LFOUT?eh(T('filt.kaart.fout','De gedetailleerde kaart kon niet laden, dit is een eenvoudige kaart.'))+' ':'');return}
+if(!kaartToegestaan()){leafWeg();v.innerHTML='<div class="kaartvak kaartvraag"><p><b>'+eh(T('filt.kaart.kop','Kaart van onze campings'))+'</b></p><p>'+eh(T('filt.kaart.vraag','Voor een kaart waarop je goed kunt zien waar we zijn geweest, gebruiken we OpenStreetMap. Als je de kaart laadt, krijgt OpenStreetMap je IP-adres te zien. Je kunt ook gewoon de lijst hieronder gebruiken.'))+'</p><button type="button" id="fkaartlaad">'+eh(T('filt.kaart.laad','Kaart laden'))+'</button></div>';document.getElementById('fkaartlaad').onclick=function(){try{sessionStorage.setItem('kaartok','1')}catch(e){}teken()};return}
 if(window.L&&L.map){tekenLeaflet(v,vis);return}
-if(LBEZIG)return;LBEZIG=true;v.innerHTML='<div class="kaartvak"><p class="kaartnoot">Kaart laden...</p></div>';
+if(LBEZIG)return;LBEZIG=true;v.innerHTML='<div class="kaartvak"><p class="kaartnoot">'+eh(T('filt.kaart.bezig','Kaart laden...'))+'</p></div>';
 laadLeaflet().then(function(){LBEZIG=false;teken(true)}).catch(function(){LBEZIG=false;LFOUT=true;teken(true)})}
 /* ---- Filterbalk en lijst ---- */
 function bouwFilters(){
@@ -633,8 +635,8 @@ ${vloggen.length ? '' : ytStd()}
   urls.push([`campings/${c.id}`, 0.7]);
 }
 fs.writeFileSync('campings/index.html', pagina({ extra: 'campings', kruimels: [[tx('menu.campings', 'Campings')]],
-  titel: 'Onze campings: ervaringen en cijfers',
-  beschrijving: `Alle ${CAMPINGS.length} campings en vakantieparken waar wij met ons gezin en de caravan zijn geweest, met ons cijfer en wat wel en niet beviel.`,
+  titel: tx('seo.campings.titel', 'Onze campings: ervaringen en cijfers'),
+  beschrijving: tx('seo.campings.tekst', `Alle ${CAMPINGS.length} campings en vakantieparken waar wij met ons gezin en de caravan zijn geweest, met ons cijfer en wat wel en niet beviel.`),
   pad: 'campings/', afbeelding: (CAMPINGS[0] || {}).foto, actief: 'campings',
   script: `window.FILTERTX=${JSON.stringify(Object.fromEntries(Object.entries(TX).filter(([k, v]) => k.startsWith('filt.') && typeof v === 'string'))).replace(/</g, '\\u003c')};window.CAMPDATA=${JSON.stringify(CAMPINGS.filter(c => c.id).map(c => { const n = parseFloat(String(c.cijfer).replace(',', '.')); return { id: c.id, naam: schoon(c.naam), cijfer: c.cijfer ? String(c.cijfer) : '', n: isFinite(n) ? n : null, land: landVan(c), regio: regioVan(c), type: c.type || '', s: stroomVan(c), o: oppVan(c), k: kenmerkenVan(c), p: punt(c) }; })).replace(/</g, '\\u003c')};` + FILTERJS,
   body: `<h1>${esc(tx('campings.h2', 'Onze campings'))}</h1>
@@ -770,8 +772,8 @@ ${ytStd()}
   urls.push([`verhalen/${id}`, 0.6]);
 });
 fs.writeFileSync('verhalen/index.html', pagina({ extra: 'verhalen', kruimels: [[tx('menu.verhalen', 'Verhalen')]],
-  titel: 'Verhalen van onze kampeertrips',
-  beschrijving: 'Korte verslagen van onze kampeertrips en uitjes met de caravan.',
+  titel: tx('seo.verhalen.titel', 'Verhalen van onze kampeertrips'),
+  beschrijving: tx('seo.verhalen.tekst', 'Korte verslagen van onze kampeertrips en uitjes met de caravan.'),
   pad: 'verhalen/', afbeelding: (VERHALEN[0] || {}).foto, actief: 'verhalen', achter: 'mos',
   body: `<h1>${esc(tx('verhalen.h2', 'Verhalen van onze avonturen'))}</h1><p class="lead">${esc(tx('verhalen.lead', 'Korte verslagen van onze trips en uitjes.'))}</p>
 <div class="grid">${VERHALEN.map((v, i) => `<article class="kaart">${v.foto ? `<img src="${esc(klein(v.foto))}" alt="${esc(v.titel)}" loading="lazy">` : ''}<div><h3><a href="${gebruikt[i]}">${esc(v.titel)}</a></h3>${datumHTML(v.datum)}${par(v.tekst)}${heeftLang(v) ? `<a class="btn" href="${gebruikt[i]}">${esc(tx('verhalen.meer', 'Lees meer'))}</a>` : ''}</div></article>`).join('')}</div>
@@ -881,8 +883,8 @@ ${NAARBOVEN}`;
   urls.push([`uitrusting/${c.id}`, 0.7]);
 }
 fs.writeFileSync('uitrusting/index.html', pagina({ extra: 'uitrusting', kruimels: [[tx('menu.uitrusting', 'Uitrusting')]],
-  titel: 'Onze uitrusting voor caravan en voortent',
-  beschrijving: kort(`Wat er bij ons in de caravan en de voortent zit, per onderdeel: ${UITCATS.map(c => c.naam.toLowerCase()).join(', ')}.`, 158),
+  titel: tx('seo.uitrusting.titel', 'Onze uitrusting voor caravan en voortent'),
+  beschrijving: tx('seo.uitrusting.tekst', '') || kort(`Wat er bij ons in de caravan en de voortent zit, per onderdeel: ${UITCATS.map(c => c.naam.toLowerCase()).join(', ')}.`, 158),
   pad: 'uitrusting/', afbeelding: UITCATS[0] ? catFoto(UITCATS[0]) : '', actief: 'uitrusting', achter: 'nacht',
   body: `<h1>${esc(tx('uitrusting.h2', 'Onze uitrusting'))}</h1>
 <p class="lead">${esc(tx('uitrusting.lead', 'Wat er bij ons in de caravan en de voortent zit, per onderdeel. Zo zie je welke uitrusting voor kamperen met het gezin bij ons in de praktijk werkt.') + ' ' + tx('uitrusting.lead2', 'Dit is wat wij zelf gebruiken. De links gaan naar webshops van andere partijen.'))}</p>
@@ -928,8 +930,8 @@ ${NAARBOVEN}`
   urls.push([`paklijst/${c.id}`, 0.8]);
 }
 fs.writeFileSync('paklijst/index.html', pagina({ extra: 'paklijst', kruimels: [[tx('menu.paklijst', 'Wat neem je mee')]],
-  titel: 'Paklijst voor de caravan: wat neem je mee?',
-  beschrijving: kort(`Onze paklijst voor kamperen met de caravan: ${PAKAANTAL} dingen in ${PAKCATS.length} onderdelen, van vertrek en slapen tot koken en kinderen${CHKLIJST.length ? ', plus uitgebreide checklists per seizoen' : ''}. Zo vergeet je niets.`, 158),
+  titel: tx('seo.paklijst.titel', 'Paklijst voor de caravan: wat neem je mee?'),
+  beschrijving: tx('seo.paklijst.tekst', '') || kort(`Onze paklijst voor kamperen met de caravan: ${PAKAANTAL} dingen in ${PAKCATS.length} onderdelen, van vertrek en slapen tot koken en kinderen${CHKLIJST.length ? ', plus uitgebreide checklists per seizoen' : ''}. Zo vergeet je niets.`, 158),
   pad: 'paklijst/', afbeelding: '', actief: 'paklijst', achter: 'mos', script: (CHKLIJST.length ? CHKREDIR(CHKLIJST.map(c => c.id)) : '') + PAKSCRIPT,
   body: `<h1>${esc(tx('meenemen.h2', 'Wat neem je mee'))}</h1>
 <p class="lead">${esc(tx('meenemen.lead', 'Onze paklijst voor een kampeertrip met de caravan. Vink af wat al in de auto of caravan ligt. Jouw vinkjes blijven bewaard in deze browser.'))}</p>
@@ -943,8 +945,8 @@ ${CHKLIJST.length ? `<div class="ukop"><h2>${esc(tx('paklijst.chk', 'Uitgebreide
 // ---- tips
 const TIPLIJST = (Array.isArray(TIPS) ? TIPS : []).filter(t => t && t.titel);
 fs.writeFileSync('tips/index.html', pagina({ extra: 'tips', kruimels: [[tx('menu.tips', 'Tips')]],
-  titel: 'Kampeertips voor het hele gezin, uit eigen ervaring',
-  beschrijving: kort(`${TIPLIJST.length} praktische tips voor kamperen met de caravan: ${TIPLIJST.map(t => schoon(t.titel).toLowerCase()).join(', ')}.`, 158),
+  titel: tx('seo.tips.titel', 'Kampeertips voor het hele gezin, uit eigen ervaring'),
+  beschrijving: tx('seo.tips.tekst', '') || kort(`${TIPLIJST.length} praktische tips voor kamperen met de caravan: ${TIPLIJST.map(t => schoon(t.titel).toLowerCase()).join(', ')}.`, 158),
   pad: 'tips/', afbeelding: '', actief: 'tips', achter: 'nacht',
   jsonld: TIPLIJST.length ? { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Kampeertips voor het hele gezin', itemListElement: TIPLIJST.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: schoon(t.titel), description: schoon(t.tekst) })) } : null,
   body: `<h1>${esc(tx('tips.h2', 'Kampeertips voor het hele gezin'))}</h1>
@@ -959,8 +961,8 @@ if (OVER && OVER.kop) {
   const alinea = (Array.isArray(OVER.tekst) ? OVER.tekst : [OVER.tekst]).map(schoon).filter(Boolean);
   const fotos = [[OVER.foto, OVER.alt], [OVER.foto2, OVER.alt2]].filter(f => f[0]);
   fs.writeFileSync('over-ons/index.html', pagina({ extra: 'over', kruimels: [[tx('menu.over', 'Over ons')]],
-    titel: "Over ons: het kampeergezin achter d'n Dennenappeltjes",
-    beschrijving: kort(alinea[0] || `Maak kennis met ${SITE}.`, 158),
+    titel: tx('seo.over.titel', "Over ons: het kampeergezin achter d'n Dennenappeltjes"),
+    beschrijving: tx('seo.over.tekst', '') || kort(alinea[0] || `Maak kennis met ${SITE}.`, 158),
     pad: 'over-ons/', afbeelding: OVER.foto, actief: 'over',
     jsonld: { '@context': 'https://schema.org', '@type': 'AboutPage', name: schoon(OVER.kop), mainEntity: { '@type': 'Organization', name: SITE, url: BASE, sameAs: ['https://youtube.com/@kamperenmetdndennenappeltjes'] } },
     body: `<div class="twee"><div><h1>${esc(OVER.kop)}</h1>
@@ -996,7 +998,7 @@ dialog img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh 
 // -- video's
 const VIDLIJST = (Array.isArray(VIDDATA) ? VIDDATA : []).filter(v => v && v.url && ytIdVan(v.url));
 for (const v of VIDLIJST) v.th = v.thumb || await haalThumb(ytIdVan(v.url));
-const vidKaart = v => { const id = ytIdVan(v.url), th = v.th ? rel(v.th) : ''; return `<article class="kaart" data-yt="${esc(id)}" data-t="${esc(schoon(v.titel) || 'Video')}"><div class="vph"${th ? ` style="background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.5)),url('${esc(th)}')"` : ''}><button type="button" class="vplay" data-ckvid aria-label="YouTube-video laden">▶</button><small>Druk op afspelen om deze video van YouTube te laden.</small></div><div><h3>${esc(schoon(v.titel))}</h3></div></article>`; };
+const vidKaart = v => { const id = ytIdVan(v.url), th = v.th ? rel(v.th) : ''; return `<article class="kaart" data-yt="${esc(id)}" data-t="${esc(schoon(v.titel) || 'Video')}"><div class="vph"${th ? ` style="background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.5)),url('${esc(th)}')"` : ''}><button type="button" class="vplay" data-ckvid aria-label="YouTube-video laden">▶</button><small>${esc(tx('videos.klik', 'Druk op afspelen om deze video van YouTube te laden.'))}</small></div><div><h3>${esc(schoon(v.titel))}</h3></div></article>`; };
 function vidScript() {
   window.drawVids = function () {
     if (!(typeof ckOk == 'function' && ckOk('vid'))) return;
@@ -1014,12 +1016,12 @@ function vidScript() {
   window.drawVids();
 }
 fs.writeFileSync('videos/index.html', pagina({ kruimels: [[tx('menu.videos', "Video's")]],
-  titel: "Kampeervideo's en vlogs", beschrijving: "Onze kampeervlogs en video's van de reizen met de caravan.",
+  titel: tx('seo.videos.titel', "Kampeervideo's en vlogs"), beschrijving: tx('seo.videos.tekst', "Onze kampeervlogs en video's van de reizen met de caravan."),
   pad: 'videos/', afbeelding: '', actief: 'videos', script: '(' + vidScript.toString() + ')();',
   body: `${EXTRACSS}<h1>${esc(tx('videos.h2', "Onze video's"))}</h1>
 <p class="lead">${esc(tx('videos.lead', 'Wij houden van kamperen en caravans, klussen eraan en leuke uitjes. Kijk gezellig mee op ons YouTube-kanaal.'))}</p>
 <a class="btn rood" href="${YTKANAAL}" target="_blank" rel="noopener">${esc(tx('videos.yt', 'Naar ons YouTube-kanaal'))}</a><a class="btn" href="${YTKANAAL}/videos" target="_blank" rel="noopener">${esc(tx('videos.alle', "Alle video's"))}</a>
-<div class="grid" id="vids">${VIDLIJST.length ? VIDLIJST.map(vidKaart).join('') : `<p class="lead">Onze video's staan op ons YouTube-kanaal. Hier komen binnenkort de nieuwste te staan.</p>`}</div>
+<div class="grid" id="vids">${VIDLIJST.length ? VIDLIJST.map(vidKaart).join('') : `<p class="lead">${esc(tx('videos.leeg', "Onze video's staan op ons YouTube-kanaal. Hier komen binnenkort de nieuwste te staan."))}</p>`}</div>
 <p class="lead" style="margin-top:28px">${esc(tx('videos.lead2', 'Nieuw hier? Abonneer je en zet het belletje aan, dan mis je geen video.'))}</p>
 <p><a class="btn rood" href="${YTKANAAL}" target="_blank" rel="noopener">${esc(tx('videos.yt', 'Naar ons YouTube-kanaal'))}</a></p>
 ${NAARBOVEN}`
@@ -1038,39 +1040,39 @@ function contactScript() {
     e.preventDefault();
     if (f.elements._honey.value) return;
     var naam = f.elements.naam.value.trim(), contact = f.elements.contact.value.trim(), bericht = f.elements.bericht.value.trim();
-    if (!naam || !contact || !bericht) { meld('Vul alle velden in, dan kunnen we je antwoorden.', true); return; }
+    if (!naam || !contact || !bericht) { meld(f.getAttribute('data-leeg'), true); return; }
     var data = { access_key: f.getAttribute('data-doel'), subject: 'Bericht via dennenappeltjes.nl van ' + naam, from_name: 'dennenappeltjes.nl', naam: naam, 'e-mail of telefoon': contact, bericht: bericht, botcheck: '' };
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) data.replyto = contact;
     else {
       var nr = contact.replace(/[^\d+]/g, '');
       if (/^\+/.test(nr)) nr = nr.slice(1); else if (/^00/.test(nr)) nr = nr.slice(2); else if (/^0/.test(nr)) nr = '31' + nr.slice(1);
-      if (/^\d{9,15}$/.test(nr)) data['Reageer via WhatsApp'] = 'https://wa.me/' + nr + '?text=' + encodeURIComponent('Hoi ' + naam + ', bedankt voor je bericht via onze website! Groetjes, d\'n Dennenappeltjes');
+      if (/^\d{9,15}$/.test(nr)) data['Reageer via WhatsApp'] = 'https://wa.me/' + nr + '?text=' + encodeURIComponent(f.getAttribute('data-wa').replace(/\{naam\}/g, naam));
     }
-    knop.disabled = true; knop.textContent = 'Bezig met versturen...'; st.className = 'cstatus'; st.textContent = '';
+    knop.disabled = true; knop.textContent = f.getAttribute('data-bezig'); st.className = 'cstatus'; st.textContent = '';
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || 'fout'); }); })
-      .then(function () { f.reset(); meld('Bedankt voor je bericht! We reageren zo snel mogelijk.'); })
-      .catch(function (err) { var m = (err && err.message) || ''; if (window.console) console.warn('Contactformulier:', m); meld('Het versturen is niet gelukt. Probeer het later nog eens, of stuur ons gewoon een mailtje via de knop hieronder.' + (m && m !== 'fout' ? ' (' + m + ')' : ''), true); })
-      .then(function () { knop.disabled = false; knop.textContent = 'Bericht versturen'; });
+      .then(function () { f.reset(); meld(f.getAttribute('data-ok')); })
+      .catch(function (err) { var m = (err && err.message) || ''; if (window.console) console.warn('Contactformulier:', m); meld(f.getAttribute('data-fout') + (m && m !== 'fout' ? ' (' + m + ')' : ''), true); })
+      .then(function () { knop.disabled = false; knop.textContent = f.getAttribute('data-knop'); });
   };
 }
 fs.writeFileSync('contact/index.html', pagina({ kruimels: [[tx('menu.contact', 'Contact')]],
-  titel: 'Contact', beschrijving: "Neem contact op met d'n Dennenappeltjes. Een vraag over een camping, onze uitrusting of een video? Stuur ons een bericht.",
+  titel: tx('seo.contact.titel', 'Contact'), beschrijving: tx('seo.contact.tekst', "Neem contact op met d'n Dennenappeltjes. Een vraag over een camping, onze uitrusting of een video? Stuur ons een bericht."),
   pad: 'contact/', afbeelding: '', actief: 'contact', achter: 'mos', script: '(' + contactScript.toString() + ')();',
   body: `${EXTRACSS}<div class="twee"><div><h1>${esc(tx('contact.h2', 'Contact'))}</h1>
 <p class="lead">${esc(tx('contact.lead', 'Een vraag over een camping, onze uitrusting of een video? Stuur ons een bericht, we reageren zo snel mogelijk.'))}</p>
-<form class="form" id="cf" data-doel="${esc(FORMDOEL)}" novalidate>
-<label for="cn">Naam</label><input id="cn" name="naam" autocomplete="name" required>
-<label for="cc">E-mail of telefoon</label><input id="cc" name="contact" autocomplete="email" required>
-<label for="cb">Bericht</label><textarea id="cb" name="bericht" rows="6" required></textarea>
+<form class="form" id="cf" data-doel="${esc(FORMDOEL)}" data-knop="${esc(tx('contact.f.knop', 'Bericht versturen'))}" data-bezig="${esc(tx('contact.m.bezig', 'Bezig met versturen...'))}" data-leeg="${esc(tx('contact.m.leeg', 'Vul alle velden in, dan kunnen we je antwoorden.'))}" data-ok="${esc(tx('contact.m.ok', 'Bedankt voor je bericht! We reageren zo snel mogelijk.'))}" data-fout="${esc(tx('contact.m.fout', 'Het versturen is niet gelukt. Probeer het later nog eens, of stuur ons gewoon een mailtje via de knop hieronder.'))}" data-wa="${esc(tx('contact.m.whatsapp', 'Hoi {naam}, bedankt voor je bericht via onze website! Groetjes, d\'n Dennenappeltjes'))}" novalidate>
+<label for="cn">${esc(tx('contact.f.naam', 'Naam'))}</label><input id="cn" name="naam" autocomplete="name" required>
+<label for="cc">${esc(tx('contact.f.contact', 'E-mail of telefoon'))}</label><input id="cc" name="contact" autocomplete="email" required>
+<label for="cb">${esc(tx('contact.f.bericht', 'Bericht'))}</label><textarea id="cb" name="bericht" rows="6" required></textarea>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<button class="btn" type="submit">Bericht versturen</button>
+<button class="btn" type="submit">${esc(tx('contact.f.knop', 'Bericht versturen'))}</button>
 <p class="cstatus" id="cs" role="status" aria-live="polite"></p>
 </form>
 ${txv('contact.mail', 'Liever zelf mailen?') ? `<p class="cmail">${esc(txv('contact.mail', 'Liever zelf mailen?'))}</p>` : ''}
 ${txv('contact.mailknop', 'Stuur ons een mailtje') ? `<p><a class="btn rand" href="mailto:${esc(MAILADRES)}">${esc(txv('contact.mailknop', 'Stuur ons een mailtje'))}</a></p>` : ''}
 ${txv('contact.privacy', 'Met je bericht sturen we je naam, contactgegevens en tekst via Web3Forms naar onze mailbox.') ? `<p class="cklein">${esc(txv('contact.privacy', 'Met je bericht sturen we je naam, contactgegevens en tekst via Web3Forms naar onze mailbox.'))} Lees meer in onze <a href="../privacyverklaring">privacyverklaring</a>.</p>` : ''}</div>
-<img class="foto heel" src="${esc(rel((INST && INST.contact) || 'img/foto-7.jpg'))}" alt="Twee kampeerders bij de caravans"></div>`
+<img class="foto heel" src="${esc(rel((INST && INST.contact) || 'img/foto-7.jpg'))}" alt="${esc(tx('contact.foto.alt', 'Twee kampeerders bij de caravans'))}"></div>`
 }));
 urls.push(['contact/', 0.4]);
 
@@ -1114,7 +1116,7 @@ const OUDEFOTOS = {}; // oude adressen (#2026/Klein Vink) naar de nieuwe pagina
 const fsleutel = n => n.P.join('/') + (n.df ? '/' : '');
 // Mappen met maar één keuze slaan we over, net als voorheen
 const flos = (n, d) => { const over = [], keys = [fsleutel(n)]; while (fenkel(n)) { const k = n.kids[0]; if (k.s !== '') d = [...d, fslugs(n).m.get(k.s)]; if (n.P.length) over.push(fnaam(n)); n = fnode([...n.P, k.s]); keys.push(fsleutel(n)); } keys.forEach(x => { OUDEFOTOS[x] = fpad(d); }); return { n, d, over }; };
-const fkaart = (href, src, t, aantal) => `<a class="fcard" href="../${esc(href)}"><img src="${esc(klein(src))}" alt="" loading="lazy"><span><b>${esc(t)}</b><small>${aantal} foto's</small></span></a>`;
+const fkaart = (href, src, t, aantal) => `<a class="fcard" href="../${esc(href)}"><img src="${esc(klein(src))}" alt="" loading="lazy"><span><b>${esc(t)}</b><small>${aantal} ${esc(tx('fotos.woord', "foto's"))}</small></span></a>`;
 function lbScript() {
   var im = [].slice.call(document.querySelectorAll('.galerij img')), d = document.getElementById('dlg'); if (!im.length || !d) return;
   var di = d.querySelector('img'), dc = d.querySelector('figcaption'), dn = d.querySelector('.lbt'), bp = d.querySelector('.lbp'), bv = d.querySelector('.lbv'), li = 0;
@@ -1133,7 +1135,7 @@ let fotoTeller = 0;
 function fotoPagina(n, d, ouders, over, isRoot) {
   const p = isRoot ? 'fotos/' : fpad(d), naam = fnaam(n), kop = [...over, over.length && !n.df && naam === FNAAM ? '' : naam].filter(Boolean).join(' · ');
   let inhoud = '', eerste = '', aantal = 0;
-  if (!n.P.length && !n.kids.length) inhoud = `<p class="lead">Hier komen binnenkort onze foto's te staan.</p>`;
+  if (!n.P.length && !n.kids.length) inhoud = `<p class="lead">${esc(tx('fotos.leeg', "Hier komen binnenkort onze foto's te staan."))}</p>`;
   else if (n.df || !n.kids.length) {
     const plek = n.P[1] || ''; aantal = n.dir.length; eerste = (n.dir[0] || {}).src || '';
     inhoud = `<div class="galerij">${n.dir.map(f => `<figure><img src="${esc(klein(f.src))}" data-groot="${esc(rel(f.src))}" alt="${esc(schoon(f.tekst) || plek || naam)}" loading="lazy">${f.tekst ? `<figcaption>${esc(f.tekst)}</figcaption>` : ''}</figure>`).join('')}</div>`;
@@ -1149,11 +1151,11 @@ function fotoPagina(n, d, ouders, over, isRoot) {
   const terug = ouders.length ? ouders[ouders.length - 1] : null;
   const kruimels = isRoot ? [[tx('menu.fotos', "Foto's")]] : [...ouders.map(([t, pp]) => [t, pp]), [kop]];
   const script = (isRoot ? `(function(){var M=${JSON.stringify(OUDEFOTOS).replace(/</g, '\\u003c')};var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!h)return;var p=h;while(p&&!(p in M))p=p.replace(/\\/?[^\\/]*$/,'');if(M[p])location.replace('/'+M[p])})();` : '') + '(' + lbScript.toString() + ')();';
-  const titel = isRoot ? "Kampeerfoto's" : `Foto's: ${[...ouders.slice(1).map(o => o[0]), kop].join(', ')}`;
-  const beschrijving = isRoot ? "Foto's van onze reizen met de caravan en van de campings waar we zijn geweest, per jaar en per plek." : kort(`${aantal ? aantal + ' foto’s' : 'Foto’s'} van ${[...ouders.slice(1).map(o => o[0]), kop].join(', ')}: onze kampeerfoto's met de caravan.`, 158);
+  const titel = isRoot ? tx('seo.fotos.titel', "Kampeerfoto's") : `Foto's: ${[...ouders.slice(1).map(o => o[0]), kop].join(', ')}`;
+  const beschrijving = isRoot ? tx('seo.fotos.tekst', "Foto's van onze reizen met de caravan en van de campings waar we zijn geweest, per jaar en per plek.") : kort(`${aantal ? aantal + ' foto’s' : 'Foto’s'} van ${[...ouders.slice(1).map(o => o[0]), kop].join(', ')}: onze kampeerfoto's met de caravan.`, 158);
   // pagina's dieper dan /fotos/ krijgen <base href="/">, zodat alle links (../) vanaf de hoofdmap werken
   let html = pagina({ kruimels, titel, beschrijving, pad: p, afbeelding: eerste, actief: 'fotos', achter: 'mos', script,
-    body: `${MERK}${EXTRACSS}${terug ? `<a class="terug" href="../${esc(terug[1])}">Terug naar ${esc(ouders.length == 1 ? 'alle jaren' : terug[0])}</a>` : ''}<h1>${esc(isRoot ? naam : kop)}</h1>
+    body: `${MERK}${EXTRACSS}${terug ? `<a class="terug" href="../${esc(terug[1])}">${esc(tx('fotos.terug', 'Terug naar'))} ${esc(ouders.length == 1 ? tx('fotos.allejaren', 'alle jaren') : terug[0])}</a>` : ''}<h1>${esc(isRoot ? naam : kop)}</h1>
 ${isRoot ? `<p class="lead">${esc(tx('fotos.lead', 'Kies eerst een jaar, dan een plek (en soms nog een album), en tik daarna op een foto om hem groter te zien.'))}</p>` : ''}
 ${inhoud}
 ${ytcta(tx('yt.kop', 'Bekijk onze vlogs op ons YouTube-kanaal'), tx('yt.tekst', 'Abonneer je, dan mis je geen enkele kampeertrip.'))}

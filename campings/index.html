@@ -282,7 +282,7 @@ var LJS='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',LC
 var LM=null,LLAAG=null,LFOUT=false,LBEZIG=false;
 function kaartToegestaan(){try{if(typeof ckOk=='function'&&ckOk('stat')&&ckOk('vid'))return true;return sessionStorage.getItem('kaartok')=='1'}catch(e){return false}}
 function laadLeaflet(){return new Promise(function(ok,nee){if(window.L&&L.map)return ok();if(!document.getElementById('lcss')){var c=document.createElement('link');c.id='lcss';c.rel='stylesheet';c.href=LCSS;document.head.appendChild(c)}var s=document.createElement('script');s.src=LJS;s.onload=function(){window.L&&L.map?ok():nee()};s.onerror=nee;document.head.appendChild(s)})}
-function popupHtml(cs){return '<div class="lpop">'+cs.map(function(c){return '<div><a href="'+eh(c.id)+'">'+eh(c.naam)+'</a>'+(c.cijfer?' <span>cijfer '+eh(String(c.cijfer).replace('.',','))+'/10</span>':'')+(c.p[2]!='exact'?'<br><small>Plek bij benadering</small>':'')+'</div>'}).join('')+'</div>'}
+function popupHtml(cs){return '<div class="lpop">'+cs.map(function(c){return '<div><a href="'+eh(c.id)+'">'+eh(c.naam)+'</a>'+(c.cijfer?' <span>cijfer '+eh(String(c.cijfer).replace('.',','))+'/10</span>':'')+(c.p[2]!='exact'?'<br><small>'+eh(T('filt.kaart.benadering','Plek bij benadering'))+'</small>':'')+'</div>'}).join('')+'</div>'}
 function leafBijwerken(vis){
 LLAAG.clearLayers();var grp={};
 vis.forEach(function(c){var p=c.p;if(!p)return;var key=p[0].toFixed(3)+'|'+p[1].toFixed(3);(grp[key]=grp[key]||{p:p,cs:[]}).cs.push(c)});
@@ -297,7 +297,7 @@ if(pts.length==1)LM.setView(pts[0],S.regio.length?11:S.land.length?9:8,{animate:
 else LM.fitBounds(pts,{padding:[34,34],maxZoom:max,animate:true})}
 function tekenLeaflet(v,vis){
 var div=document.getElementById('lkaart');
-if(!div||!LM){v.innerHTML='<div class="kaartvak"><div id="lkaart" role="region" aria-label="Kaart met onze campings"></div><p class="kaartnoot">Kaart: &copy; OpenStreetMap-bijdragers. Tik op een oranje stip om de camping te zien. Met twee vingers of de plus en min zoom je in en uit.</p></div>';div=document.getElementById('lkaart');
+if(!div||!LM){v.innerHTML='<div class="kaartvak"><div id="lkaart" role="region" aria-label="Kaart met onze campings"></div><p class="kaartnoot">Kaart: &copy; OpenStreetMap-bijdragers. '+eh(T('filt.kaart.uitleg','Tik op een oranje stip om de camping te zien. Met twee vingers of de plus en min zoom je in en uit.'))+'</p></div>';div=document.getElementById('lkaart');
 LM=L.map(div,{scrollWheelZoom:false,worldCopyJump:false,minZoom:3}).setView([50.5,6],5);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(LM);
 LLAAG=L.layerGroup().addTo(LM);
@@ -322,15 +322,15 @@ act=S.pick&&g.cs.every(function(c){return S.pick.indexOf(c.id)>=0}),naam=n==1?g.
 svg+='<g class="kp" tabindex="0" role="button" data-ids="'+eh(g.cs.map(function(c){return c.id}).join(','))+'" aria-label="'+eh(naam)+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+(r+4).toFixed(1)+'" fill="#f08a3c" fill-opacity=".22"/><circle cx="'+cx+'" cy="'+cy+'" r="'+r.toFixed(1)+'" fill="#f08a3c" stroke="'+(act?'#f6ecd6':'#1a0f05')+'" stroke-width="'+(act?3:2)+'"/>'+(n>1?'<text x="'+cx+'" y="'+(+cy+5).toFixed(1)+'" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#1a0f05">'+n+'</text>':'')+'<title>'+eh(naam)+'</title></g>'});
 return svg+'</svg>'}
 function tekenSvg(v,vis,uitleg){var svg=kaartSvg(vis);
-v.innerHTML=svg?'<div class="kaartvak">'+svg+'<p class="kaartnoot">'+(uitleg||'')+'Elke oranje stip is een camping of een groep campings. Tik op een stip om alleen die te zien.'+(S.pick?' <button type="button" class="fklein" id="fpickwis">Toon weer alles</button>':'')+'</p></div>':'';
+v.innerHTML=svg?'<div class="kaartvak">'+svg+'<p class="kaartnoot">'+(uitleg||'')+eh(T('filt.kaart.stip','Elke oranje stip is een camping of een groep campings. Tik op een stip om alleen die te zien.'))+(S.pick?' <button type="button" class="fklein" id="fpickwis">'+eh(T('filt.kaart.alles','Toon weer alles'))+'</button>':'')+'</p></div>':'';
 [].slice.call(v.querySelectorAll('.kp')).forEach(function(g){var go=function(){var ids=g.getAttribute('data-ids').split(',');if(ids.length==1){location.href=ids[0];return}S.pick=ids;teken()};g.onclick=go;g.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}}});
 var pw=document.getElementById('fpickwis');if(pw)pw.onclick=function(){S.pick=null;teken()}}
 function tekenKaart(vis){var v=document.getElementById('fkaartvak');if(!v||!S.open)return;
 if(!C.some(function(c){return c.p})){v.innerHTML='';return}
-if(window.KAART_ZONDER_TEGELS||LFOUT){leafWeg();tekenSvg(v,vis,LFOUT?'De gedetailleerde kaart kon niet laden, dit is een eenvoudige kaart. ':'');return}
-if(!kaartToegestaan()){leafWeg();v.innerHTML='<div class="kaartvak kaartvraag"><p><b>Kaart van onze campings</b></p><p>Voor een kaart waarop je goed kunt zien waar we zijn geweest, gebruiken we OpenStreetMap. Als je de kaart laadt, krijgt OpenStreetMap je IP-adres te zien. Je kunt ook gewoon de lijst hieronder gebruiken.</p><button type="button" id="fkaartlaad">Kaart laden</button></div>';document.getElementById('fkaartlaad').onclick=function(){try{sessionStorage.setItem('kaartok','1')}catch(e){}teken()};return}
+if(window.KAART_ZONDER_TEGELS||LFOUT){leafWeg();tekenSvg(v,vis,LFOUT?eh(T('filt.kaart.fout','De gedetailleerde kaart kon niet laden, dit is een eenvoudige kaart.'))+' ':'');return}
+if(!kaartToegestaan()){leafWeg();v.innerHTML='<div class="kaartvak kaartvraag"><p><b>'+eh(T('filt.kaart.kop','Kaart van onze campings'))+'</b></p><p>'+eh(T('filt.kaart.vraag','Voor een kaart waarop je goed kunt zien waar we zijn geweest, gebruiken we OpenStreetMap. Als je de kaart laadt, krijgt OpenStreetMap je IP-adres te zien. Je kunt ook gewoon de lijst hieronder gebruiken.'))+'</p><button type="button" id="fkaartlaad">'+eh(T('filt.kaart.laad','Kaart laden'))+'</button></div>';document.getElementById('fkaartlaad').onclick=function(){try{sessionStorage.setItem('kaartok','1')}catch(e){}teken()};return}
 if(window.L&&L.map){tekenLeaflet(v,vis);return}
-if(LBEZIG)return;LBEZIG=true;v.innerHTML='<div class="kaartvak"><p class="kaartnoot">Kaart laden...</p></div>';
+if(LBEZIG)return;LBEZIG=true;v.innerHTML='<div class="kaartvak"><p class="kaartnoot">'+eh(T('filt.kaart.bezig','Kaart laden...'))+'</p></div>';
 laadLeaflet().then(function(){LBEZIG=false;teken(true)}).catch(function(){LBEZIG=false;LFOUT=true;teken(true)})}
 /* ---- Filterbalk en lijst ---- */
 function bouwFilters(){

@@ -245,6 +245,7 @@ body.mos{background:var(--mos)}body.nacht{background:var(--nacht)}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}.filters button small{opacity:.75;font-weight:600}
 .filters select{font:inherit;font-weight:700;color:var(--room);background:var(--nacht);border:2px solid var(--oranje);border-radius:12px;padding:9px 12px;max-width:100%;min-width:220px}
 .filters button.fklein{padding:5px 14px;font-size:.9rem}
+.filters .fchips button[hidden]{display:none}.filters button.fmeer{margin-top:10px;border-style:dashed}
 .fgroep.fvol{flex:0 0 100%}.fnoot{flex:0 0 100%;margin:0 0 14px;color:var(--zacht);font-size:.9rem}
 .filters button:disabled{opacity:.35;cursor:not-allowed;border-style:dashed}.filters select option:disabled{color:#7c8a80}
 .kaartvak{background:var(--nacht);border-radius:16px;padding:12px;margin:4px 0 14px}.kaartvraag{text-align:center;padding:22px}.kaartvraag p{margin:0 0 12px;max-width:560px;margin-left:auto;margin-right:auto}.kaartvraag button{font:inherit;font-weight:700;background:var(--oranje);color:#1a0f05;border:0;border-radius:999px;padding:10px 24px;cursor:pointer}
@@ -436,7 +437,7 @@ const oppVan = c => { const w = zoekWaarde(c, ['opp', 'oppervlakte', 'oppervlakt
 const FILTERJS = `(function(){
 var C=window.CAMPDATA||[],f=document.getElementById('filters'),l=document.getElementById('lijst');
 if(!f||!l||!C.length)return;
-var S={land:[],regio:[],min:[],type:[],stroom:[],opp:[],kenm:[],sort:'volgorde',pick:null,open:false};
+var S={land:[],regio:[],min:[],type:[],stroom:[],opp:[],kenm:[],sort:'volgorde',pick:null,open:false,vmeer:false};
 var OPPB=[81,100,120,150];
 function ob(o){var b=0;OPPB.forEach(function(x){if(o>=x)b=x});return b}
 function rk(c){return c.land+'|'+c.regio}
@@ -544,8 +545,8 @@ if(sw.length)h+=mchips(T('filt.stroom','Stroom'),[alle('',T('filt.alle','Alle'),
 var ow=OPPB.concat([0]).sort(function(x,y){return x-y}).filter(function(m){return C.some(function(c){return c.o!=null&&ob(c.o)==m})});
 var olab=function(m){var i=OPPB.indexOf(m);return m==0?T('filt.opp.min','{n} m\u00b2 of minder').replace('{n}',OPPB[0]-1):i==OPPB.length-1?T('filt.opp.meer','{n} m\u00b2 of meer').replace('{n}',m):m+'\u2013'+(OPPB[i+1]-1)+' m\u00b2'};
 if(ow.length)h+=mchips(T('filt.opp','Oppervlakte'),[alle('',T('filt.alle','Alle'),null)].concat(ow.map(function(m){return optieM(m,olab(m),' opp ',function(c){return c.o!=null&&ob(c.o)==m},S.opp)})),S.opp,'opp');
-var KN=[['water','Water op de plaats'],['afvoer','Afvoer op de plaats'],['zwem','Zwemmogelijkheid'],['zwembinnen','Zwembad binnen'],['zwembuiten','Zwembad buiten'],['zwemplas','Zwemplas'],['wifi','Wifi'],['tv','TV-ontvangst'],['speeltuin','Speeltuin'],['speelbinnen','Speeltuin binnen'],['huisdieren','Huisdieren toegestaan'],['midgetgolf','Midgetgolf'],['tennis','Tennisbaan'],['wellness','Wellness / sauna'],['eten','Restaurant'],['kinderboerderij','Kinderboerderij'],['wasmachine','Wasmachine / droger'],['camperservice','Camperservice'],['fietsverhuur','Fietsverhuur'],['kinderbad','Kinderbad'],['glijbaan','Waterglijbaan'],['winkel','Winkel'],['mindervaliden','Mindervaliden'],['vissen','Vissen'],['fitness','Fitness'],['animatie','Animatie'],['broodservice','Broodservice'],['laden','Elektrisch laden'],['barbecue','Barbecue'],['sportspel','Sport en spel']];KN.forEach(function(x){x[1]=T('filt.k.'+x[0],x[1])});
-h+='<div class="fgroep fvol"><span class="flabel">'+eh(T('filt.voorz','Voorzieningen'))+'</span><div class="fchips">'+KN.map(function(x){var aan=S.kenm.indexOf(x[0])>=0,a=aant(' k:'+x[0]+' ',function(c){return heeft(c,x[0])});return '<button type="button" data-f="k" data-w="'+x[0]+'" aria-pressed="'+aan+'"'+(a==0&&!aan?' disabled':'')+'>'+(aan?'✓ ':'')+eh(x[1])+' <small>'+a+'</small></button>'}).join('')+'</div></div>';
+var KN=[['huisdieren','Huisdieren toegestaan'],['zwem','Zwemmogelijkheid'],['zwembuiten','Zwembad buiten'],['zwembinnen','Zwembad binnen'],['wifi','Wifi'],['speeltuin','Speeltuin'],['water','Water op de plaats'],['afvoer','Afvoer op de plaats'],['animatie','Animatie'],['eten','Restaurant'],['zwemplas','Zwemplas'],['tv','TV-ontvangst'],['speelbinnen','Speeltuin binnen'],['midgetgolf','Midgetgolf'],['tennis','Tennisbaan'],['wellness','Wellness / sauna'],['kinderboerderij','Kinderboerderij'],['wasmachine','Wasmachine / droger'],['camperservice','Camperservice'],['fietsverhuur','Fietsverhuur'],['kinderbad','Kinderbad'],['glijbaan','Waterglijbaan'],['winkel','Winkel'],['mindervaliden','Mindervaliden'],['vissen','Vissen'],['fitness','Fitness'],['broodservice','Broodservice'],['laden','Elektrisch laden'],['barbecue','Barbecue'],['sportspel','Sport en spel']];KN.forEach(function(x){x[1]=T('filt.k.'+x[0],x[1])});
+h+='<div class="fgroep fvol"><span class="flabel">'+eh(T('filt.voorz','Voorzieningen'))+'</span><div class="fchips" id="fvoorz">'+KN.map(function(x){var aan=S.kenm.indexOf(x[0])>=0,a=aant(' k:'+x[0]+' ',function(c){return heeft(c,x[0])});return '<button type="button" data-f="k" data-w="'+x[0]+'" aria-pressed="'+aan+'"'+(a==0&&!aan?' disabled':'')+'>'+(aan?'✓ ':'')+eh(x[1])+' <small>'+a+'</small></button>'}).join('')+'</div><button type="button" class="fklein fmeer" id="fvmeer" aria-controls="fvoorz" hidden></button></div>';
 if(S.stroom.length||S.opp.length||S.kenm.length)h+='<p class="fnoot">'+eh(T('filt.noot','Campings waarvan we dit nog niet hebben ingevuld, vallen af zodra je hierop filtert.'))+'</p>';
 var o=function(w,t){return '<option value="'+w+'"'+(S.sort==w?' selected':'')+'>'+t+'</option>'};
 h+='<div class="fgroep"><label class="flabel" for="fsort">'+eh(T('filt.sorteren','Sorteren'))+'</label><select id="fsort">'+o('volgorde',T('filt.sort.volgorde','Zoals wij ze op een rij zetten'))+o('cijfer',T('filt.sort.cijfer','Hoogste cijfer eerst'))+o('naam',T('filt.sort.naam','Naam, van A tot Z'))+o('regio',T('filt.sort.regio','Per land en provincie'))+'</select></div>';
@@ -556,7 +557,17 @@ if(k=='land')S.regio=S.regio.filter(function(r){return !S.land.length||S.land.in
 else if(k=='k'){var ix2=S.kenm.indexOf(w);if(ix2>=0)S.kenm.splice(ix2,1);else S.kenm.push(w)}
 else S[k]=w;
 S.pick=null;teken()}});
-document.getElementById('fsort').onchange=function(e){S.sort=e.target.value;teken(true)}}
+document.getElementById('fsort').onchange=function(e){S.sort=e.target.value;teken(true)};
+var vm=document.getElementById('fvmeer');if(vm)vm.onclick=function(){S.vmeer=!S.vmeer;knipVoorz()}}
+/* Voorzieningen: dicht toont alleen de eerste twee regels (aangevinkte blijven altijd zichtbaar), de knop klapt de rest open. */
+function knipVoorz(){var box=document.getElementById('fvoorz'),knop=document.getElementById('fvmeer');if(!box||!knop)return;
+var bs=[].slice.call(box.querySelectorAll('button'));bs.forEach(function(b){b.hidden=false});
+if(!box.offsetParent){knop.hidden=true;return}
+var tops=[];bs.forEach(function(b){var t=b.offsetTop;if(tops.indexOf(t)<0)tops.push(t)});tops.sort(function(x,y){return x-y});
+if(tops.length<=2){knop.hidden=true;return}
+var grens=tops[1],weg=0;if(!S.vmeer)bs.forEach(function(b){if(b.offsetTop>grens&&b.getAttribute('aria-pressed')!='true'){b.hidden=true;weg++}});
+knop.hidden=false;knop.setAttribute('aria-expanded',S.vmeer);knop.textContent=S.vmeer?'\u25B2 '+T('filt.minder','Minder voorzieningen'):'\u25BC '+T('filt.meer','Meer voorzieningen')+' ('+weg+')'}
+window.addEventListener('resize',function(){knipVoorz()});
 function kopBijwerken(vis){var a=aantalActief(),kop=document.getElementById('fkop');
 kop.innerHTML='<button type="button" id="ftoggle" class="ftoggle" aria-expanded="'+S.open+'" aria-controls="fpanel"><span aria-hidden="true">&#9776;</span> <span>'+eh(T('filt.knop','Filteren'))+'</span>'+(a?' <span class="fbadge">'+a+'</span>':'')+' <span class="fpijl" aria-hidden="true">'+(S.open?'&#9650;':'&#9660;')+'</span></button><span id="ftel" aria-live="polite">'+(vis.length==C.length?T('filt.tel.alle','Alle {n} campings').replace('{n}',vis.length):T('filt.tel.deel','{n} van de {m} campings').replace('{n}',vis.length).replace('{m}',C.length))+'</span>'+(a?'<button type="button" id="fwis" class="fklein">'+eh(T('filt.wis','Wis filters'))+'</button>':'');
 document.getElementById('ftoggle').onclick=function(){S.open=!S.open;document.getElementById('fpanel').hidden=!S.open;kopBijwerken(vis);if(S.open)teken(true)};
@@ -567,6 +578,7 @@ if(!document.getElementById('fkop'))bouwSkelet();
 var vis=gesorteerd(C.filter(passend));
 if(!alleenLijst)bouwFilters();
 kopBijwerken(vis);
+knipVoorz();
 tekenKaart(vis);
 var zicht={};vis.forEach(function(c){zicht[c.id]=1});
 C.forEach(function(c){if(els[c.id])els[c.id].hidden=!zicht[c.id]});

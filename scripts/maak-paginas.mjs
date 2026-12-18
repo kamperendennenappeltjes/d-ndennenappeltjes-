@@ -245,7 +245,7 @@ body.mos{background:var(--mos)}body.nacht{background:var(--nacht)}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}.filters button small{opacity:.75;font-weight:600}
 .filters select{font:inherit;font-weight:700;color:var(--room);background:var(--nacht);border:2px solid var(--oranje);border-radius:12px;padding:9px 12px;max-width:100%;min-width:220px}
 .filters button.fklein{padding:5px 14px;font-size:.9rem}
-.filters .fchips button[hidden]{display:none}.filters button.fmeer{margin-top:10px;border-style:dashed}
+.filters .fchips button[hidden]{display:none}.filters button.fmeer{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:4px 2px;border:0;border-radius:6px;background:none;color:var(--oranje);font-weight:700;font-size:.95rem}.filters button.fmeer:hover span{text-decoration:underline}.fmeer svg{width:14px;height:14px;flex:none;transition:transform .2s}.fmeer[aria-expanded=true] svg{transform:rotate(180deg)}
 .fgroep.fvol{flex:0 0 100%}.fnoot{flex:0 0 100%;margin:0 0 14px;color:var(--zacht);font-size:.9rem}
 .filters button:disabled{opacity:.35;cursor:not-allowed;border-style:dashed}.filters select option:disabled{color:#7c8a80}
 .kaartvak{background:var(--nacht);border-radius:16px;padding:12px;margin:4px 0 14px}.kaartvraag{text-align:center;padding:22px}.kaartvraag p{margin:0 0 12px;max-width:560px;margin-left:auto;margin-right:auto}.kaartvraag button{font:inherit;font-weight:700;background:var(--oranje);color:#1a0f05;border:0;border-radius:999px;padding:10px 24px;cursor:pointer}
@@ -566,7 +566,7 @@ if(!box.offsetParent){knop.hidden=true;return}
 var tops=[];bs.forEach(function(b){var t=b.offsetTop;if(tops.indexOf(t)<0)tops.push(t)});tops.sort(function(x,y){return x-y});
 if(tops.length<=2){knop.hidden=true;return}
 var grens=tops[1],weg=0;if(!S.vmeer)bs.forEach(function(b){if(b.offsetTop>grens&&b.getAttribute('aria-pressed')!='true'){b.hidden=true;weg++}});
-knop.hidden=false;knop.setAttribute('aria-expanded',S.vmeer);knop.textContent=S.vmeer?'\u25B2 '+T('filt.minder','Minder voorzieningen'):'\u25BC '+T('filt.meer','Meer voorzieningen')+' ('+weg+')'}
+knop.hidden=false;knop.setAttribute('aria-expanded',S.vmeer);knop.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+eh(S.vmeer?T('filt.minder','Minder'):T('filt.meer','{n} meer').replace('{n}',weg))+'</span>'}
 window.addEventListener('resize',function(){knipVoorz()});
 function kopBijwerken(vis){var a=aantalActief(),kop=document.getElementById('fkop');
 kop.innerHTML='<button type="button" id="ftoggle" class="ftoggle" aria-expanded="'+S.open+'" aria-controls="fpanel"><span aria-hidden="true">&#9776;</span> <span>'+eh(T('filt.knop','Filteren'))+'</span>'+(a?' <span class="fbadge">'+a+'</span>':'')+' <span class="fpijl" aria-hidden="true">'+(S.open?'&#9650;':'&#9660;')+'</span></button><span id="ftel" aria-live="polite">'+(vis.length==C.length?T('filt.tel.alle','Alle {n} campings').replace('{n}',vis.length):T('filt.tel.deel','{n} van de {m} campings').replace('{n}',vis.length).replace('{m}',C.length))+'</span>'+(a?'<button type="button" id="fwis" class="fklein">'+eh(T('filt.wis','Wis filters'))+'</button>':'');

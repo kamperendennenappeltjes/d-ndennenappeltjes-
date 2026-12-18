@@ -257,7 +257,7 @@ var OMTREK={Nederland:[[6.9,53.45],[6.2,53.4],[5.4,53.17],[5.05,52.95],[4.75,52.
 var eh=function(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
 var FT=window.FILTERTX||{};function T(k,d){var v=FT[k];return (typeof v=='string'&&v.trim())?v.trim():d}
 var els={};[].slice.call(l.querySelectorAll('a.camp')).forEach(function(a){els[a.getAttribute('data-id')]=a});
-var leeg=document.createElement('p');leeg.className='lead';leeg.hidden=true;leeg.textContent=T('filt.leeg','Geen campings gevonden met deze keuze. Probeer een filter uit te zetten, of druk op Wis filters.');l.parentNode.insertBefore(leeg,l.nextSibling);
+var leeg=document.createElement('p');leeg.className='lead';leeg.hidden=true;leeg.textContent=T('filt.leeg','Geen campings gevonden met deze keuze. Probeer een filter uit te zetten, of druk op Wis filters.');
 function sk(skip,k){return skip.indexOf(' '+k+' ')>=0}
 function heeft(c,k){return !!c.k&&c.k.indexOf(k)>=0}
 /* Past een camping bij alle gekozen filters? Met skip sla je een of meer filters over (om te tellen wat er nog mogelijk is). */
@@ -382,7 +382,8 @@ tekenKaart(vis);
 var zicht={};vis.forEach(function(c){zicht[c.id]=1});
 C.forEach(function(c){if(els[c.id])els[c.id].hidden=!zicht[c.id]});
 vis.forEach(function(c){if(els[c.id])l.appendChild(els[c.id])});
-leeg.hidden=vis.length>0}
+/* De melding staat alleen in de pagina als er echt niets gevonden is, zodat niemand hem ziet bij wel resultaten. */
+if(vis.length){if(leeg.parentNode)leeg.parentNode.removeChild(leeg)}else{leeg.hidden=false;if(!leeg.parentNode)l.parentNode.insertBefore(leeg,l.nextSibling)}}
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-ck]'):null;if(t)setTimeout(function(){teken(true)},0)});
 teken();
 })();

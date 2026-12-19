@@ -530,6 +530,19 @@ const CAMPINGS=[
   },
   "cijfer": 8.5,
   "url": "https://www.goolderheide.be",
+  "verhaal": "In de zomervakantie van 2026 stonden we drie weken met de caravan op Familiepark Goolderheide in Bocholt, van zaterdag tot zaterdag in week 31, 32 en 33.\n\nOnze plek, nummer 123, lag achteraan op het park op het familieveld. Daardoor moesten we voor alles wel een stuk lopen. Naar het sanitair viel dat mee, want daar loop je binnendoor. Het sanitair was schoon, met veel douches en wc's, en het werd goed bijgehouden.\n\nElke ochtend om half tien kwam er een treintje langs om de kinderen op te halen voor de activiteiten van die dag. Dat was elke keer weer gezellig. 's Avonds om 22:00 uur was alles stil op het park.",
+  "voorwie": "Voor iedereen die een leuke camping zoekt waar veel te doen is. De kinderen hebben eigenlijk van alles gedaan: zwemmen, spelen en meedoen met de animatie. Die animatie was gratis.",
+  "handig": {
+   "Schaduw op de plek": "Ja",
+   "Auto": "Niet op de plek op het familieveld. Langs het veld is parkeergelegenheid",
+   "Wifi": "Alleen bij de kantine",
+   "Betalen": "Vooraf online",
+   "Prijzen": "Actuele tarieven op de website van de camping"
+  },
+  "omgeving": "We zijn een dag naar Bobbejaanland geweest. In Bocholt zijn we naar een beachparty geweest en naar het Airbase Museum. De foto's daarvan staan bij onze foto's van de zomervakantie 2026.",
+  "vlogtekst": "In de eerste vlog komen we aan op Goolderheide, in de laatste nemen we afscheid. Alles wat we daartussen deden, zie je in de andere vlogs van deze zomer op ons YouTube-kanaal.",
+  "seotitel": "Familiepark Goolderheide in Bocholt: onze ervaring met de caravan",
+  "seotekst": "Wij stonden drie weken met de caravan op Familiepark Goolderheide in Bocholt. Gratis animatie, schoon sanitair en een groot zwembad. Met tips en vlogs.",
   "plus": [
    "Groot en mooi zwembad + zwem / vis meer",
    "Goed terras met een mooie nostalgische disco",
@@ -562,11 +575,13 @@ const CAMPINGS=[
   "vlogs": [
    {
     "titel": "aankomst dag Goolderheide",
-    "url": "https://youtu.be/s6LHHR2VJUE?si=90GVWyolYvXJV1Ja"
+    "url": "https://youtu.be/s6LHHR2VJUE?si=90GVWyolYvXJV1Ja",
+    "datum": "2026-07-29"
    },
    {
     "titel": "Aan al het mooie komt een einde",
-    "url": "https://youtu.be/RLh1zhHDYXo?si=D7N15l8vXpjW4eSG"
+    "url": "https://youtu.be/RLh1zhHDYXo?si=D7N15l8vXpjW4eSG",
+    "datum": "2026-09-13"
    }
   ],
   "land": "België",

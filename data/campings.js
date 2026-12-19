@@ -419,7 +419,8 @@ const CAMPINGS=[
   "vlogs": [
    {
     "titel": "Aankomst dag op Blauwemeer",
-    "url": "https://youtu.be/pm7bqh99BFE?si=o_BpkO2efNBFWKTm"
+    "url": "https://youtu.be/pm7bqh99BFE?si=o_BpkO2efNBFWKTm",
+    "datum": "2025-08-20"
    }
   ],
   "land": "België",
@@ -482,11 +483,13 @@ const CAMPINGS=[
   "vlogs": [
    {
     "titel": "Peelvenneke deel1",
-    "url": "https://youtu.be/EoU1WhJnCfw?si=fLbVrVamYboFg_OC"
+    "url": "https://youtu.be/EoU1WhJnCfw?si=fLbVrVamYboFg_OC",
+    "datum": "2026-05-06"
    },
    {
     "titel": "peelvenneke deel2",
-    "url": "https://youtu.be/IgO2s0leCjg?si=h9Om710vHj4Lp8hB"
+    "url": "https://youtu.be/IgO2s0leCjg?si=h9Om710vHj4Lp8hB",
+    "datum": "2026-05-12"
    }
   ],
   "land": "Nederland",

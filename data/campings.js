@@ -697,7 +697,7 @@ const CAMPINGS=[
   "handig": {
    "Schaduw op de plek": "Nee",
    "Auto": "Mag op de plek",
-   "Stroom": "10A. Voor ons net genoeg: met de kachel aan moest de boiler uit als de frietpan aanging",
+   "Stroom": "10A. Voor ons net genoeg: de kachel en de boiler moesten uit als de frietpan aanging",
    "Wifi": "Werkte goed nadat we de juiste code hadden gekregen (in de herfst; of dat in de zomer ook zo is, weten we niet)",
    "Betalen": "Vooraf online",
    "Prijzen": "Actuele tarieven op de website van de camping"

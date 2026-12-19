@@ -313,7 +313,7 @@ const CAMPINGS=[
   "plaats": "Soerendonk, Noord-Brabant",
   "type": "Vakantiepark",
   "emoji": "🎣",
-  "tekst": "Midden op het park ligt een visvijver met autovrije plekken eromheen. Hier is in 2024 de naam d'n Dennenappeltjes ontstaan, dus voor ons een speciale plek. Fijn zwembad en goede animatie. Het onderhoud kon beter.",
+  "tekst": "Midden op het park ligt een visvijver met autovrije plekken eromheen. Hier is in 2024 het geheime genootschap d'n Dennenappel ontstaan, en daaruit kwam d'n Dennenappeltjes voort. Voor ons dus een speciale plek. Fijn zwembad en goede animatie. Het onderhoud kon beter.",
   "info": {
    "Provincie": "Noord-Brabant",
    "Zwembad binnen": "Ja",
@@ -327,6 +327,15 @@ const CAMPINGS=[
   },
   "cijfer": 7,
   "url": "",
+  "verhaal": "Van 27 juli tot 17 augustus 2024 waren we op Vakantiepark Slot Cranendonck in Soerendonk.\n\nVoor ons is dit een speciale plek. Hier is het geheime genootschap d'n Dennenappel ontstaan, en daaruit is d'n Dennenappeltjes voortgekomen.\n\nHet zwembad was fijn, de animatie goed en de medewerkers vriendelijk. Het onderhoud van het park kon wel beter.",
+  "voorwie": "Voor mensen die een betaalbare camping met alle voorzieningen zoeken.",
+  "handig": {
+   "Schaduw op de plek": "Hangt af van waar je staat",
+   "Auto": "Mag op de plek",
+   "Prijzen": "Actuele tarieven op de website van de camping"
+  },
+  "seotitel": "Vakantiepark Slot Cranendonck in Soerendonk: onze ervaring",
+  "seotekst": "Wij waren in de zomer van 2024 op Vakantiepark Slot Cranendonck in Soerendonk. Betaalbaar, fijn zwembad en goede animatie, maar het onderhoud kon beter.",
   "plus": [
    "Fijn zwembad",
    "Goede animatie",
@@ -402,6 +411,16 @@ const CAMPINGS=[
   },
   "cijfer": 7.5,
   "url": "https://www.campingblauwemeer.be/",
+  "verhaal": "Van 28 juli tot 16 augustus 2025 stonden we op Camping BlauweMeer in Lommel, op plek S15.\n\nDe plekken waren opnieuw ingedeeld en daardoor best krap. Schaduw was er weinig. Op het terras was er elke avond live muziek, en dat maakte het heel gezellig. De kinderen konden zich uitleven op het overdekte speelstrand.\n\nBij het douchen moest je even geduld hebben: na de waterstop duurde het een tijdje voordat er weer water kwam.",
+  "voorwie": "Voor mensen die van een gezellige vakantie houden en niet te veel luxe verwachten. Zoek je op vakantie juist de rust op, dan is dit misschien niet de juiste camping.",
+  "handig": {
+   "Schaduw op de plek": "Vrij weinig",
+   "Auto": "Mag op de plek",
+   "Prijzen": "Actuele tarieven op de website van de camping"
+  },
+  "omgeving": "We hebben vooral veel gefietst, en de dames zijn gaan shoppen.",
+  "seotitel": "Camping BlauweMeer in Lommel: onze ervaring en tips",
+  "seotekst": "Wij stonden in de zomer van 2025 drie weken op Camping BlauweMeer in Lommel. Elke avond live muziek en een overdekt speelstrand, maar krappe plekken.",
   "plus": [
    "Super gezellig terras met iedere avond live muziek",
    "Mooi overdekt speelstrand voor de kinderen",
@@ -479,6 +498,16 @@ const CAMPINGS=[
   "water": "Ja",
   "afvoer": "Nee",
   "url": "https://hetpeelvenneke.nl/",
+  "verhaal": "Van vrijdag 24 tot zondag 26 april 2026 stonden we een weekend met de caravan op Camping Het Peelvenneke in Zeeland, in Noord-Brabant.\n\nHet is een kleine camping rond een visvijver. Je kunt gewoon vanaf je eigen plek vissen, en dat hebben we dus ook gedaan. Helemaal goed ging het niet: Egbert gooide zijn haak in de boom, en daar bleef hij vastzitten. Dat zie je in deel 2 van onze vlog.\n\nDe eigenaren lopen regelmatig even langs, en het sanitair is vernieuwd, met een ruime douche.",
+  "voorwie": "Voor mensen die van vissen en rust houden. Met kinderen zonder zwemdiploma moet je goed opletten, want midden op de camping ligt een diepe visvijver. Daarom is de camping voor hen eigenlijk niet geschikt.",
+  "handig": {
+   "Schaduw op de plek": "Hangt af van waar je staat",
+   "Auto": "Niet op de plek",
+   "Prijzen": "Actuele tarieven op de website van de camping"
+  },
+  "vlogtekst": "In deel 1 kijken we wie er als eerste beet heeft. In deel 2 gaat niet alles goed.",
+  "seotitel": "Camping Het Peelvenneke in Zeeland: onze ervaring met de caravan",
+  "seotekst": "Wij stonden een weekend met de caravan op Camping Het Peelvenneke in Zeeland (Noord-Brabant). Vissen vanaf je eigen plek en veel rust. Met tips en vlogs.",
   "plus": [
    "Ruime plaatsen met keuze uit zon en schaduw",
    "Veel plaatsen met uitzicht op de visvijver",

@@ -600,7 +600,19 @@ const CAMPINGS=[
   "opp": "120",
   "water": "Ja",
   "afvoer": "Ja",
-  "url": "eschcampingkaampert.nl",
+  "url": "https://www.eschcampingkaampert.nl/",
+  "verhaal": "Het laatste weekend van september 2026 stonden we met de caravan op Esch Camping Kaampert in Markelo. Caravan Kamperen had een weekend georganiseerd om het zomerseizoen af te sluiten, en de hele camping stond vol: 25 caravans en campers. Iedereen kwam met hetzelfde doel, er een gezellig weekend van maken. Dat is zeker gelukt.\n\nWe hadden plek 3, en die was echt ruim. Zo'n 120 m², dus de voortent kon er makkelijk bij. Water, afvoer en 16A stroom zitten op je eigen plek, dat scheelt een hoop gesjouw. De auto mag niet op de plek, die zet je apart.\n\n's Avonds is het er heel rustig en stil. De eigenaren lopen regelmatig rond en maken een praatje.\n\nHet sanitairgebouw is nieuw en echt schoon. Alleen de douches zijn krap. Voor ons was dat geen probleem, onze kinderen douchen gelukkig zelf. Moet je je kleintje helpen, dan wordt het passen en meten.",
+  "voorwie": "Fijn als je rust zoekt en een nette plek wilt met alles erop en eraan. Voor kinderen is er niet echt iets geregeld. Geen speeltuin, geen zwembad. Er is wel een stuk weiland en een klein bos waar ze kunnen spelen. Animatie hoef je niet te verwachten.",
+  "handig": {
+   "Schaduw op de plek": "Nee, neem een parasol of luifel mee",
+   "Auto": "Niet op de plek",
+   "Betalen": "Bij het boeken via de website",
+   "Prijzen": "Actuele tarieven op de website van de camping"
+  },
+  "omgeving": "Eerlijk gezegd niet veel. We zijn dat weekend vooral op de camping gebleven. Maar de omgeving is mooi om te fietsen, langs oude en opgeknapte boerderijen, en er zijn mooie wandelroutes.",
+  "vlogtekst": "In de vlog zie je hoe 25 kampeerders samen het zomerseizoen afsluiten. Je ziet de camping, onze plek en vooral hoe gezellig het was.",
+  "seotitel": "Esch Camping Kaampert in Markelo: onze ervaring met de caravan",
+  "seotekst": "Wij stonden met de caravan op Esch Camping Kaampert in Markelo. Ruime plekken, nieuw sanitair en heel rustig, maar krappe douches. Met tips en onze vlog.",
   "plus": [
    "Ruime kampeerplaatsen van ongeveer 120 m² met mooi nette grasmat",
    "Water, 16A stroom en afvoer op de eigen plek",
@@ -611,7 +623,8 @@ const CAMPINGS=[
    "Eigenaren zijn zichtbaar op de camping, komen regelmatig langs"
   ],
   "min": [
-   "Douche waren zeer netjes en schoon maar de ruimte was krap"
+   "Douche waren zeer netjes en schoon maar de ruimte was krap",
+   "Geen schaduw op de plekken"
   ],
   "foto": "img/esch-camping-kaampert-1791997332207.jpg",
   "fotos": [
@@ -627,7 +640,8 @@ const CAMPINGS=[
   "vlogs": [
    {
     "titel": "Zomerafsluiting weekend met CK deel 1",
-    "url": "https://youtu.be/ZgR6WX7aOx0"
+    "url": "https://youtu.be/ZgR6WX7aOx0",
+    "datum": "2026-10-28"
    }
   ],
   "land": "Nederland",

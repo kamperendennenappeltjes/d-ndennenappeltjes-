@@ -297,7 +297,7 @@ function pagina({ titel, beschrijving, pad, afbeelding, body, jsonld, actief, ac
   if (kruimels && kruimels.length) {
     const lijstKr = [[tx('menu.home', 'Home'), ''], ...kruimels];
     const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: lijstKr.map(([n, pd], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pd == null ? `${BASE}/${pad}` : `${BASE}/${pd}` })) };
-    jsonld = jsonld ? [jsonld, ld] : ld;
+    jsonld = jsonld ? [...[].concat(jsonld), ld] : ld;
     body = `<div role="navigation" aria-label="Broodkruimels" class="bk">${lijstKr.map(([n, pd], i) => (i === lijstKr.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${pd === '' ? '../' : '../' + pd}">${esc(n)}</a><span aria-hidden="true">\u203a</span>`)).join('')}</div>\n` + body;
   }
   const volledig = `${titel} | ${SITE}`;
@@ -316,7 +316,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <link rel="preload" href="../fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<style>${CSS}${VERHAALVARS}</style><link rel="stylesheet" href="../extras.css?v=20261213f"></head><body class="${achter}">
+<style>${CSS}${VERHAALVARS}</style><link rel="stylesheet" href="../extras.css?v=20261219a"></head><body class="${achter}">
 <nav><div class="wrap"><a href="../" style="display:flex"><img src="../${esc(LOGO)}" alt="Home"></a><b>${esc(tx('menu.naam', "d'n Dennenappeltjes"))}</b><button class="menuknop" id="mk" aria-expanded="false" aria-controls="lk">${esc(tx('menu.knop', 'Menu'))}</button><div class="links" id="lk">${link('../', 'Home', 'home')}${link('../over-ons/', 'Over ons', 'over')}${link('../paklijst/', 'Wat neem je mee', 'paklijst')}${link('../uitrusting/', 'Uitrusting', 'uitrusting')}${link('../campings/', 'Campings', 'campings')}${link('../verhalen/', 'Verhalen', 'verhalen')}${link('../tips/', 'Tips', 'tips')}${link('../fotos/', "Foto's", 'fotos')}${link('../videos/', "Video's", 'videos')}${link('../contact/', 'Contact', 'contact')}</div></div></nav>
 <main><div class="wrap">
 ${body}
@@ -618,7 +618,7 @@ for (const c of CAMPINGS) {
   const plekFotos = Array.isArray(c.fotos) ? c.fotos.filter(x => x && x.src) : [];
   // Video's: alleen wat je in Beheer bij deze camping hebt gekozen
   const geldig = u => /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(String(u || '').trim());
-  const handmatig = [...(Array.isArray(c.vlogs) ? c.vlogs : []), ...(typeof c.vlog === 'string' ? c.vlog.split('\n') : [])].filter(Boolean).map(r => { if (typeof r === 'object') return { titel: schoon(r.titel), url: String(r.url || '').trim() }; const i = String(r).indexOf('|'); return i > 0 ? { titel: schoon(String(r).slice(0, i)), url: String(r).slice(i + 1).trim() } : { titel: '', url: String(r).trim() }; });
+  const handmatig = [...(Array.isArray(c.vlogs) ? c.vlogs : []), ...(typeof c.vlog === 'string' ? c.vlog.split('\n') : [])].filter(Boolean).map(r => { if (typeof r === 'object') return { titel: schoon(r.titel), url: String(r.url || '').trim(), datum: String(r.datum || '').trim() }; const i = String(r).indexOf('|'); return i > 0 ? { titel: schoon(String(r).slice(0, i)), url: String(r).slice(i + 1).trim() } : { titel: '', url: String(r).trim() }; });
   const vloggen = handmatig.filter(v => geldig(v.url)).filter((v, i, A) => A.findIndex(x => x.url === v.url) === i);
   for (const v of vloggen) v.thumb = await haalThumb(ytIdVan(v.url));
   const feitenBasis = [['Plaatsnummer', c.plaatsnr], ['Stroom', c.stroom ? c.stroom + ' A' : ''], ['Oppervlakte', c.opp ? c.opp + ' m\u00b2' : ''], ['Water op de plaats', c.water], ['Afvoer op de plaats', c.afvoer]].filter(x => x[1]);
@@ -628,29 +628,43 @@ for (const c of CAMPINGS) {
   const feiten = feitenBasis.concat(infoRest);
   const naamPlaats = c.plaats && !String(c.naam).toLowerCase().includes(String(c.plaats).split(',')[0].toLowerCase()) ? `${c.naam} in ${c.plaats}` : c.naam;
   const plaatsKort = c.plaats ? c.plaats.split(',')[0] : '';
-  const titel = `${c.naam} | onze ervaring${plaatsKort && !String(c.naam).toLowerCase().includes(plaatsKort.toLowerCase()) ? ' in ' + plaatsKort : ''}`;
-  const beschrijving = kort(`${c.naam}${c.plaats ? ' (' + c.plaats + ')' : ''}: ${c.tekst || ''}`, 158);
+  const webUrl = c.url ? (/^https?:\/\//i.test(String(c.url).trim()) ? String(c.url).trim() : 'https://' + String(c.url).trim().replace(/^\/+/, '')) : '';
+  const alineas = t => String(t || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
+  const handig = Object.entries(c.handig || {}).filter(x => x[1]);
+  const metNaam = t => String(t).replace(/\{naam\}/g, c.naam);
+  const verhaalBlok = [
+    c.verhaal ? `<h2 class="sec">${esc(metNaam(tx('campings.verhaal', 'Zo was het bij ons')))}</h2>${alineas(c.verhaal)}` : '',
+    c.voorwie ? `<h3 class="sub">${esc(metNaam(tx('campings.voorwie', 'Voor wie is {naam} wel en niet')))}</h3>${alineas(c.voorwie)}` : '',
+    handig.length ? `<h3 class="sub">${esc(metNaam(tx('campings.handig', 'Handig om te weten')))}</h3><dl class="lijst">${handig.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '',
+    c.omgeving ? `<h3 class="sub">${esc(metNaam(tx('campings.omgeving', 'Wat we in de buurt deden')))}</h3>${alineas(c.omgeving)}` : ''
+  ].join('');
+  const autoTitel = `${c.naam} | onze ervaring${plaatsKort && !String(c.naam).toLowerCase().includes(plaatsKort.toLowerCase()) ? ' in ' + plaatsKort : ''}`;
+  const titel = schoon(c.seotitel) || autoTitel;
+  const beschrijving = c.seotekst && schoon(c.seotekst) ? kort(c.seotekst, 158) : kort(`${c.naam}${c.plaats ? ' (' + c.plaats + ')' : ''}: ${c.tekst || ''}`, 158);
   const body = `<h1>${esc(c.naam)}</h1>
 ${c.foto ? `<img class="foto" src="${esc(rel(c.foto))}" alt="${esc(naamPlaats)}">` : ''}
 <p class="lead">${[...[...plekDelen(c.plaats, c.regio, c.land), c.type].filter(Boolean).map(esc), ...(c.cijfer ? [`<span>${esc(tx('campings.cijfer', 'Ons cijfer'))}</span>: ${esc(cijfer10(c.cijfer))}`] : [])].join(' \u00b7 ')}</p>
 <p class="lead">${esc(c.tekst || '')}</p>
-${c.url ? `<p><a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener nofollow">${esc(tx('campings.web', 'Naar de website'))}</a></p>` : ''}
+${webUrl ? `<p><a class="btn" href="${esc(webUrl)}" target="_blank" rel="noopener nofollow">${esc(tx('campings.web', 'Naar de website'))}</a></p>` : ''}
+${verhaalBlok}
 ${feiten.length ? `<h2 class="sec">${esc(tx('campings.info', 'Info over het park'))}</h2>` : ''}
 ${feitenBasis.length ? `<div class="feiten">${feitenBasis.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
 ${infoJa.length ? `<h3 class="sub">${esc(tx('campings.voorz', 'Aanwezig'))}</h3><ul class="chips">${infoJa.map(([k, v]) => { const extra = String(v).trim().replace(/^ja[,.]?\s*/i, ''); return `<li>${esc(k)}${extra ? ` <small>(${esc(extra)})</small>` : ''}</li>`; }).join('')}</ul>` : ''}
 ${infoMeer.length ? `<h3 class="sub">${esc(tx('campings.meer', 'Meer over het park'))}</h3><dl class="lijst">${infoMeer.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
 ${plekFotos.length ? `<h2 class="sec">${esc(tx('campings.fotos', 'Onze foto’s van deze plek'))}</h2><div class="fotos">${plekFotos.map(x => `<a href="${esc(rel(x.src))}" target="_blank" rel="noopener"><img src="${esc(klein(x.src))}" alt="${esc(schoon(x.tekst) || naamPlaats)}" loading="lazy"></a>`).join('')}</div><p><a class="btn s kl" href="../fotos/">${esc(tx('campings.alle', 'Bekijk hier alle foto’s'))}</a></p>` : ''}
 ${(c.plus && c.plus.length) || (c.min && c.min.length) ? `<div class="pm"><div class="vlak"><h3>${esc(tx('campings.plus', 'Dit vonden we fijn'))}</h3>${lijst(c.plus)}</div><div class="vlak"><h3>${esc(tx('campings.min', 'Dit kan beter'))}</h3>${lijst(c.min)}</div></div>` : ''}
-${vloggen.length ? `<h2 class="sec">${vloggen.length > 1 ? esc(tx('campings.vlog.kopmeer', 'Onze video\u2019s')) : esc(tx('campings.vlog.kop', 'Onze vlog'))}</h2><div class="vlogs">${vloggen.map((v, i) => `<a class="vlog${v.thumb ? ' vmet' : ''}" href="${esc(v.url)}" target="_blank" rel="noopener">${v.thumb ? `<span class="vth"><img src="${esc(rel(v.thumb))}" alt="" loading="lazy" onerror="this.closest('a').classList.remove('vmet');this.parentNode.replaceWith(document.createElement('i'))"><i aria-hidden="true"></i></span>` : '<i aria-hidden="true"></i>'}<span><b>${esc(v.titel || (vloggen.length > 1 ? tx('campings.vlog.titelmeer', 'Video {nr} van {naam}') : tx('campings.vlog.titel', 'Bekijk onze video van {naam}')).replace('{nr}', i + 1).replace('{naam}', c.naam))}</b><small>${esc(tx('campings.vlog.sub', 'Opent YouTube in een nieuw tabblad'))}</small></span></a>`).join('')}</div>` : ''}
+${vloggen.length ? `<h2 class="sec">${vloggen.length > 1 ? esc(tx('campings.vlog.kopmeer', 'Onze video\u2019s')) : esc(tx('campings.vlog.kop', 'Onze vlog'))}</h2>${alineas(c.vlogtekst)}<div class="vlogs">${vloggen.map((v, i) => `<a class="vlog${v.thumb ? ' vmet' : ''}" href="${esc(v.url)}" target="_blank" rel="noopener">${v.thumb ? `<span class="vth"><img src="${esc(rel(v.thumb))}" alt="${esc('Vlog: ' + (v.titel || c.naam))}" loading="lazy" onerror="this.closest('a').classList.remove('vmet');this.parentNode.replaceWith(document.createElement('i'))"><i aria-hidden="true"></i></span>` : '<i aria-hidden="true"></i>'}<span><b>${esc(v.titel || (vloggen.length > 1 ? tx('campings.vlog.titelmeer', 'Video {nr} van {naam}') : tx('campings.vlog.titel', 'Bekijk onze video van {naam}')).replace('{nr}', i + 1).replace('{naam}', c.naam))}</b><small>${esc(tx('campings.vlog.sub', 'Opent YouTube in een nieuw tabblad'))}</small></span></a>`).join('')}</div>${txv('campings.abo.kop', 'Wil je zien hoe ons volgende kampeerweekend gaat?') || txv('campings.abo.knop', 'Abonneer gratis op YouTube') ? `<div class="campabo"><p><b>${esc(txv('campings.abo.kop', 'Wil je zien hoe ons volgende kampeerweekend gaat?'))}</b> ${esc(txv('campings.abo.tekst', 'Abonneer je gratis op ons YouTube-kanaal.'))}</p>${txv('campings.abo.knop', 'Abonneer gratis op YouTube') ? `<p><a class="btn rood" href="${esc(YTABO)}" target="_blank" rel="noopener">${esc(txv('campings.abo.knop', 'Abonneer gratis op YouTube'))}</a></p>` : ''}</div>` : ''}` : ''}
 ${vloggen.length ? '' : ytStd()}
 <p><a class="btn s" href="./">${esc(tx('campings.alle.knop', 'Alle campings'))}</a></p>`;
   const jsonld = c.cijfer ? {
     '@context': 'https://schema.org', '@type': 'Review',
-    itemReviewed: { '@type': 'Campground', name: c.naam, ...(c.plaats ? { address: plekDelen(c.plaats, c.regio, c.land).join(', ') } : {}), ...(c.lat && c.lon ? { geo: { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lon } } : {}), ...(c.url ? { url: c.url } : {}) },
+    itemReviewed: { '@type': 'Campground', name: c.naam, ...(c.plaats ? { address: plekDelen(c.plaats, c.regio, c.land).join(', ') } : {}), ...(c.lat && c.lon ? { geo: { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lon } } : {}), ...(webUrl ? { url: webUrl } : {}) },
     reviewRating: { '@type': 'Rating', ratingValue: c.cijfer, bestRating: 10, worstRating: 1 },
     author: { '@type': 'Organization', name: SITE }, reviewBody: schoon(c.tekst)
   } : null;
-  fs.writeFileSync(`campings/${c.id}.html`, pagina({ titel, beschrijving, pad: `campings/${c.id}`, afbeelding: c.foto, body, jsonld, actief: 'campings', kruimels: [[tx('menu.campings', 'Campings'), 'campings/'], [schoon(c.naam)]] }));
+  const vidLd = vloggen.filter(v => /^\d{4}-\d{2}-\d{2}$/.test(String(v.datum || '').trim())).map(v => { const id = ytIdVan(v.url); return { '@context': 'https://schema.org', '@type': 'VideoObject', name: v.titel || `Vlog van ${c.naam}`, description: kort(c.vlogtekst || `Onze vlog van ${c.naam}${plaatsKort ? ' in ' + plaatsKort : ''}.`, 300), thumbnailUrl: v.thumb ? `${BASE}/${v.thumb}` : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, uploadDate: String(v.datum).trim(), contentUrl: `https://www.youtube.com/watch?v=${id}`, embedUrl: `https://www.youtube.com/embed/${id}` }; });
+  const alleLd = [jsonld, ...vidLd].filter(Boolean);
+  fs.writeFileSync(`campings/${c.id}.html`, pagina({ titel, beschrijving, pad: `campings/${c.id}`, afbeelding: c.foto, body, jsonld: alleLd.length ? (alleLd.length === 1 ? alleLd[0] : alleLd) : null, actief: 'campings', kruimels: [[tx('menu.campings', 'Campings'), 'campings/'], [schoon(c.naam)]] }));
   urls.push([`campings/${c.id}`, 0.7]);
 }
 fs.writeFileSync('campings/index.html', pagina({ extra: 'campings', kruimels: [[tx('menu.campings', 'Campings')]],

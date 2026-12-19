@@ -346,7 +346,14 @@ const CAMPINGS=[
     "tekst": ""
    }
   ],
-  "vlogs": [],
+  "vlogtekst": "In 2024 vlogden we nog niet. We zijn pas het jaar erop begonnen. Van deze zomervakantie hebben we daarom een diashow gemaakt met onze foto's.",
+  "vlogs": [
+   {
+    "titel": "Diashow van onze zomervakantie 2024 op Slot Cranendonck",
+    "url": "https://youtu.be/dQJXNBFZKko",
+    "datum": "2025-06-25"
+   }
+  ],
   "land": "Nederland",
   "regio": "Noord-Brabant",
   "lat": 51.32071,

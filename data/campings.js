@@ -692,6 +692,20 @@ const CAMPINGS=[
   "water": "Ja",
   "afvoer": "Ja",
   "url": "https://www.landalcamping.nl/campings/klein-vink#filter:eyJzIjoiMyJ9",
+  "verhaal": "In de herfstvakantie van 2026, van zaterdag 17 tot zaterdag 24 oktober, stonden we met de caravan op Landal Klein Vink in Arcen. Het park heette eerder Roompot Klein Vink.\n\nEigenlijk hadden we plek E65, maar die was zo schuin dat we gevraagd hebben of we op E67 mochten staan. Die was al iets vlakker. Let daar dus op als je boekt: de plekken zijn klein, net 80 m², en vaak behoorlijk schuin. Neem genoeg blokken mee.\n\nOnze plek lag centraal op het park, redelijk dicht bij het sanitair, en naar de ingang was het een goede loopafstand. Het was rustig op de camping. Alleen het weer werkte niet altijd mee.\n\nHet sanitair is wat verouderd en de douches zijn klein. Een familiedouche is er niet, en een plankje voor je zeep mis je echt.\n\nNaast het park ligt Thermaalbad Arcen. Als campinggast krijg je korting op de entree, en dat is de moeite waard.",
+  "voorwie": "Voor mensen die van simpel kamperen houden en niet te veel luxe verwachten. Op het park is genoeg: een binnenzwembad, speeltuinen, een recreatieplas en animatie. Maar voor veel activiteiten van de animatie betaal je bij, zoals lasergamen en koekjes bakken. Gratis was alleen de meet & greet met Koos in de ochtend, en kleuren en spelen in de speelhal binnen. Onze kinderen hebben daarom vooral buiten gespeeld.",
+  "handig": {
+   "Schaduw op de plek": "Nee",
+   "Auto": "Mag op de plek",
+   "Stroom": "10A. Voor ons net genoeg: met de kachel aan moest de boiler uit als de frietpan aanging",
+   "Wifi": "Werkte goed nadat we de juiste code hadden gekregen (in de herfst; of dat in de zomer ook zo is, weten we niet)",
+   "Betalen": "Vooraf online",
+   "Prijzen": "Actuele tarieven op de website van de camping"
+  },
+  "omgeving": "We zijn naar de Kasteeltuinen in Arcen geweest, waar toen Enchanted Gardens was: lichtkunstwerken en een lasershow met muziek. De kinderen keken hun ogen uit. Op het park zelf hebben we 18 holes geglowgolfd, boven de supermarkt en de friettent. Egbert en Jayden hebben ook een paar keer gevist in de vijvers, helaas zonder vangst. Het hele verhaal van onze week lees je bij onze verhalen.",
+  "vlogtekst": "In deze vlog begint onze herfstvakantie op Klein Vink. De rest van de week, met de geschiedenis van het park, Enchanted Gardens en de Glowgolf, zie je in de volgende vlogs op ons YouTube-kanaal.",
+  "seotitel": "Landal Klein Vink in Arcen: onze ervaring met de caravan",
+  "seotekst": "Wij stonden in de herfstvakantie met de caravan op Landal Klein Vink in Arcen. Fijn zwembad en thermaalbad, maar kleine, schuine plekken. Met tips en vlog.",
   "plus": [
    "Het zwembad op de camping was goed warm en fijn om te zwemmen.",
    "De thermaal baden zijn ook zeer fijn om heen te gaan, voordeel als je op de camping staat krijg je korting op je entree van de thermaal baden.",
@@ -724,7 +738,8 @@ const CAMPINGS=[
   "vlogs": [
    {
     "titel": "Daar gaan we weer",
-    "url": "https://youtu.be/C81OUh3e1RU"
+    "url": "https://youtu.be/C81OUh3e1RU",
+    "datum": "2026-11-04"
    }
   ],
   "land": "Nederland",

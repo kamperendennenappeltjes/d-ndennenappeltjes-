@@ -6,6 +6,8 @@ const CAMPINGS=[
   "type": "Vakantiepark",
   "emoji": "🌲",
   "url": "https://www.luttenberg.nl",
+  "seotitel": "Vakantiepark de Luttenberg in Luttenberg: onze ervaring en tips",
+  "seotekst": "Wij kampeerden in 2019 op Vakantiepark de Luttenberg onder de Sallandse Heuvelrug. Overzichtelijk park met net sanitair, maar weinig animatie.",
   "tekst": "Familiepark aan de bosrand, onder de Sallandse Heuvelrug. Het park is overzichtelijk, dus de kinderen vonden zelf hun weg. Mooi fietsgebied. Voor de volwassenen werd er op de camping zelf weinig georganiseerd.",
   "info": {
    "Provincie": "Overijssel",
@@ -78,6 +80,8 @@ const CAMPINGS=[
   "type": "Vakantiepark",
   "emoji": "🏖️",
   "url": "https://siblu.nl/camping/nederland/drenthe/de-lente-van-drenthe",
+  "seotitel": "De Lente van Drenthe in Gasselte: onze ervaring en tips",
+  "seotekst": "Wij kampeerden in 2021 op De Lente van Drenthe in Gasselte. Mooi fietsen aan de rand van het Gieten-Borgerbos, maar 's avonds ging alles vroeg dicht.",
   "tekst": "Park aan de rand van het Gieten-Borgerbos, met de zwemplas 't Nije Hemelriek op loopafstand. Wij zijn er vooral veel op de fiets uit geweest. Jammer dat de faciliteiten 's avonds al vroeg dicht gingen.",
   "info": {
    "Provincie": "Drenthe",
@@ -152,6 +156,8 @@ const CAMPINGS=[
   },
   "cijfer": 7,
   "url": "",
+  "seotitel": "Vakantiepark De Berckt in Baarlo: onze ervaring en tips",
+  "seotekst": "Wij kampeerden in 2022 op Vakantiepark De Berckt in Baarlo. Een ridderthema, een drakenglijbaan en goede animatie, maar het onderhoud mocht beter.",
   "plus": [
    "Goede animatie",
    "Vriendelijke medewerkers",
@@ -213,6 +219,8 @@ const CAMPINGS=[
   "water": "Ja",
   "afvoer": "Ja",
   "url": "",
+  "seotitel": "Vakantiepark Prinsenmeer in Ommel: onze ervaring en tips",
+  "seotekst": "Wij kampeerden in 2022 op Vakantiepark Prinsenmeer in Ommel. Een plas met zandstrand en gezellige laantjes, maar het zwembad was vrij koud.",
   "plus": [
    "Ruime camping en dus genoeg te zien",
    "Mooie plekken gezellige laantjes"
@@ -269,6 +277,8 @@ const CAMPINGS=[
   "water": "Ja",
   "afvoer": "Ja",
   "url": "https://www.campinghengelhoef.be/",
+  "seotitel": "Vakantiepark Hengelhoef in Houthalen-Helchteren: onze ervaring",
+  "seotekst": "Wij kampeerden in 2023 op Vakantiepark Hengelhoef in Belgisch-Limburg. Mooi zwembad en een fijne binnenspeeltuin, maar neem je eigen toiletpapier mee.",
   "plus": [
    "Gezellig terras",
    "Mooi zwembad",

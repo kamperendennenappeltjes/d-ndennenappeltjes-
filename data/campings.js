@@ -423,11 +423,17 @@ const CAMPINGS=[
     "tekst": ""
    }
   ],
+  "vlogtekst": "In de eerste vlog bouwen we alles op op BlauweMeer, in de laatste is de zomer weer voorbij. Alles wat we daartussen deden, zie je in de andere vlogs van die zomer op ons YouTube-kanaal.",
   "vlogs": [
    {
     "titel": "Aankomst dag op Blauwemeer",
     "url": "https://youtu.be/pm7bqh99BFE?si=o_BpkO2efNBFWKTm",
     "datum": "2025-08-20"
+   },
+   {
+    "titel": "Het is weer voorbij, die mooie zomer",
+    "url": "https://youtu.be/g8Xpb0j5gqQ",
+    "datum": "2025-12-10"
    }
   ],
   "land": "België",

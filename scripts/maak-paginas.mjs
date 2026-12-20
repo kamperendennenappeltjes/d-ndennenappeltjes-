@@ -316,7 +316,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <link rel="preload" href="../fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<style>${CSS}${VERHAALVARS}</style><link rel="stylesheet" href="../extras.css?v=20261219a"></head><body class="${achter}">
+<style>${CSS}${VERHAALVARS}</style><link rel="stylesheet" href="../extras.css?v=20261220a"></head><body class="${achter}">
 <nav><div class="wrap"><a href="../" style="display:flex"><img src="../${esc(LOGO)}" alt="Home"></a><b>${esc(tx('menu.naam', "d'n Dennenappeltjes"))}</b><button class="menuknop" id="mk" aria-expanded="false" aria-controls="lk">${esc(tx('menu.knop', 'Menu'))}</button><div class="links" id="lk">${link('../', 'Home', 'home')}${link('../over-ons/', 'Over ons', 'over')}${link('../paklijst/', 'Wat neem je mee', 'paklijst')}${link('../uitrusting/', 'Uitrusting', 'uitrusting')}${link('../campings/', 'Campings', 'campings')}${link('../verhalen/', 'Verhalen', 'verhalen')}${link('../tips/', 'Tips', 'tips')}${link('../fotos/', "Foto's", 'fotos')}${link('../videos/', "Video's", 'videos')}${link('../contact/', 'Contact', 'contact')}</div></div></nav>
 <main><div class="wrap">
 ${body}

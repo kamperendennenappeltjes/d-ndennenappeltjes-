@@ -631,11 +631,14 @@ for (const c of CAMPINGS) {
   const webUrl = c.url ? (/^https?:\/\//i.test(String(c.url).trim()) ? String(c.url).trim() : 'https://' + String(c.url).trim().replace(/^\/+/, '')) : '';
   const alineas = t => String(t || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
   const handig = Object.entries(c.handig || {}).filter(x => x[1]);
+  // 'website van de camping' in Handig om te weten wordt een link naar de tarievenpagina (of anders de gewone website)
+  const tarLink = (() => { const u = String(c.tarieven || '').trim(); return u ? (/^https?:\/\//i.test(u) ? u : 'https://' + u) : webUrl; })();
+  const metLink = h => tarLink ? h.replace('website van de camping', `<a href="${esc(tarLink)}" target="_blank" rel="noopener nofollow">website van de camping</a>`) : h;
   const metNaam = t => String(t).replace(/\{naam\}/g, c.naam);
   const verhaalBlok = [
     c.verhaal ? `<h2 class="sec">${esc(metNaam(tx('campings.verhaal', 'Zo was het bij ons')))}</h2>${alineas(c.verhaal)}` : '',
     c.voorwie ? `<h3 class="sub">${esc(metNaam(tx('campings.voorwie', 'Voor wie is {naam} wel en niet')))}</h3>${alineas(c.voorwie)}` : '',
-    handig.length ? `<h3 class="sub">${esc(metNaam(tx('campings.handig', 'Handig om te weten')))}</h3><dl class="lijst">${handig.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '',
+    handig.length ? `<h3 class="sub">${esc(metNaam(tx('campings.handig', 'Handig om te weten')))}</h3><dl class="lijst">${handig.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${metLink(esc(v))}</dd></div>`).join('')}</dl>` : '',
     c.omgeving ? `<h3 class="sub">${esc(metNaam(tx('campings.omgeving', 'Wat we in de buurt deden')))}</h3>${alineas(c.omgeving)}` : ''
   ].join('');
   const autoTitel = `${c.naam} | onze ervaring${plaatsKort && !String(c.naam).toLowerCase().includes(plaatsKort.toLowerCase()) ? ' in ' + plaatsKort : ''}`;

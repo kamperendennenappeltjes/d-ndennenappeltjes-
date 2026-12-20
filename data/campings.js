@@ -411,6 +411,7 @@ const CAMPINGS=[
   },
   "cijfer": 7.5,
   "url": "https://www.campingblauwemeer.be/",
+  "tarieven": "https://www.campingblauwemeer.be/camping-lommel",
   "verhaal": "Van 28 juli tot 16 augustus 2025 stonden we op Camping BlauweMeer in Lommel, op plek S15.\n\nDe plekken waren opnieuw ingedeeld en daardoor best krap. Schaduw was er weinig. Op het terras was er elke avond live muziek, en dat maakte het heel gezellig. De kinderen konden zich uitleven op het overdekte speelstrand.\n\nBij het douchen moest je even geduld hebben: na de waterstop duurde het een tijdje voordat er weer water kwam.",
   "voorwie": "Voor mensen die van een gezellige vakantie houden en niet te veel luxe verwachten. Zoek je op vakantie juist de rust op, dan is dit misschien niet de juiste camping.",
   "handig": {
@@ -498,6 +499,7 @@ const CAMPINGS=[
   "water": "Ja",
   "afvoer": "Nee",
   "url": "https://hetpeelvenneke.nl/",
+  "tarieven": "https://hetpeelvenneke.nl/tarieven/",
   "verhaal": "Van vrijdag 24 tot zondag 26 april 2026 stonden we een weekend met de caravan op Camping Het Peelvenneke in Zeeland, in Noord-Brabant.\n\nHet is een kleine camping rond een visvijver. Je kunt gewoon vanaf je eigen plek vissen, en dat hebben we dus ook gedaan. Helemaal goed ging het niet: Egbert gooide zijn haak in de boom, en daar bleef hij vastzitten. Dat zie je in deel 2 van onze vlog.\n\nDe eigenaren lopen regelmatig even langs, en het sanitair is vernieuwd, met een ruime douche.",
   "voorwie": "Voor mensen die van vissen en rust houden. Met kinderen zonder zwemdiploma moet je goed opletten, want midden op de camping ligt een diepe visvijver. Daarom is de camping voor hen eigenlijk niet geschikt.",
   "handig": {
@@ -585,6 +587,7 @@ const CAMPINGS=[
   },
   "cijfer": 8.5,
   "url": "https://www.goolderheide.be",
+  "tarieven": "https://www.goolderheide.be/camping-in-limburg",
   "verhaal": "In de zomervakantie van 2026 stonden we drie weken met de caravan op Familiepark Goolderheide in Bocholt, van zaterdag tot zaterdag in week 31, 32 en 33.\n\nOnze plek, nummer 123, lag achteraan op het park op het familieveld. Daardoor moesten we voor alles wel een stuk lopen. Naar het sanitair viel dat mee, want daar loop je binnendoor. Het sanitair was schoon, met veel douches en wc's, en het werd goed bijgehouden.\n\nElke ochtend om half tien kwam er een treintje langs om de kinderen op te halen voor de activiteiten van die dag. Dat was elke keer weer gezellig. 's Avonds om 22:00 uur was alles stil op het park.",
   "voorwie": "Voor iedereen die een leuke camping zoekt waar veel te doen is. De kinderen hebben eigenlijk van alles gedaan: zwemmen, spelen en meedoen met de animatie. Die animatie was gratis.",
   "handig": {
@@ -671,6 +674,7 @@ const CAMPINGS=[
   "water": "Ja",
   "afvoer": "Ja",
   "url": "https://www.eschcampingkaampert.nl/",
+  "tarieven": "https://eschcampingkaampert.nl/tarieven/",
   "verhaal": "Het laatste weekend van september 2026 stonden we met de caravan op Esch Camping Kaampert in Markelo. Caravan Kamperen had een weekend georganiseerd om het zomerseizoen af te sluiten, en de hele camping stond vol: 25 caravans en campers. Iedereen kwam met hetzelfde doel, er een gezellig weekend van maken. Dat is zeker gelukt.\n\nWe hadden plek 3, en die was echt ruim. Zo'n 120 m², dus de voortent kon er makkelijk bij. Water, afvoer en 16A stroom zitten op je eigen plek, dat scheelt een hoop gesjouw. De auto mag niet op de plek, die zet je apart.\n\n's Avonds is het er heel rustig en stil. De eigenaren lopen regelmatig rond en maken een praatje.\n\nHet sanitairgebouw is nieuw en echt schoon. Alleen de douches zijn krap. Voor ons was dat geen probleem, onze kinderen douchen gelukkig zelf. Moet je je kleintje helpen, dan wordt het passen en meten.",
   "voorwie": "Fijn als je rust zoekt en een nette plek wilt met alles erop en eraan. Voor kinderen is er niet echt iets geregeld. Geen speeltuin, geen zwembad. Er is wel een stuk weiland en een klein bos waar ze kunnen spelen. Animatie hoef je niet te verwachten.",
   "handig": {
@@ -762,6 +766,7 @@ const CAMPINGS=[
   "water": "Ja",
   "afvoer": "Ja",
   "url": "https://www.landalcamping.nl/campings/klein-vink#filter:eyJzIjoiMyJ9",
+  "tarieven": "https://www.landalcamping.nl/campings/klein-vink",
   "verhaal": "In de herfstvakantie van 2026, van zaterdag 17 tot zaterdag 24 oktober, stonden we met de caravan op Landal Klein Vink in Arcen. Het park heette eerder Roompot Klein Vink.\n\nEigenlijk hadden we plek E65, maar die was zo schuin dat we gevraagd hebben of we op E67 mochten staan. Die was al iets vlakker. Let daar dus op als je boekt: de plekken zijn klein, net 80 m², en vaak behoorlijk schuin. Neem genoeg blokken mee.\n\nOnze plek lag centraal op het park, redelijk dicht bij het sanitair, en naar de ingang was het een goede loopafstand. Het was rustig op de camping. Alleen het weer werkte niet altijd mee.\n\nHet sanitair is wat verouderd en de douches zijn klein. Een familiedouche is er niet, en een plankje voor je zeep mis je echt.\n\nNaast het park ligt Thermaalbad Arcen. Als campinggast krijg je korting op de entree, en dat is de moeite waard.",
   "voorwie": "Voor mensen die van simpel kamperen houden en niet te veel luxe verwachten. Op het park is genoeg: een binnenzwembad, speeltuinen, een recreatieplas en animatie. Maar voor veel activiteiten van de animatie betaal je bij, zoals lasergamen en koekjes bakken. Gratis was alleen de meet & greet met Koos in de ochtend, en kleuren en spelen in de speelhal binnen. Onze kinderen hebben daarom vooral buiten gespeeld.",
   "handig": {

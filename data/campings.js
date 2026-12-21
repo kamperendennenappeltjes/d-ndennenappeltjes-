@@ -171,7 +171,7 @@ const CAMPINGS=[
   "cijfer": 7,
   "url": "",
   "verhaal": "Op zaterdag 6 augustus 2022 vertrokken we naar De Berckt in Baarlo, en we bleven 21 nachten, tot zaterdag 27 augustus. Het was onze eerste zomer met de caravan.\n\nWe stonden op een gezellig veld waar de plekken in het rond lagen, met ruim voldoende schaduw.\n\nDe kinderen hebben volop genoten van de animatie en van alles waar ze konden spelen. De schuimparty op donderdag was een van de hoogtepunten van de week. Het zwembad was ook goed, en één keer in de week was er 's avonds discozwemmen.\n\nHet onderhoud kon beter. Er waren dingen kapot, en het leek erop dat sommige gasten niet zo netjes met andermans spullen omgingen.\n\nLet op: het park is sinds 2024 gesloten.",
-  "voorwie": "Voor gezinnen die van gezelligheid en samen dingen doen hielden, en die op hun budget letten. Voor je rust moest je er niet zijn.",
+  "voorwie": "Voor gezinnen die van gezelligheid en samen dingen doen hielden, en die op hun budget letten. Voor rust en stilte moest je niet op de plek zijn waar wij stonden.",
   "handig": {
    "Schaduw op de plek": "Ja, ruim voldoende",
    "Auto": "Mocht op de plek"
@@ -210,7 +210,8 @@ const CAMPINGS=[
   "land": "Nederland",
   "regio": "Limburg",
   "lat": 51.347372,
-  "lon": 6.105569
+  "lon": 6.105569,
+  "omgeving": "we zijn wat dagen wezen fietsen en zijn bij een kasteel ruïne wezen kijken"
  },
  {
   "id": "vakantiepark-prinsenmeer",

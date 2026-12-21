@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo van Kamperen met d'n Dennenappeltjes: een dennenappel in het bos">
 <meta name="twitter:card" content="summary_large_image">
-<title>Kamperen met d'n Dennenappeltjes</title>
+<title>Kamperen met d'n Dennenappeltjes | Caravan, campings en gezin</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
@@ -409,7 +409,7 @@ function seoSet(p,id){let t='',d=SEOD;
 if(p=='camping'){const c=CAMPINGS.find(x=>x.id==id);if(c){t=c.naam+(c.plaats&&!String(c.naam).toLowerCase().includes(String(c.plaats).toLowerCase())?' in '+c.plaats:'')+' | onze ervaring';d=seoCut(c.tekst,155)||d}}
 else if(p=='verhaal'){let v=null;try{v=curV}catch(e){}if(v){t=seoClean(v.titel);d=seoCut(v.tekst,155)||d}}
 else{const m=SEO[p]||SEO.home;if(m[0])t=m[0];d=m[1]}
-const full=t?t+' | '+SEOB:SEOB;document.title=full;
+const full=t?t+" | d'n Dennenappeltjes":SEOB+' | Caravan, campings en gezin';document.title=full;
 const set=(q,v)=>{const e=document.querySelector(q);if(e)e.setAttribute('content',v)};
 set('meta[name="description"]',d);set('meta[property="og:title"]',full);set('meta[property="og:description"]',d)}
 function route(){const h=(location.hash||'#home').slice(1).split('/');let p=h[0];

@@ -300,7 +300,7 @@ function pagina({ titel, beschrijving, pad, afbeelding, body, jsonld, actief, ac
     jsonld = jsonld ? [...[].concat(jsonld), ld] : ld;
     body = `<div role="navigation" aria-label="Broodkruimels" class="bk">${lijstKr.map(([n, pd], i) => (i === lijstKr.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${pd === '' ? '../' : '../' + pd}">${esc(n)}</a><span aria-hidden="true">\u203a</span>`)).join('')}</div>\n` + body;
   }
-  const volledig = `${titel} | ${SITE}`;
+  const volledig = `${titel} | d'n Dennenappeltjes`; // kort, zodat de titel in Google niet wordt afgekapt
   const link = (h, t, k) => `<a href="${h}"${actief === k ? ' class="on"' : ''}>${esc(tx('menu.' + k, t))}</a>`;
   return `<!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><script>/* nette adressen: zonder .html */if(/\\.html$/.test(location.pathname))try{history.replaceState(null,'',location.pathname.slice(0,-5)+location.search+location.hash)}catch(e){}</script><meta http-equiv="content-language" content="nl"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

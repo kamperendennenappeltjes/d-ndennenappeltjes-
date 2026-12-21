@@ -779,7 +779,7 @@ const CAMPINGS=[
   },
   "omgeving": "We zijn naar de Kasteeltuinen in Arcen geweest, waar toen Enchanted Gardens was: lichtkunstwerken en een lasershow met muziek. De kinderen keken hun ogen uit. Op het park zelf hebben we 18 holes geglowgolfd, boven de supermarkt en de friettent. Egbert en Jayden hebben ook een paar keer gevist in de vijvers, helaas zonder vangst. Het hele verhaal van onze week lees je bij onze verhalen.",
   "vlogtekst": "In deze vlog begint onze herfstvakantie op Klein Vink. De rest van de week, met de geschiedenis van het park, Enchanted Gardens en de Glowgolf, zie je in de volgende vlogs op ons YouTube-kanaal.",
-  "seotitel": "Landal Klein Vink in Arcen: onze ervaring met de caravan",
+  "seotitel": "Camping Klein Vink in Arcen (Landal): onze ervaring",
   "seotekst": "Wij stonden in de herfstvakantie met de caravan op Landal Klein Vink in Arcen. Fijn zwembad en thermaalbad, maar kleine, schuine plekken. Met tips en vlog.",
   "plus": [
    "Het zwembad op de camping was goed warm en fijn om te zwemmen.",

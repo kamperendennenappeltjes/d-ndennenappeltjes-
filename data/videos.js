@@ -1,5 +1,10 @@
 const VID=[
  {
+  "titel": "",
+  "url": "https://youtu.be/N7fIWEBp0Fc",
+  "vanaf": "2026-12-23T16:00:00.000Z"
+ },
+ {
   "titel": "Slaan ze nog raak? Glowgolf en de laatste dag herfstvakantie",
   "url": "https://youtu.be/OPm-6F5vTLo"
  },

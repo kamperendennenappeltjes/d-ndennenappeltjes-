@@ -1,0 +1,44 @@
+name: Video's inplannen
+# Kijkt elke 10 minuten of een ingeplande video (veld "Online vanaf" in Beheer) online mag.
+# Is de tijd voorbij en staat de video openbaar op YouTube, dan komt hij op de site
+# en gaat de oudste video eraf (maximaal 16). GitHub start zo'n taak soms een paar minuten later.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: video-planning
+  cancel-in-progress: false
+jobs:
+  plannen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Staat er iets ingepland?
+        id: check
+        run: |
+          if grep -q '"vanaf"' data/videos.js; then echo "iets=ja" >> "$GITHUB_OUTPUT"; else echo "Niets ingepland."; echo "iets=nee" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v6
+        if: steps.check.outputs.iets == 'ja'
+        with:
+          node-version: 24
+      - name: Video's bijwerken
+        id: plan
+        if: steps.check.outputs.iets == 'ja'
+        run: node scripts/video-planning.mjs
+      - name: Opslaan en pagina's opnieuw maken
+        if: steps.plan.outputs.veranderd == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/videos.js
+          git commit -m "Ingeplande video online gezet"
+          git pull --rebase && git push
+          # Een push van deze taak start de andere taken niet vanzelf, dus starten we ze hier
+          gh workflow run thumbnails.yml --ref "${{ github.ref_name }}"
+          gh workflow run paginas.yml --ref "${{ github.ref_name }}"

@@ -749,7 +749,7 @@ var top=CAMPINGS.filter(function(c){return c&&c.id&&c.foto&&n(c)!=null}).sort(fu
 if(!top.length)return;
 var plek=function(c){var pl=String(c.plaats||'').trim(),ld=String(c.land||'').trim();if(ld&&(/^n(l|ederland)$/i.test(ld)||pl.toLowerCase().indexOf(ld.toLowerCase())>-1))ld='';return [pl,ld].filter(Boolean).join(' · ')};
 var kort=function(t){t=String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();var m=t.match(/^.*?[.!?](\s|$)/),z=m?m[0].trim():t;return z.length>110?z.slice(0,107).replace(/\s+\S*$/,'')+'…':z};
-document.getElementById('topcamps').innerHTML=top.map(function(c){return '<a class="tc" href="#camping/'+E(c.id)+'"><img src="'+E(K(c.foto))+'" alt="'+E(c.naam)+'" loading="lazy"><span class="tcc"><b>'+E(String(c.cijfer).replace('.',','))+'</b><small>'+E(VAN)+'</small></span><span class="tct"><small>'+E(plek(c))+'</small><b>'+E(c.naam)+'</b><span>'+E(kort(c.tekst))+'</span></span></a>'}).join('');
+document.getElementById('topcamps').innerHTML=top.map(function(c){return '<a class="tc" href="campings/'+E(c.id)+'" data-r="#camping/'+E(c.id)+'"><img src="'+E(K(c.foto))+'" alt="'+E(c.naam)+'" loading="lazy"><span class="tcc"><b>'+E(String(c.cijfer).replace('.',','))+'</b><small>'+E(VAN)+'</small></span><span class="tct"><small>'+E(plek(c))+'</small><b>'+E(c.naam)+'</b><span>'+E(kort(c.tekst))+'</span></span></a>'}).join('');
 document.getElementById('topcampsvak').hidden=false;
 }catch(e){}})();
 </script>

@@ -6,7 +6,7 @@ const CAMPINGS=[
   "type": "Vakantiepark",
   "emoji": "🌲",
   "url": "https://www.luttenberg.nl",
-  "verhaal": "Van zaterdag 27 juli tot zaterdag 17 augustus 2019 stonden we 21 nachten op De Luttenberg, met de tent en een aanhanger. Kaitlyn was toen nog een baby.\n\nWe hadden een prima plek. Met de tent en de aanhanger erop paste de auto er eigenlijk niet meer bij. Of je schaduw had, lag eraan welke plek je kreeg.\n\nJayden kon er lekker spelen en ging naar de animatie. Op deze camping hebben we ook de familie Krijgsman leren kennen.\n\nHet sanitair was super. Wij stonden bij het nieuwe gebouw, maar het oude was ook nog prima. Er werd regelmatig schoongemaakt. De tijden daarvan waren bekend, dus dan wist je dat je even naar het andere gebouw moest.",
+  "verhaal": "Van zaterdag 27 juli tot zaterdag 17 augustus 2019 stonden we 21 nachten op De Luttenberg, met de tent en een aanhanger. Kaitlyn was toen nog een baby.\n\nWe hadden een prima plek. Met de tent en de aanhanger erop paste de auto er eigenlijk niet meer bij. Of je schaduw had, lag eraan welke plek je kreeg.\n\nJayden kon er lekker spelen en ging naar de animatie. De brandweer was leuk en het broodjes bakken ook, maar verder hoorde je er niet heel veel van. Misschien lag dat ook aan zijn leeftijd, maar we hebben daarna campings gehad waar de animatie veel meer deed.\n\nOp deze camping hebben we ook de familie Krijgsman leren kennen.\n\nHet sanitair was super. Wij stonden bij het nieuwe gebouw, maar het oude was ook nog prima. Er werd regelmatig schoongemaakt. De tijden daarvan waren bekend, dus dan wist je dat je even naar het andere gebouw moest.",
   "voorwie": "Eigenlijk voor iedereen. Er zijn kindervelden en ook wat rustigere velden, dus je kunt kiezen wat bij je past.",
   "handig": {
    "Schaduw op de plek": "Hangt af van waar je staat",
@@ -51,7 +51,7 @@ const CAMPINGS=[
    "Het is een overzichtelijk park. Kinderen kunnen hun weg makkelijk vinden."
   ],
   "min": [
-   "Animatie voor de kinderen",
+   "De animatie voor de kinderen mocht wel wat meer zijn",
    "Er was op de camping zelf weinig voor de volwassenen georganiseerd"
   ],
   "foto": "img/vakantiepark-de-luttenberg-1791961666792.jpg",

@@ -738,7 +738,7 @@ var M=window.WEBP||{},K=function(s){if(!s||/^https?:/.test(s))return s;var t=Str
 /* Instellingen uit Beheer > Paginateksten > Home: blokken aan/uit en teksten */
 var I=(typeof INST!=='undefined'&&INST)||{},H=I.home||{},TX=I.teksten||{},uit=function(k){return String(H[k]||'').toLowerCase()=='nee'};
 var nv=document.getElementById('nieuwvlog');
-if(nv&&!uit('vlog')&&typeof VID!=='undefined'&&VID&&VID[0]&&VID[0].url){nv.href=VID[0].url;nv.querySelector('span').textContent=(TX['home.vlog']||'Nieuwe vlog:')+' '+(VID[0].titel||'bekijk hem op YouTube');nv.hidden=false}
+const V0=(typeof VID!=='undefined'&&VID||[]).find(v=>v&&v.url&&!(v.vanaf&&new Date(v.vanaf)>new Date()));if(nv&&!uit('vlog')&&V0){nv.href=V0.url;nv.querySelector('span').textContent=(TX['home.vlog']||'Nieuwe vlog:')+' '+(V0.titel||'bekijk hem op YouTube');nv.hidden=false}
 var ov=document.getElementById('overkortvak');if(ov&&uit('over'))ov.hidden=true;
 var of=document.getElementById('overkortfoto');
 if(of&&typeof OVER!=='undefined'&&OVER&&OVER.foto){of.src=K(OVER.foto);if(OVER.alt)of.alt=OVER.alt}

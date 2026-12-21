@@ -1,7 +1,7 @@
 name: Video's inplannen
 # Kijkt elke 10 minuten of een ingeplande video (veld "Online vanaf" in Beheer) online mag.
 # Is de tijd voorbij en staat de video openbaar op YouTube, dan komt hij op de site
-# en gaat de oudste video eraf (het maximum stel je in bij Beheer, tab Video's). GitHub start zo'n taak soms een paar minuten later.
+# en schuift de oudste naar "Niet meer op de site" in Beheer (het maximum stel je daar in). GitHub start zo'n taak soms een paar minuten later.
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -9,7 +9,6 @@ on:
     branches: [main]
     paths:
       - 'data/videos.js'
-      - 'data/instellingen.js'
   workflow_dispatch:
 permissions:
   contents: write

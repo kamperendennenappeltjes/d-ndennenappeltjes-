@@ -1,12 +1,9 @@
 // Zet ingeplande video's op de site zodra hun tijd ("vanaf") voorbij is en ze op YouTube openbaar zijn.
-// Daarna blijven er maximaal het aantal video's uit Beheer over (standaard 15): de onderste (oudste) gaan eruit.
+// De site toont daarna de bovenste video's tot het maximum uit Beheer; oudere blijven bewaard in Beheer.
 // Draait in de GitHub-taak "Video's inplannen". Schrijft "veranderd=ja" naar GITHUB_OUTPUT als videos.js is aangepast.
 import fs from 'node:fs';
 
 const BESTAND = 'data/videos.js';
-let INST = {};
-try { INST = new Function(fs.readFileSync('data/instellingen.js', 'utf8') + ';return INST')() || {}; } catch (e) { /* geen instellingen: standaard */ }
-const MAX = Number(INST.maxvideos) > 0 ? Number(INST.maxvideos) : 15; // in te stellen in Beheer, tab Video's
 const nu = new Date();
 
 const tekst = fs.readFileSync(BESTAND, 'utf8');
@@ -34,16 +31,8 @@ for (const v of VID) {
   veranderd = true;
 }
 
-// Nooit meer dan MAX zichtbare video's: haal de onderste weg (ingeplande en nog wachtende tellen niet mee)
-const wacht = v => !!v.vanaf;
-let zichtbaar = VID.filter(v => !wacht(v)).length;
-for (let i = VID.length - 1; i >= 0 && zichtbaar > MAX; i--) {
-  if (wacht(VID[i])) continue;
-  console.log(`Van de site gehaald (oudste): ${VID[i].titel || VID[i].url}`);
-  VID.splice(i, 1);
-  zichtbaar--;
-  veranderd = true;
-}
+// Er wordt niets gewist: de site toont alleen de bovenste MAX video's (in te stellen in Beheer);
+// de rest staat in Beheer onder "Niet meer op de site".
 
 if (veranderd) fs.writeFileSync(BESTAND, 'const VID=' + JSON.stringify(VID, null, 1) + ';');
 else console.log('Niets te doen.');

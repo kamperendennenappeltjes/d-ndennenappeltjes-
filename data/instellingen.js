@@ -54,5 +54,6 @@ const INST={
   "pauze": 2,
   "sluiten": "Sluiten",
   "alt": "Fijne feestdagen en een gezond en gelukkig 2027, namens d'n Dennenappeltjes"
- }
+ },
+ "maxvideos": 15
 };

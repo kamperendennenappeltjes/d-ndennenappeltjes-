@@ -1049,8 +1049,8 @@ dialog img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh 
 @media(max-width:640px){.lb{padding:56px 8px 24px}.lbn{width:44px;height:44px;top:42%}}</style>`;
 
 // -- video's
-// Een video met "vanaf" (ingepland in Beheer) komt pas op de site als die tijd voorbij is; er staan er nooit meer dan 15
-const VIDLIJST = (Array.isArray(VIDDATA) ? VIDDATA : []).filter(v => v && v.url && ytIdVan(v.url) && !(v.vanaf && new Date(v.vanaf) > new Date())).slice(0, 15);
+// Een video met "vanaf" (ingepland in Beheer) komt pas op de site als die tijd voorbij is; er staan er nooit meer dan het aantal uit Beheer (standaard 15)
+const VIDLIJST = (Array.isArray(VIDDATA) ? VIDDATA : []).filter(v => v && v.url && ytIdVan(v.url) && !(v.vanaf && new Date(v.vanaf) > new Date())).slice(0, Number(INST.maxvideos) > 0 ? Number(INST.maxvideos) : 15);
 for (const v of VIDLIJST) v.th = v.thumb || await haalThumb(ytIdVan(v.url));
 const vidKaart = v => { const id = ytIdVan(v.url), th = v.th ? rel(v.th) : ''; return `<article class="kaart" data-yt="${esc(id)}" data-t="${esc(schoon(v.titel) || 'Video')}"><div class="vph"${th ? ` style="background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.5)),url('${esc(th)}')"` : ''}><button type="button" class="vplay" data-ckvid aria-label="YouTube-video laden">▶</button><small>${esc(tx('videos.klik', 'Druk op afspelen om deze video van YouTube te laden.'))}</small></div><div><h3>${esc(schoon(v.titel))}</h3></div></article>`; };
 function vidScript() {

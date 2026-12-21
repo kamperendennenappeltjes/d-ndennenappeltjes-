@@ -219,8 +219,9 @@ const CAMPINGS=[
   "water": "Ja",
   "afvoer": "Ja",
   "url": "",
-  "seotitel": "Vakantiepark Prinsenmeer in Ommel: onze ervaring en tips",
-  "seotekst": "Wij kampeerden in 2022 op Vakantiepark Prinsenmeer in Ommel. Een plas met zandstrand en gezellige laantjes, maar het zwembad was vrij koud.",
+  "verhaal": "In de herfstvakantie van 2022, in de week van 22 oktober, stonden we een week op Prinsenmeer. Het was onze eerste keer kamperen in de herfstvakantie, want het jaar ervoor hadden we nog een tent.\n\nWe vonden het mooie plekken. De kinderen hebben er veel plezier gehad. Er was animatie en ze konden binnen en buiten spelen.\n\nZwemmen kon ook, en de glijbaan was leuk. Alleen was het water niet echt warm, dus heel lang achter elkaar zwommen we niet. Best jammer, want verder was het een prima bad.\n\nVideo's hebben we er niet van. We zijn pas in mei 2025 begonnen met vlogen.\n\nLet op: het park is sinds december 2023 gesloten. In oktober 2026 won Capfun de veiling van het park. Zij willen het weer openen, maar een datum was toen nog niet bekend.",
+  "seotitel": "Prinsenmeer in Ommel (gesloten): zo was het bij ons in 2022",
+  "seotekst": "Wij stonden in de herfstvakantie van 2022 een week op Prinsenmeer in Ommel. Zo was het toen, en dit is er bekend over de sluiting en de nieuwe eigenaar.",
   "plus": [
    "Ruime camping en dus genoeg te zien",
    "Mooie plekken gezellige laantjes"

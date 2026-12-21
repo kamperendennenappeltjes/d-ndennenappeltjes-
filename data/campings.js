@@ -156,8 +156,13 @@ const CAMPINGS=[
   },
   "cijfer": 7,
   "url": "",
-  "seotitel": "Vakantiepark De Berckt in Baarlo: onze ervaring en tips",
-  "seotekst": "Wij kampeerden in 2022 op Vakantiepark De Berckt in Baarlo. Een ridderthema, een drakenglijbaan en goede animatie, maar het onderhoud mocht beter.",
+  "verhaal": "Op zaterdag 6 augustus 2022 vertrokken we naar De Berckt in Baarlo, en we bleven 21 nachten, tot zaterdag 27 augustus. Het was onze eerste zomer met de caravan.\n\nWe stonden op een gezellig veld waar de plekken in het rond lagen, met ruim voldoende schaduw.\n\nDe kinderen hebben volop genoten van de animatie en van alles waar ze konden spelen. De schuimparty op donderdag was een van de hoogtepunten van de week. Het zwembad was ook goed, en één keer in de week was er 's avonds discozwemmen.\n\nHet onderhoud kon beter. Er waren dingen kapot, en het leek erop dat sommige gasten niet zo netjes met andermans spullen omgingen.\n\nLet op: het park is sinds 2024 gesloten.",
+  "voorwie": "Voor gezinnen die van gezelligheid en samen dingen doen hielden, en die op hun budget letten. Voor je rust moest je er niet zijn.",
+  "handig": {
+   "Schaduw op de plek": "Ja, ruim voldoende"
+  },
+  "seotitel": "De Berckt in Baarlo (gesloten): zo was het bij ons in 2022",
+  "seotekst": "Wij stonden in de zomer van 2022 drie weken op De Berckt in Baarlo. Over de drakenglijbaan, de schuimparty en het onderhoud. Het park is nu gesloten.",
   "plus": [
    "Goede animatie",
    "Vriendelijke medewerkers",
@@ -219,7 +224,8 @@ const CAMPINGS=[
   "water": "Ja",
   "afvoer": "Ja",
   "url": "",
-  "verhaal": "In de herfstvakantie van 2022, in de week van 22 oktober, stonden we een week op Prinsenmeer. Het was onze eerste keer kamperen in de herfstvakantie, want het jaar ervoor hadden we nog een tent.\n\nWe vonden het mooie plekken. De kinderen hebben er veel plezier gehad. Er was animatie en ze konden binnen en buiten spelen.\n\nZwemmen kon ook, en de glijbaan was leuk. Alleen was het water niet echt warm, dus heel lang achter elkaar zwommen we niet. Best jammer, want verder was het een prima bad.\n\nVideo's hebben we er niet van. We zijn pas in mei 2025 begonnen met vlogen.\n\nLet op: het park is sinds december 2023 gesloten. In oktober 2026 won Capfun de veiling van het park. Zij willen het weer openen, maar een datum was toen nog niet bekend.",
+  "verhaal": "Van zaterdag 22 tot zaterdag 29 oktober 2022 stonden we een week op Prinsenmeer. Het was ons eerste jaar met de caravan, die hadden we in december 2021 gekocht. Daarvoor kampeerden we met een tent, dus in de herfstvakantie weg was voor ons ook nieuw.\n\nWe hadden een mooie, vlakke plek. In de zomer zal het er vast heel gezellig zijn geweest. De kinderen hebben veel plezier gehad. Er was animatie en ze konden binnen en buiten spelen.\n\nZwemmen kon ook, en de glijbaan was leuk. Alleen was het water niet echt warm, dus heel lang achter elkaar zwommen we niet. Best jammer, want verder was het een prima bad.\n\nHet sanitair was schoon, maar kon hier en daar wat onderhoud gebruiken. Aan een deurklink misten onderdelen en niet alle kranen deden het. Het leek erop dat sommige gasten niet zo netjes met andermans spullen omgingen. Verwacht je geen designer-wc, dan was het prima.\n\nVideo's hebben we er niet van. We zijn pas in mei 2025 begonnen met vlogen.\n\nLet op: het park is sinds december 2023 gesloten. In oktober 2026 won Capfun de veiling van het park. Zij willen het weer openen, maar een datum was toen nog niet bekend.",
+  "voorwie": "Voor mensen die van een gezellige vakantie hielden en ook op hun budget letten, want het was goed betaalbaar. Zocht je stilte en rust, zo'n hutje op de hei, dan kon je beter ergens anders kijken.",
   "seotitel": "Prinsenmeer in Ommel (gesloten): zo was het bij ons in 2022",
   "seotekst": "Wij stonden in de herfstvakantie van 2022 een week op Prinsenmeer in Ommel. Zo was het toen, en dit is er bekend over de sluiting en de nieuwe eigenaar.",
   "plus": [

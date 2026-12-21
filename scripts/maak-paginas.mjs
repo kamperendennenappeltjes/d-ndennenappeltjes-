@@ -672,11 +672,11 @@ ${vloggen.length ? '' : ytStd()}
 }
 fs.writeFileSync('campings/index.html', pagina({ extra: 'campings', kruimels: [[tx('menu.campings', 'Campings')]],
   titel: tx('seo.campings.titel', 'Onze campings: ervaringen en cijfers'),
-  beschrijving: tx('seo.campings.tekst', `Alle ${CAMPINGS.length} campings en vakantieparken waar wij met ons gezin en de caravan zijn geweest, met ons cijfer en wat wel en niet beviel.`),
+  beschrijving: tx('seo.campings.tekst', `Alle ${CAMPINGS.length} campings en vakantieparken waar wij met ons gezin hebben gekampeerd, eerst met de tent en nu met de caravan, met ons cijfer en wat wel en niet beviel.`),
   pad: 'campings/', afbeelding: (CAMPINGS[0] || {}).foto, actief: 'campings',
   script: `window.FILTERTX=${JSON.stringify(Object.fromEntries(Object.entries(TX).filter(([k, v]) => k.startsWith('filt.') && typeof v === 'string'))).replace(/</g, '\\u003c')};window.CAMPDATA=${JSON.stringify(CAMPINGS.filter(c => c.id).map(c => { const n = parseFloat(String(c.cijfer).replace(',', '.')); return { id: c.id, naam: schoon(c.naam), cijfer: c.cijfer ? String(c.cijfer) : '', n: isFinite(n) ? n : null, land: landVan(c), regio: regioVan(c), type: c.type || '', s: stroomVan(c), o: oppVan(c), k: kenmerkenVan(c), p: punt(c) }; })).replace(/</g, '\\u003c')};` + FILTERJS,
   body: `<h1>${esc(tx('campings.h2', 'Onze campings'))}</h1>
-<p class="lead">${esc(tx('campings.lead', 'Dit zijn de campings en vakantieparken waar wij met ons gezin en de caravan zijn geweest. Bij elke camping lees je ons cijfer, wat wij fijn vonden en wat beter kon.'))}</p>
+<p class="lead">${esc(tx('campings.lead', 'Dit zijn de campings en vakantieparken waar wij met ons gezin hebben gekampeerd, eerst met de tent en nu met de caravan. Bij elke camping lees je ons cijfer, wat wij fijn vonden en wat beter kon.'))}</p>
 <div class="filters" id="filters"></div>
 <div id="lijst" style="margin-top:22px">${CAMPINGS.filter(c => c.id).map(c => `<a class="camp" data-id="${esc(c.id)}" href="${esc(c.id)}">${c.foto ? `<img src="${esc(klein(c.foto))}" alt="" loading="lazy">` : ''}<div class="cijfer">${c.cijfer ? `${esc(String(c.cijfer).trim().replace('.', ','))}<small>/10</small>` : '\u2013'}</div><div><h3>${esc(c.naam)} <small>${esc(plekDelen(c.plaats, c.regio, c.land).join(' \u00b7 '))}</small></h3><p>${esc(kort(c.tekst, 160))}</p></div></a>`).join('')}</div>
 ${ytStd()}

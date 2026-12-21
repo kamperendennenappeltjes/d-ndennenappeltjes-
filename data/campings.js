@@ -6,11 +6,15 @@ const CAMPINGS=[
   "type": "Vakantiepark",
   "emoji": "🌲",
   "url": "https://www.luttenberg.nl",
+  "verhaal": "Van zaterdag 27 juli tot zaterdag 17 augustus 2019 stonden we 21 nachten op De Luttenberg, met de tent en een aanhanger. Kaitlyn was toen nog een baby.\n\nWe hadden een prima plek. Met de tent en de aanhanger erop paste de auto er eigenlijk niet meer bij. Of je schaduw had, lag eraan welke plek je kreeg.\n\nJayden kon er lekker spelen en ging naar de animatie.\n\nHet sanitair was super. Wij stonden bij het nieuwe gebouw, maar het oude was ook nog prima. Er werd regelmatig schoongemaakt. De tijden daarvan waren bekend, dus dan wist je dat je even naar het andere gebouw moest.",
+  "voorwie": "Eigenlijk voor iedereen. Er zijn kindervelden en ook wat rustigere velden, dus je kunt kiezen wat bij je past.",
   "handig": {
-   "Auto": "Mag op de plek"
+   "Schaduw op de plek": "Hangt af van waar je staat",
+   "Auto": "Mag op de plek, maar met een grote tent en aanhanger wordt het krap"
   },
+  "omgeving": "We zijn naar het klompenmuseum geweest. Verder hebben we lekker gefietst en gewandeld.",
   "seotitel": "Vakantiepark de Luttenberg in Luttenberg: onze ervaring en tips",
-  "seotekst": "Wij kampeerden in 2019 op Vakantiepark de Luttenberg onder de Sallandse Heuvelrug. Overzichtelijk park met net sanitair, maar weinig animatie.",
+  "seotekst": "Wij kampeerden in 2019 met de tent op Vakantiepark de Luttenberg onder de Sallandse Heuvelrug. Overzichtelijk park met super sanitair en velden voor gezinnen en rustzoekers.",
   "tekst": "Familiepark aan de bosrand, onder de Sallandse Heuvelrug. Het park is overzichtelijk, dus de kinderen vonden zelf hun weg. Mooi fietsgebied. Voor de volwassenen werd er op de camping zelf weinig georganiseerd.",
   "info": {
    "Provincie": "Overijssel",
@@ -83,11 +87,15 @@ const CAMPINGS=[
   "type": "Vakantiepark",
   "emoji": "🏖️",
   "url": "https://siblu.nl/camping/nederland/drenthe/de-lente-van-drenthe",
+  "verhaal": "Van zaterdag 7 tot zaterdag 28 augustus 2021 stonden we 21 nachten op De Lente van Drenthe in Gasselte. We kampeerden toen nog met de tent.\n\nOnze plek was vlak, maar er was niet veel schaduw. Als het regende, liep het water niet zo goed weg.\n\nVoor onze kinderen was er weinig te doen. Op het veldje stond een speeltoestel, en dat was het eigenlijk wel.\n\nOver het sanitair: laten we zeggen dat er een wc was. Douchen ging met een pas waar een vast aantal minuten op stond. Was je niet snel genoeg, dan moest je bijbetalen.\n\nOm 22:00 uur moest het stil zijn. Zaten we dan nog gezellig een spelletje te doen onder de luifel, dan kwamen ze er nog net niet bij zeggen dat we naar bed moesten. Dit was denk ik onze minste camping, al hebben we ons toch nog redelijk vermaakt.",
+  "voorwie": "Voor mensen die van rust en stilte houden. Wil je 's avonds nog gezellig buiten zitten, of zoek je veel vertier voor de kinderen, dan zouden wij een andere camping kiezen.",
   "handig": {
+   "Schaduw op de plek": "Niet zo veel",
    "Auto": "Mag op de plek"
   },
+  "omgeving": "In de buurt was er wel genoeg te doen. We zijn met de kinderen naar Drouwenerzand geweest, en we hebben gezwommen in 't Nije Hemelriek. Ook zijn we een dag naar Kamp Westerbork gegaan. Verder hebben we veel gefietst en hunebedden bekeken.",
   "seotitel": "De Lente van Drenthe in Gasselte: onze ervaring en tips",
-  "seotekst": "Wij kampeerden in 2021 op De Lente van Drenthe in Gasselte. Mooi fietsen aan de rand van het Gieten-Borgerbos, maar 's avonds ging alles vroeg dicht.",
+  "seotekst": "Wij stonden in 2021 drie weken met de tent op De Lente van Drenthe in Gasselte. Mooie omgeving, maar weinig te doen voor de kinderen en om 22:00 uur stil.",
   "tekst": "Park aan de rand van het Gieten-Borgerbos, met de zwemplas 't Nije Hemelriek op loopafstand. Wij zijn er vooral veel op de fiets uit geweest. Jammer dat de faciliteiten 's avonds al vroeg dicht gingen.",
   "info": {
    "Provincie": "Drenthe",

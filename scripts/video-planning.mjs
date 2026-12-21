@@ -1,10 +1,10 @@
 // Zet ingeplande video's op de site zodra hun tijd ("vanaf") voorbij is en ze op YouTube openbaar zijn.
-// Daarna blijven er maximaal 16 video's over: de onderste (oudste) gaan eruit.
+// Daarna blijven er maximaal 15 video's over: de onderste (oudste) gaan eruit.
 // Draait in de GitHub-taak "Video's inplannen". Schrijft "veranderd=ja" naar GITHUB_OUTPUT als videos.js is aangepast.
 import fs from 'node:fs';
 
 const BESTAND = 'data/videos.js';
-const MAX = 16;
+const MAX = 15;
 const nu = new Date();
 
 const tekst = fs.readFileSync(BESTAND, 'utf8');
@@ -32,7 +32,7 @@ for (const v of VID) {
   veranderd = true;
 }
 
-// Nooit meer dan 16 zichtbare video's: haal de onderste weg (ingeplande en nog wachtende tellen niet mee)
+// Nooit meer dan 15 zichtbare video's: haal de onderste weg (ingeplande en nog wachtende tellen niet mee)
 const wacht = v => !!v.vanaf;
 let zichtbaar = VID.filter(v => !wacht(v)).length;
 for (let i = VID.length - 1; i >= 0 && zichtbaar > MAX; i--) {

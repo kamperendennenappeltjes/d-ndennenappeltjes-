@@ -1,7 +1,7 @@
 name: Video's inplannen
 # Kijkt elke 10 minuten of een ingeplande video (veld "Online vanaf" in Beheer) online mag.
 # Is de tijd voorbij en staat de video openbaar op YouTube, dan komt hij op de site
-# en gaat de oudste video eraf (maximaal 16). GitHub start zo'n taak soms een paar minuten later.
+# en gaat de oudste video eraf (maximaal 15). GitHub start zo'n taak soms een paar minuten later.
 on:
   schedule:
     - cron: '*/10 * * * *'

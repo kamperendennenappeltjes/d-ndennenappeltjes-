@@ -1,8 +1,7 @@
 const VID=[
  {
-  "titel": "",
-  "url": "https://youtu.be/N7fIWEBp0Fc",
-  "vanaf": "2026-12-23T16:00:00.000Z"
+  "titel": "Wordt dit onze zomercamping? Camping De Tol in Nunspeet bekeken",
+  "url": "https://youtu.be/N7fIWEBp0Fc"
  },
  {
   "titel": "Slaan ze nog raak? Glowgolf en de laatste dag herfstvakantie",

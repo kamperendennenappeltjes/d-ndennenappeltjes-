@@ -1853,6 +1853,7 @@ window.WEBP={
  "img/uitrusting/tristar-supercool-kb-7147-45egp-koelbox-1792078981921.webp":1,
  "img/uitrusting/westfield-pluto-xl-2-0-maat-8-946-980-cm-opblaasbare-voortent-1792337778262-klein.webp":1,
  "img/uitrusting/westfield-pluto-xl-2-0-maat-8-946-980-cm-opblaasbare-voortent-1792337778262.webp":1,
+ "img/uitrusting/worteldoek-1798048490181.webp":1,
  "img/uitrusting/zijwand-luifel-dor-ma-palma-1793031526252-klein.webp":1,
  "img/uitrusting/zijwand-luifel-dor-ma-palma-1793031526252.webp":1,
  "img/uitrusting/zijwand-luifel-dor-ma-palma-1793032109554-klein.webp":1,

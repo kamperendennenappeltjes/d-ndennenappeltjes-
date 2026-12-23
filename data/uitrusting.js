@@ -334,7 +334,23 @@ const UIT={
     }
    ]
   },
-  "Vloer": "Worteldoek, grondzeil, tenttapijten, voetplaten, deurmat",
+  "Vloer": {
+   "t": "Worteldoek, grondzeil, tenttapijten, voetplaten, deurmat",
+   "p": [
+    {
+     "n": "worteldoek",
+     "url": "https://www.vancranenbroek.com/nl-nl/gronddoek-zwart-5-x-8-m-tal230-155233",
+     "code": "",
+     "foto": "img/uitrusting/worteldoek-1798048490181.jpg"
+    },
+    {
+     "n": "Tentdoek - gronddoek - tentzeilbescherming - 4.20 mtr breed - 130 gr p/m²",
+     "url": "https://gronddoekhandel.nl/tentdoek-tentzeilbescherming-420-mtr-breed/103-1151-tentdoek-gronddoek-tentzeilbescherming-420-mtr-breed-130-gr-pm-8720634400022.html#/94-kies_formaat_tentdoek-5_x_420_mtr",
+     "code": "",
+     "foto": "img/uitrusting/product-1798049336417.jpg"
+    }
+   ]
+  },
   "Haringen en spanners": {
    "t": "haringen, U haringen, scheerlijnen en spanners, haringhamer, touw, ladderspanners",
    "p": [

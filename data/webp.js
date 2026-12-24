@@ -1832,6 +1832,7 @@ window.WEBP={
  "img/uitrusting/product-1798049336417.webp":1,
  "img/uitrusting/proplus-universele-tentkapstok-met-pees-klittenband-1792337425090-klein.webp":1,
  "img/uitrusting/proplus-universele-tentkapstok-met-pees-klittenband-1792337425090.webp":1,
+ "img/uitrusting/pvc-grondzeil-600x300-cm-1798101326854.webp":1,
  "img/uitrusting/rcb-r19-elektrisch-step-1793012306001-klein.webp":1,
  "img/uitrusting/rcb-r19-elektrisch-step-1793012306001.webp":1,
  "img/uitrusting/staafmixer-1792152134579-klein.webp":1,

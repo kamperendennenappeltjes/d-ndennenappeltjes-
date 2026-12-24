@@ -1832,6 +1832,7 @@ window.WEBP={
  "img/uitrusting/product-1798049336417.webp":1,
  "img/uitrusting/product-1798101489540-klein.webp":1,
  "img/uitrusting/product-1798101489540.webp":1,
+ "img/uitrusting/product-1798102051744-klein.webp":1,
  "img/uitrusting/product-1798102051744.webp":1,
  "img/uitrusting/proplus-universele-tentkapstok-met-pees-klittenband-1792337425090-klein.webp":1,
  "img/uitrusting/proplus-universele-tentkapstok-met-pees-klittenband-1792337425090.webp":1,
